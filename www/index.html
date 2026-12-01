@@ -1773,7 +1773,7 @@ random.seed(42)
 names = ["emma","olivia","ava","isabella","sophia","mia","amelia","harper","evelyn","abigail",
          "ella","chloe","grace","lily","aria","nora","zoe","stella","hazel","luna",
          "liam","noah","oliver","elijah","james","william","lucas","henry","theo","leo",
-         "jack","owen","dylan","ethan","mason","logan","ryan","evan","rhys","dafydd"]
+         "jack","owen","dylan","ethan","max","logan","ryan","evan","rhys","dafydd"]
 
 counts = {}   # counts[a][b] = times b follows a
 for name in names:
@@ -1800,7 +1800,7 @@ random.seed(42)
 names = ["emma","olivia","ava","isabella","sophia","mia","amelia","harper","evelyn","abigail",
          "ella","chloe","grace","lily","aria","nora","zoe","stella","hazel","luna",
          "liam","noah","oliver","elijah","james","william","lucas","henry","theo","leo",
-         "jack","owen","dylan","ethan","mason","logan","ryan","evan","rhys","dafydd"]
+         "jack","owen","dylan","ethan","max","logan","ryan","evan","rhys","dafydd"]
 
 counts = {}   # counts[a][b] = times b follows a
 for name in names:
@@ -1949,7 +1949,7 @@ random.seed(3)
 names = ["emma","olivia","ava","isabella","sophia","mia","amelia","harper","evelyn","abigail",
          "ella","chloe","grace","lily","aria","nora","zoe","stella","hazel","luna",
          "liam","noah","oliver","elijah","james","william","lucas","henry","theo","leo",
-         "jack","owen","dylan","ethan","mason","logan","ryan","evan","rhys","dafydd"]
+         "jack","owen","dylan","ethan","max","logan","ryan","evan","rhys","dafydd"]
 chars = ["."] + sorted(set("".join(names)))
 stoi = {c: i for i, c in enumerate(chars)}
 V = len(chars)
@@ -1989,7 +1989,7 @@ random.seed(3)
 names = ["emma","olivia","ava","isabella","sophia","mia","amelia","harper","evelyn","abigail",
          "ella","chloe","grace","lily","aria","nora","zoe","stella","hazel","luna",
          "liam","noah","oliver","elijah","james","william","lucas","henry","theo","leo",
-         "jack","owen","dylan","ethan","mason","logan","ryan","evan","rhys","dafydd"]
+         "jack","owen","dylan","ethan","max","logan","ryan","evan","rhys","dafydd"]
 chars = ["."] + sorted(set("".join(names)))
 stoi = {c: i for i, c in enumerate(chars)}
 V = len(chars)
@@ -2243,8 +2243,8 @@ sol:R`<form>
     <label><input type="radio" name="shift" value="day"> Day</label>
     <label><input type="radio" name="shift" value="night"> Night</label>
   </fieldset>
-  <label for="station">Station</label>
-  <select id="station">
+  <label for="town">Town</label>
+  <select id="town">
     <option>Abergele</option>
     <option>Rhyl</option>
     <option>Colwyn Bay</option>
@@ -2357,10 +2357,10 @@ task:R`Add a [[<figure>]] containing an [[<img>]] with [[srcset]], [[loading="la
 hint:R`See the examples. The files won't exist here; it's the markup that counts.`,
 sol:R`<h1>Media</h1>
 <figure>
-  <img src="engine-800.jpg" srcset="engine-400.jpg 400w, engine-800.jpg 800w" sizes="(max-width: 600px) 100vw, 50vw" loading="lazy" alt="Fire engine at the station">
-  <figcaption>Station 25's appliance.</figcaption>
+  <img src="workshop-800.jpg" srcset="workshop-400.jpg 400w, workshop-800.jpg 800w" sizes="(max-width: 600px) 100vw, 50vw" loading="lazy" alt="A mechanic tuning a road bike in the workshop">
+  <figcaption>Our Abergele workshop.</figcaption>
 </figure>
-<video src="drill.mp4" controls width="400"></video>`,
+<video src="tutorial.mp4" controls width="400"></video>`,
 ok:c=>/<figure/i.test(c)&&/<figcaption/i.test(c)&&/srcset=/i.test(c)&&/loading=["']lazy/i.test(c)&&/<video[^>]*controls/i.test(c) },
 
 { t:'html', lv:3, title:'ARIA and keyboard access', lang:'web',
@@ -2476,13 +2476,13 @@ sol:R`<!DOCTYPE html>
   <main>
     <section id="about">
       <h2>About</h2>
-      <img src="me.jpg" alt="Steven smiling outside the fire station" width="160">
-      <p>I build practical apps for real jobs: fire service tools, Welsh language learning and delivery driver training.</p>
+      <img src="me.jpg" alt="Steven smiling at his desk" width="160">
+      <p>I build practical apps for real jobs: everyday tools, Welsh language learning and stargazing.</p>
     </section>
     <section id="projects">
       <h2>Projects</h2>
       <article><h3>Berfau</h3><p>Welsh verb conjugation practice.</p><a href="#">View</a></article>
-      <article><h3>FIN 8</h3><p>Digital incident turnout records.</p><a href="#">View</a></article>
+      <article><h3>Sky Overhead</h3><p>Live satellites passing overhead.</p><a href="#">View</a></article>
       <h3>Skills</h3>
       <ul><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Python</li></ul>
     </section>
@@ -3019,29 +3019,29 @@ body:R`- [[find(fn)]] first matching item; [[findIndex]] its index
 - [[sort((a, b) => a - b)]] sorts numbers. Without a comparator it sorts as **text**: [[[10, 9, 1].sort()]] gives [[[1, 10, 9]]]! Note sort changes the original; [[toSorted]] returns a copy.
 - [[flat()]], [[flatMap()]], [[Array.from({length: 5}, (_, i) => i)]]
 - [[forEach]] loops without returning anything`,
-code:R`const crew = [
-  { name: "Ann", rank: "FF", hours: 120 },
-  { name: "Bob", rank: "CM", hours: 95 },
-  { name: "Cat", rank: "FF", hours: 210 },
-  { name: "Dan", rank: "WM", hours: 60 },
+code:R`const club = [
+  { name: "Ann", rank: "member", hours: 120 },
+  { name: "Bob", rank: "coach", hours: 95 },
+  { name: "Cat", rank: "member", hours: 210 },
+  { name: "Dan", rank: "captain", hours: 60 },
 ];
 // 1. log the name of the first person with more than 100 hours (find)
-// 2. log whether anyone is a WM (some)
+// 2. log whether anyone is a captain (some)
 // 3. log whether everyone has 50+ hours (every)
 // 4. log the names sorted by hours, highest first: Cat,Ann,Bob,Dan
 `,
 task:R`Output should include Ann, true, true and [[Cat,Ann,Bob,Dan]].`,
-hint:R`[[[...crew].sort((a, b) => b.hours - a.hours).map(p => p.name).join(",")]]`,
-sol:R`const crew = [
-  { name: "Ann", rank: "FF", hours: 120 },
-  { name: "Bob", rank: "CM", hours: 95 },
-  { name: "Cat", rank: "FF", hours: 210 },
-  { name: "Dan", rank: "WM", hours: 60 },
+hint:R`[[[...club].sort((a, b) => b.hours - a.hours).map(p => p.name).join(",")]]`,
+sol:R`const club = [
+  { name: "Ann", rank: "member", hours: 120 },
+  { name: "Bob", rank: "coach", hours: 95 },
+  { name: "Cat", rank: "member", hours: 210 },
+  { name: "Dan", rank: "captain", hours: 60 },
 ];
-console.log(crew.find(p => p.hours > 100).name);
-console.log(crew.some(p => p.rank === "WM"));
-console.log(crew.every(p => p.hours >= 50));
-console.log([...crew].sort((a, b) => b.hours - a.hours).map(p => p.name).join(","));`,
+console.log(club.find(p => p.hours > 100).name);
+console.log(club.some(p => p.rank === "captain"));
+console.log(club.every(p => p.hours >= 50));
+console.log([...club].sort((a, b) => b.hours - a.hours).map(p => p.name).join(","));`,
 ok:(c,o)=>/^Ann$/m.test(o)&&(o.match(/^true$/gm)||[]).length>=2&&/Cat,Ann,Bob,Dan/.test(o)&&/\.find\(/.test(c)&&/\.some\(/.test(c)&&/\.every\(/.test(c) },
 
 { t:'js', lv:2, title:'Destructuring, spread and rest', lang:'js',
@@ -3122,7 +3122,7 @@ body:R`A **regular expression** is a pattern for matching text, written between 
 
 ## Using them
 [[regex.test(str)]] → true/false. [[str.match(regex)]] → matches. [[str.replace(regex, "...")]]. [[str.matchAll(/.../g)]] → every match with its groups.`,
-code:R`const log = "Calls: 07700 900123 at 09:15, 01492 555123 at 14:40. Email: crew@station25.org";
+code:R`const log = "Calls: 07700 900123 at 09:15, 01492 555123 at 14:40. Email: team@cycleclub.org";
 
 // 1. extract all times like 09:15 → log ["09:15","14:40"]
 // 2. test whether the log contains an email address → true
@@ -3130,7 +3130,7 @@ code:R`const log = "Calls: 07700 900123 at 09:15, 01492 555123 at 14:40. Email: 
 `,
 task:R`Log [[09:15,14:40]], [[true]], and the log text with [[[number]]] in place of both phone numbers.`,
 hint:R`Times: [[/\b\d{2}:\d{2}\b/g]]; phones: [[/\b\d{5} \d{6}\b/g]]`,
-sol:R`const log = "Calls: 07700 900123 at 09:15, 01492 555123 at 14:40. Email: crew@station25.org";
+sol:R`const log = "Calls: 07700 900123 at 09:15, 01492 555123 at 14:40. Email: team@cycleclub.org";
 
 console.log(log.match(/\b\d{2}:\d{2}\b/g).join(","));
 console.log(/[\w.+-]+@[\w-]+\.[\w.]+/.test(log));
@@ -3179,9 +3179,9 @@ code:R`<style>.done{text-decoration:line-through;color:#888} li{cursor:pointer;p
 <ul id="list"></ul>
 <script>
   const jobs = [
-    { id: 1, text: "Check hose reels" },
-    { id: 2, text: "Test radios" },
-    { id: 3, text: "Restock IEC pack" },
+    { id: 1, text: "Pump up tyres" },
+    { id: 2, text: "Charge lights" },
+    { id: 3, text: "Restock first aid kit" },
   ];
   // 1. create an <li> for each job with textContent and data-id, append to #list
   // 2. clicking an li toggles the "done" class and logs its data-id
@@ -3192,9 +3192,9 @@ sol:R`<style>.done{text-decoration:line-through;color:#888} li{cursor:pointer;pa
 <ul id="list"></ul>
 <script>
   const jobs = [
-    { id: 1, text: "Check hose reels" },
-    { id: 2, text: "Test radios" },
-    { id: 3, text: "Restock IEC pack" },
+    { id: 1, text: "Pump up tyres" },
+    { id: 2, text: "Charge lights" },
+    { id: 3, text: "Restock first aid kit" },
   ];
   const list = document.querySelector("#list");
   const frag = document.createDocumentFragment();
@@ -3974,30 +3974,30 @@ These are falsy: [[False]], [[None]], [[0]], [[0.0]], [[""]], [[[]]], [[{}]], [[
 - Chaining: [[0 < x < 10]]
 
 [[and]]/[[or]] **short-circuit** and return one of their operands: [[name = user_input or "Anonymous"]].`,
-code:R`def can_drive_appliance(age, has_licence, eligible_categories):
-    # True if age >= 21 and has_licence and "C" is in eligible_categories
+code:R`def can_drive_minibus(age, has_licence, eligible_categories):
+    # True if age >= 21 and has_licence and "D1" is in eligible_categories
     pass
 
-print(can_drive_appliance(25, True, ["B", "C"]))
-print(can_drive_appliance(19, True, ["C"]))
+print(can_drive_minibus(25, True, ["B", "D1"]))
+print(can_drive_minibus(19, True, ["D1"]))
 nickname = ""
-display = None  # use "or" so an empty nickname falls back to "Firefighter"
+display = None  # use "or" so an empty nickname falls back to "Rider"
 print(display)
 result = None
 print("no result" if result is None else result)`,
-task:R`Output [[True]], [[False]], [[Firefighter]] and [[no result]].`,
-hint:R`[[return age >= 21 and has_licence and "C" in eligible_categories]]`,
-sol:R`def can_drive_appliance(age, has_licence, eligible_categories):
-    return age >= 21 and has_licence and "C" in eligible_categories
+task:R`Output [[True]], [[False]], [[Rider]] and [[no result]].`,
+hint:R`[[return age >= 21 and has_licence and "D1" in eligible_categories]]`,
+sol:R`def can_drive_minibus(age, has_licence, eligible_categories):
+    return age >= 21 and has_licence and "D1" in eligible_categories
 
-print(can_drive_appliance(25, True, ["B", "C"]))
-print(can_drive_appliance(19, True, ["C"]))
+print(can_drive_minibus(25, True, ["B", "D1"]))
+print(can_drive_minibus(19, True, ["D1"]))
 nickname = ""
-display = nickname or "Firefighter"
+display = nickname or "Rider"
 print(display)
 result = None
 print("no result" if result is None else result)`,
-ok:(c,o)=>/^True\s*\nFalse\s*\nFirefighter\s*\nno result/m.test(o) },
+ok:(c,o)=>/^True\s*\nFalse\s*\nRider\s*\nno result/m.test(o) },
 
 { t:'py', lv:2, title:'Loop patterns', lang:'py',
 body:R`Pythonic loops avoid manual index counting:
@@ -4076,45 +4076,45 @@ ok:(c,o)=>/^4$/m.test(o)&&o.includes("['python']")&&o.includes("['css', 'html', 
 { t:'py', lv:2, title:'Nested data and JSON', lang:'py',
 body:R`Real data is nested: lists of dictionaries, dictionaries of lists. That's exactly what JSON from APIs looks like.
 ~~~
-crew = [
-    {"name": "Ann", "station": 25, "quals": ["BA", "EFAD"]},
+riders = [
+    {"name": "Ann", "club": 25, "quals": ["L2", "First aid"]},
     ...
 ]
-crew[0]["quals"][1]      # "EFAD"
+riders[0]["quals"][1]    # "First aid"
 ~~~
 ## Sorting and grouping records
-[[sorted(crew, key=lambda p: p["name"])]]. Group with a dict of lists ([[groups.setdefault(key, []).append(item)]]).
+[[sorted(riders, key=lambda p: p["name"])]]. Group with a dict of lists ([[groups.setdefault(key, []).append(item)]]).
 
 ## The json module
 [[json.dumps(obj, indent=2)]] → text; [[json.loads(text)]] → Python objects. JSON [[true]]/[[null]] become [[True]]/[[None]].`,
 code:R`import json
 text = '''[
- {"name": "Ann", "station": 25, "quals": ["BA", "EFAD"], "active": true},
- {"name": "Bob", "station": 12, "quals": ["BA"], "active": false},
- {"name": "Cat", "station": 25, "quals": ["EFAD", "HGV"], "active": true}
+ {"name": "Ann", "club": 25, "quals": ["L2", "First aid"], "active": true},
+ {"name": "Bob", "club": 12, "quals": ["L2"], "active": false},
+ {"name": "Cat", "club": 25, "quals": ["First aid", "Mechanic"], "active": true}
 ]'''
 # 1. parse the JSON
-# 2. print names of active crew at station 25: ['Ann', 'Cat']
-# 3. group names by qualification -> {'BA': ['Ann', 'Bob'], 'EFAD': ['Ann', 'Cat'], 'HGV': ['Cat']}
+# 2. print names of active riders in club 25: ['Ann', 'Cat']
+# 3. group names by qualification -> {'L2': ['Ann', 'Bob'], 'First aid': ['Ann', 'Cat'], 'Mechanic': ['Cat']}
 # 4. print the grouped dict back out as JSON with sort_keys=True
 `,
 task:R`Output [[['Ann', 'Cat']]] and the grouped dict, then the same as JSON text.`,
-hint:R`[[for p in crew: for q in p["quals"]: by_qual.setdefault(q, []).append(p["name"])]]`,
+hint:R`[[for p in riders: for q in p["quals"]: by_qual.setdefault(q, []).append(p["name"])]]`,
 sol:R`import json
 text = '''[
- {"name": "Ann", "station": 25, "quals": ["BA", "EFAD"], "active": true},
- {"name": "Bob", "station": 12, "quals": ["BA"], "active": false},
- {"name": "Cat", "station": 25, "quals": ["EFAD", "HGV"], "active": true}
+ {"name": "Ann", "club": 25, "quals": ["L2", "First aid"], "active": true},
+ {"name": "Bob", "club": 12, "quals": ["L2"], "active": false},
+ {"name": "Cat", "club": 25, "quals": ["First aid", "Mechanic"], "active": true}
 ]'''
-crew = json.loads(text)
-print([p["name"] for p in crew if p["active"] and p["station"] == 25])
+riders = json.loads(text)
+print([p["name"] for p in riders if p["active"] and p["club"] == 25])
 by_qual = {}
-for p in crew:
+for p in riders:
     for q in p["quals"]:
         by_qual.setdefault(q, []).append(p["name"])
 print(by_qual)
 print(json.dumps(by_qual, sort_keys=True))`,
-ok:(c,o)=>o.includes("['Ann', 'Cat']")&&o.includes("{'BA': ['Ann', 'Bob'], 'EFAD': ['Ann', 'Cat'], 'HGV': ['Cat']}")&&o.includes('"HGV": ["Cat"]') },
+ok:(c,o)=>o.includes("['Ann', 'Cat']")&&o.includes("{'L2': ['Ann', 'Bob'], 'First aid': ['Ann', 'Cat'], 'Mechanic': ['Cat']}")&&o.includes('"Mechanic": ["Cat"]') },
 
 { t:'py', lv:2, title:'args, kwargs and lambdas', lang:'py',
 body:R`Flexible function signatures:
@@ -4141,10 +4141,10 @@ def describe(name, **info):
 
 print(total(10, 20, 30))
 print(total(10, 20, 30, discount=10))
-print(describe("Ann", station=25, role="FF"))
+print(describe("Ann", club=25, role="coach"))
 pairs = [("bob", 3), ("ann", 9), ("cat", 1)]
 print(sorted(pairs, key=lambda p: p[1], reverse=True))`,
-task:R`Output [[60]], [[54.0]], [[Ann (role=FF, station=25)]] and the pairs sorted by number, highest first.`,
+task:R`Output [[60]], [[54.0]], [[Ann (club=25, role=coach)]] and the pairs sorted by number, highest first.`,
 hint:R`[[", ".join(f"{k}={v}" for k, v in sorted(info.items()))]]`,
 sol:R`def total(*nums, discount=0):
     return sum(nums) * (1 - discount / 100) if discount else sum(nums)
@@ -4155,10 +4155,10 @@ def describe(name, **info):
 
 print(total(10, 20, 30))
 print(total(10, 20, 30, discount=10))
-print(describe("Ann", station=25, role="FF"))
+print(describe("Ann", club=25, role="coach"))
 pairs = [("bob", 3), ("ann", 9), ("cat", 1)]
 print(sorted(pairs, key=lambda p: p[1], reverse=True))`,
-ok:(c,o)=>/^60$/m.test(o)&&/^54\.0$/m.test(o)&&/Ann \(role=FF, station=25\)/.test(o)&&o.includes("[('ann', 9), ('bob', 3), ('cat', 1)]") },
+ok:(c,o)=>/^60$/m.test(o)&&/^54\.0$/m.test(o)&&/Ann \(club=25, role=coach\)/.test(o)&&o.includes("[('ann', 9), ('bob', 3), ('cat', 1)]") },
 
 { t:'py', lv:3, title:'Scope and recursion', lang:'py',
 body:R`## Scope (LEGB)
@@ -4473,7 +4473,7 @@ code:R`from contextlib import contextmanager
 import time
 
 # 1. class OutOfStock(Exception) with an item attribute and a helpful message
-stock = {"BA set": 2, "radio": 0}
+stock = {"helmet": 2, "radio": 0}
 def take(item):
     # raise OutOfStock if stock[item] is 0, otherwise decrement
     pass
@@ -4484,13 +4484,13 @@ def timer(label):
     yield
 
 with timer("checkout"):
-    take("BA set")
+    take("helmet")
     try:
         take("radio")
     except OutOfStock as e:
         print("Problem:", e)
 print(stock)`,
-task:R`Output [[Problem: radio is out of stock]], [[checkout done]] and [[{'BA set': 1, 'radio': 0}]].`,
+task:R`Output [[Problem: radio is out of stock]], [[checkout done]] and [[{'helmet': 1, 'radio': 0}]].`,
 hint:R`[[def __init__(self, item): super().__init__(f"{item} is out of stock"); self.item = item]]`,
 sol:R`from contextlib import contextmanager
 import time
@@ -4500,7 +4500,7 @@ class OutOfStock(Exception):
         super().__init__(f"{item} is out of stock")
         self.item = item
 
-stock = {"BA set": 2, "radio": 0}
+stock = {"helmet": 2, "radio": 0}
 def take(item):
     if stock[item] == 0:
         raise OutOfStock(item)
@@ -4515,13 +4515,13 @@ def timer(label):
         print(f"{label} done in {time.perf_counter() - start:.4f}s")
 
 with timer("checkout"):
-    take("BA set")
+    take("helmet")
     try:
         take("radio")
     except OutOfStock as e:
         print("Problem:", e)
 print(stock)`,
-ok:(c,o)=>/Problem: radio is out of stock/.test(o)&&/checkout done/.test(o)&&o.includes("{'BA set': 1, 'radio': 0}") },
+ok:(c,o)=>/Problem: radio is out of stock/.test(o)&&/checkout done/.test(o)&&o.includes("{'helmet': 1, 'radio': 0}") },
 
 { t:'py', lv:3, title:'Files and CSV', lang:'py',
 body:R`Python reads and writes files with [[open()]]. Always use [[with]] so files are closed:
@@ -4539,38 +4539,38 @@ The [[csv]] module handles quoting and commas inside values. [[csv.DictReader]] 
 code:R`import csv
 
 rows = [
-    {"date": "2026-11-01", "type": "Fire", "minutes": "45"},
-    {"date": "2026-11-03", "type": "RTC", "minutes": "80"},
-    {"date": "2026-11-09", "type": "Fire", "minutes": "30"},
+    {"date": "2026-11-01", "type": "Puncture", "minutes": "45"},
+    {"date": "2026-11-03", "type": "Brakes", "minutes": "80"},
+    {"date": "2026-11-09", "type": "Puncture", "minutes": "30"},
 ]
-# 1. write rows to "incidents.csv" with csv.DictWriter (header + rows)
+# 1. write rows to "repairs.csv" with csv.DictWriter (header + rows)
 # 2. read it back with csv.DictReader and total the minutes per type
-# 3. print the totals dict: {'Fire': 75, 'RTC': 80}
+# 3. print the totals dict: {'Puncture': 75, 'Brakes': 80}
 # 4. print how many lines the file has (4)
 `,
-task:R`Output [[{'Fire': 75, 'RTC': 80}]] and [[4]].`,
+task:R`Output [[{'Puncture': 75, 'Brakes': 80}]] and [[4]].`,
 hint:R`[[w = csv.DictWriter(f, fieldnames=["date", "type", "minutes"]); w.writeheader(); w.writerows(rows)]] (open with [[newline=""]])`,
 sol:R`import csv
 
 rows = [
-    {"date": "2026-11-01", "type": "Fire", "minutes": "45"},
-    {"date": "2026-11-03", "type": "RTC", "minutes": "80"},
-    {"date": "2026-11-09", "type": "Fire", "minutes": "30"},
+    {"date": "2026-11-01", "type": "Puncture", "minutes": "45"},
+    {"date": "2026-11-03", "type": "Brakes", "minutes": "80"},
+    {"date": "2026-11-09", "type": "Puncture", "minutes": "30"},
 ]
-with open("incidents.csv", "w", newline="") as f:
+with open("repairs.csv", "w", newline="") as f:
     w = csv.DictWriter(f, fieldnames=["date", "type", "minutes"])
     w.writeheader()
     w.writerows(rows)
 
 totals = {}
-with open("incidents.csv", newline="") as f:
+with open("repairs.csv", newline="") as f:
     for r in csv.DictReader(f):
         totals[r["type"]] = totals.get(r["type"], 0) + int(r["minutes"])
 print(totals)
 
-with open("incidents.csv") as f:
+with open("repairs.csv") as f:
     print(sum(1 for _ in f))`,
-ok:(c,o)=>o.includes("{'Fire': 75, 'RTC': 80}")&&/^4$/m.test(o)&&/DictReader/.test(c) },
+ok:(c,o)=>o.includes("{'Puncture': 75, 'Brakes': 80}")&&/^4$/m.test(o)&&/DictReader/.test(c) },
 
 { t:'py', lv:4, title:'The iterator protocol', lang:'py',
 body:R`What does [[for x in thing]] really do? It calls [[iter(thing)]] to get an **iterator**, then calls [[next()]] on it until [[StopIteration]] is raised.
@@ -4683,26 +4683,26 @@ body:R`The [[re]] module uses the same pattern language as JavaScript:
 
 Always use **raw strings** [[r"\d+"]] so backslashes reach the regex engine untouched.`,
 code:R`import re
-log = """2026-11-28 07:42 ALERT Stn25 RTC A55 J22
-2026-11-28 13:05 info Stn25 drill complete
-2026-11-29 02:17 ALERT Stn12 Fire LL29 8AB"""
-# 1. with a compiled pattern and NAMED groups, extract date, time, station and type for every ALERT line
-#    print each as a dict, e.g. {'date': '2026-11-28', 'time': '07:42', 'stn': '25', 'kind': 'RTC'}
+log = """2026-11-28 07:42 ALERT Shop25 Brakes A55 J22
+2026-11-28 13:05 info Shop25 stocktake complete
+2026-11-29 02:17 ALERT Shop12 Puncture LL29 8AB"""
+# 1. with a compiled pattern and NAMED groups, extract date, time, shop and type for every ALERT line
+#    print each as a dict, e.g. {'date': '2026-11-28', 'time': '07:42', 'shop': '25', 'kind': 'Brakes'}
 # 2. print all postcodes found (['LL29 8AB'])
 # 3. print the log with times masked as "**:**" (just the first line)
 `,
-task:R`Output two dicts (stations 25 and 12), [[['LL29 8AB']]], and a first line containing [[**:**]].`,
-hint:R`[[r"(?P<date>\d{4}-\d{2}-\d{2}) (?P<time>\d{2}:\d{2}) ALERT Stn(?P<stn>\d+) (?P<kind>\w+)"]]`,
+task:R`Output two dicts (shops 25 and 12), [[['LL29 8AB']]], and a first line containing [[**:**]].`,
+hint:R`[[r"(?P<date>\d{4}-\d{2}-\d{2}) (?P<time>\d{2}:\d{2}) ALERT Shop(?P<shop>\d+) (?P<kind>\w+)"]]`,
 sol:R`import re
-log = """2026-11-28 07:42 ALERT Stn25 RTC A55 J22
-2026-11-28 13:05 info Stn25 drill complete
-2026-11-29 02:17 ALERT Stn12 Fire LL29 8AB"""
-alert = re.compile(r"(?P<date>\d{4}-\d{2}-\d{2}) (?P<time>\d{2}:\d{2}) ALERT Stn(?P<stn>\d+) (?P<kind>\w+)")
+log = """2026-11-28 07:42 ALERT Shop25 Brakes A55 J22
+2026-11-28 13:05 info Shop25 stocktake complete
+2026-11-29 02:17 ALERT Shop12 Puncture LL29 8AB"""
+alert = re.compile(r"(?P<date>\d{4}-\d{2}-\d{2}) (?P<time>\d{2}:\d{2}) ALERT Shop(?P<shop>\d+) (?P<kind>\w+)")
 for m in alert.finditer(log):
     print(m.groupdict())
 print(re.findall(r"\b[A-Z]{1,2}\d[A-Z\d]? \d[A-Z]{2}\b", log))
 print(re.sub(r"\d{2}:\d{2}", "**:**", log).splitlines()[0])`,
-ok:(c,o)=>o.includes("'stn': '25', 'kind': 'RTC'")&&o.includes("'stn': '12', 'kind': 'Fire'")&&o.includes("['LL29 8AB']")&&/\*\*:\*\*/.test(o)&&/\?P</.test(c) },
+ok:(c,o)=>o.includes("'shop': '25', 'kind': 'Brakes'")&&o.includes("'shop': '12', 'kind': 'Puncture'")&&o.includes("['LL29 8AB']")&&/\*\*:\*\*/.test(o)&&/\?P</.test(c) },
 
 { t:'py', lv:4, title:'Testing with unittest', lang:'py',
 body:R`Professional Python code ships with tests. The built-in [[unittest]] module (and the popular **pytest**) run test methods and report failures.
@@ -4776,8 +4776,8 @@ In this browser Python you can [[await]] directly at the top level. In a normal 
 Async helps with **waiting** (I/O). For heavy **calculation**, use multiprocessing or vectorised libraries instead.`,
 code:R`import asyncio, time
 
-async def fetch(station, delay):
-    # simulate a network call: await asyncio.sleep(delay), then return f"{station}: ok"
+async def fetch(town, delay):
+    # simulate a network call: await asyncio.sleep(delay), then return f"{town}: ok"
     pass
 
 async def main():
@@ -4792,9 +4792,9 @@ task:R`Print the three results and [[concurrent: True]] (all three take ~0.3s to
 hint:R`[[results = await asyncio.gather(fetch("Rhyl", 0.3), ...)]]`,
 sol:R`import asyncio, time
 
-async def fetch(station, delay):
+async def fetch(town, delay):
     await asyncio.sleep(delay)
-    return f"{station}: ok"
+    return f"{town}: ok"
 
 async def main():
     start = time.perf_counter()
@@ -5476,16 +5476,16 @@ Python's [[heapq]] module:
 Uses: task schedulers, **top-k** problems, merging sorted streams, and Dijkstra's shortest-path algorithm (coming up). For a max-heap, push negative priorities.`,
 code:R`import heapq
 
-calls = [("cat stuck in tree", 4), ("house fire", 1), ("RTC", 1), ("flooding", 2), ("alarm test", 5)]
+calls = [("cat stuck in tree", 4), ("server down", 1), ("payment bug", 1), ("slow page", 2), ("typo on footer", 5)]
 # 1. push each as (priority, order, description) so equal priorities keep arrival order
 # 2. pop and print in priority order
 # 3. print the 3 largest numbers in [5, 1, 9, 3, 7, 8] with nlargest
 `,
-task:R`Print [[house fire]] first, then [[RTC]], flooding, cat, alarm test, and finally [[[9, 8, 7]]].`,
+task:R`Print [[server down]] first, then [[payment bug]], slow page, cat, typo, and finally [[[9, 8, 7]]].`,
 hint:R`[[heapq.heappush(h, (p, i, desc))]] using [[enumerate]] for i.`,
 sol:R`import heapq
 
-calls = [("cat stuck in tree", 4), ("house fire", 1), ("RTC", 1), ("flooding", 2), ("alarm test", 5)]
+calls = [("cat stuck in tree", 4), ("server down", 1), ("payment bug", 1), ("slow page", 2), ("typo on footer", 5)]
 h = []
 for i, (desc, p) in enumerate(calls):
     heapq.heappush(h, (p, i, desc))
@@ -5493,7 +5493,7 @@ while h:
     p, _, desc = heapq.heappop(h)
     print(p, desc)
 print(heapq.nlargest(3, [5, 1, 9, 3, 7, 8]))`,
-ok:(c,o)=>/1 house fire\s*\n1 RTC\s*\n2 flooding\s*\n4 cat stuck in tree\s*\n5 alarm test/.test(o)&&o.includes('[9, 8, 7]') },
+ok:(c,o)=>/1 server down\s*\n1 payment bug\s*\n2 slow page\s*\n4 cat stuck in tree\s*\n5 typo on footer/.test(o)&&o.includes('[9, 8, 7]') },
 
 { t:'dsa', lv:3, title:'Graphs and breadth-first search', lang:'py',
 body:R`A **graph** is nodes (vertices) joined by edges: road networks, social networks, web links, dependencies. Store it as an **adjacency list**: a dict mapping each node to its neighbours.
@@ -6266,8 +6266,8 @@ from collections import Counter
 train = [
     ("win a free prize now", "spam"), ("claim your free money", "spam"),
     ("cheap loans win cash now", "spam"), ("free entry win big", "spam"),
-    ("are we still on for drill tonight", "ham"), ("can you cover my shift", "ham"),
-    ("meeting moved to friday", "ham"), ("bring the station keys tonight", "ham"),
+    ("are we still on for the ride tonight", "ham"), ("can you cover my shift", "ham"),
+    ("meeting moved to friday", "ham"), ("bring the workshop keys tonight", "ham"),
 ]
 tokens = lambda s: re.findall(r"[a-z]+", s.lower())
 
@@ -6280,9 +6280,9 @@ def classify(msg):
     # 2. return the class with the highest log score (with Laplace smoothing)
     pass
 
-for m in ["free cash prize", "see you at drill friday", "win a shift", "claim free keys now"]:
+for m in ["free cash prize", "see you at the ride friday", "win a shift", "claim free keys now"]:
     print(f"{m!r}: {classify(m)}")`,
-task:R`Classify: free cash prize → spam, see you at drill friday → ham, claim free keys now → spam.`,
+task:R`Classify: free cash prize → spam, see you at the ride friday → ham, claim free keys now → spam.`,
 hint:R`[[p = (word_counts[c][w] + 1) / (sum(word_counts[c].values()) + len(vocab))]]`,
 sol:R`import math, re
 from collections import Counter
@@ -6290,8 +6290,8 @@ from collections import Counter
 train = [
     ("win a free prize now", "spam"), ("claim your free money", "spam"),
     ("cheap loans win cash now", "spam"), ("free entry win big", "spam"),
-    ("are we still on for drill tonight", "ham"), ("can you cover my shift", "ham"),
-    ("meeting moved to friday", "ham"), ("bring the station keys tonight", "ham"),
+    ("are we still on for the ride tonight", "ham"), ("can you cover my shift", "ham"),
+    ("meeting moved to friday", "ham"), ("bring the workshop keys tonight", "ham"),
 ]
 tokens = lambda s: re.findall(r"[a-z]+", s.lower())
 
@@ -6313,9 +6313,9 @@ def classify(msg):
             best, best_score = c, score
     return best
 
-for m in ["free cash prize", "see you at drill friday", "win a shift", "claim free keys now"]:
+for m in ["free cash prize", "see you at the ride friday", "win a shift", "claim free keys now"]:
     print(f"{m!r}: {classify(m)}")`,
-ok:(c,o)=>/'free cash prize': spam/.test(o)&&/'see you at drill friday': ham/.test(o)&&/'claim free keys now': spam/.test(o) },
+ok:(c,o)=>/'free cash prize': spam/.test(o)&&/'see you at the ride friday': ham/.test(o)&&/'claim free keys now': spam/.test(o) },
 
 { t:'ai', lv:3, title:'Decision trees', lang:'py',
 body:R`A decision tree asks a series of yes/no questions ("is temperature > 25?") to reach a prediction. They're easy to explain, which is why they're used for credit and medical decisions.
@@ -7425,8 +7425,8 @@ body:R`A language model outputs a probability for every possible next token. **H
 When you adjust "creativity" in an AI app, these are the dials being turned.`,
 code:R`import math, random
 random.seed(7)
-vocab = ["engine", "station", "crew", "hose", "ladder", "banana"]
-logits = [3.0, 2.2, 1.5, 0.8, 0.5, -2.0]     # model's scores for the next word after "fire"
+vocab = ["ride", "club", "race", "shop", "lane", "banana"]
+logits = [3.0, 2.2, 1.5, 0.8, 0.5, -2.0]     # model's scores for the next word after "bike"
 
 def softmax_t(logits, T=1.0):
     pass
@@ -7440,12 +7440,12 @@ p_low, p_high = max(softmax_t(logits, 0.5)), max(softmax_t(logits, 2.0))
 print("low temperature is sharper:", p_low > p_high)
 draws = [vocab[top_k_sample(logits, 2)] for _ in range(500)]
 print("top-2 only used", sorted(set(draws)))`,
-task:R`Print the three distributions, [[low temperature is sharper: True]] and [[top-2 only used ['engine', 'station']]].`,
+task:R`Print the three distributions, [[low temperature is sharper: True]] and [[top-2 only used ['club', 'ride']]].`,
 hint:R`[[top = sorted(range(len(logits)), key=lambda i: -logits[i])[:k]]], then [[random.choices(top, weights=softmax_t([logits[i] for i in top], T))[0]]]`,
 sol:R`import math, random
 random.seed(7)
-vocab = ["engine", "station", "crew", "hose", "ladder", "banana"]
-logits = [3.0, 2.2, 1.5, 0.8, 0.5, -2.0]     # model's scores for the next word after "fire"
+vocab = ["ride", "club", "race", "shop", "lane", "banana"]
+logits = [3.0, 2.2, 1.5, 0.8, 0.5, -2.0]     # model's scores for the next word after "bike"
 
 def softmax_t(logits, T=1.0):
     z = [l / T for l in logits]
@@ -7463,7 +7463,7 @@ p_low, p_high = max(softmax_t(logits, 0.5)), max(softmax_t(logits, 2.0))
 print("low temperature is sharper:", p_low > p_high)
 draws = [vocab[top_k_sample(logits, 2)] for _ in range(500)]
 print("top-2 only used", sorted(set(draws)))`,
-ok:(c,o)=>/low temperature is sharper: True/.test(o)&&o.includes("top-2 only used ['engine', 'station']")&&/T=0\.5/.test(o) },
+ok:(c,o)=>/low temperature is sharper: True/.test(o)&&o.includes("top-2 only used ['club', 'ride']")&&/T=0\.5/.test(o) },
 
 { t:'ai', lv:3, title:'Convolutions and image filters', lang:'py',
 body:R`Images are grids of numbers. A **convolution** slides a small grid of weights (a **kernel** or filter) across the image; at each position it multiplies overlapping values and adds them up.
@@ -7776,20 +7776,20 @@ body:R`Headings create the **outline** of your page, like a table of contents. S
 - Every section of content should start with a heading
 
 A quick test: read only the headings aloud. Does it make sense as a summary of the page?`,
-code:R`<h3>Station 25 Abergele</h3>
-<h1>Our crew</h1>
-<h5>Watch manager</h5>
+code:R`<h3>Spokes Bike Workshop</h3>
+<h1>Our team</h1>
+<h5>Workshop manager</h5>
 <p>Text</p>
 <h2>Equipment</h2>
-<h6>Ladders</h6>`,
-task:R`Rebuild the outline: one [[h1]] first (the station name), then [[h2]] sections (Our crew, Equipment), each with [[h3]] subsections. No skipped levels.`,
-hint:R`h1 Station → h2 Our crew → h3 Watch manager → h2 Equipment → h3 Ladders.`,
-sol:R`<h1>Station 25 Abergele</h1>
-<h2>Our crew</h2>
-<h3>Watch manager</h3>
+<h6>Repair stands</h6>`,
+task:R`Rebuild the outline: one [[h1]] first (the workshop name), then [[h2]] sections (Our team, Equipment), each with [[h3]] subsections. No skipped levels.`,
+hint:R`h1 Workshop → h2 Our team → h3 Workshop manager → h2 Equipment → h3 Repair stands.`,
+sol:R`<h1>Spokes Bike Workshop</h1>
+<h2>Our team</h2>
+<h3>Workshop manager</h3>
 <p>Text</p>
 <h2>Equipment</h2>
-<h3>Ladders</h3>`,
+<h3>Repair stands</h3>`,
 ok:c=>{const h=[...c.matchAll(/<h([1-6])/gi)].map(m=>+m[1]);if(h[0]!==1||h.filter(x=>x===1).length!==1)return false;for(let i=1;i<h.length;i++)if(h[i]>h[i-1]+1)return false;return h.length>=5} },
 
 { t:'html', title:'Entities and special characters', lang:'web',
@@ -7848,18 +7848,18 @@ body:R`**Global attributes** work on any element:
 Store your own information on an element for JavaScript to read: [[<li data-id="42" data-status="open">]]. In JS: [[el.dataset.id]], [[el.dataset.status]]. CSS can select them: [[[data-status="open"] { … }]].`,
 code:R`<style>[data-status="open"]{color:#e6261f}</style>
 <ul>
-  <li>Hydrant 17, Market St</li>
-  <li>Hydrant 18, Bridge St</li>
-  <li>Hydrant 19, Station Rd</li>
+  <li>Bike rack 17, Market St</li>
+  <li>Bike rack 18, Bridge St</li>
+  <li>Bike rack 19, Station Rd</li>
 </ul>
 <p>Secret note</p>`,
-task:R`Give each hydrant a [[data-id]] and a [[data-status]] (make at least one "open"), give the list an [[id]] and a [[class]], and hide the secret note with [[hidden]].`,
+task:R`Give each bike rack a [[data-id]] and a [[data-status]] (make at least one "open"), give the list an [[id]] and a [[class]], and hide the secret note with [[hidden]].`,
 hint:R`[[<li data-id="17" data-status="open">]]`,
 sol:R`<style>[data-status="open"]{color:#e6261f}</style>
-<ul id="hydrants" class="list checked">
-  <li data-id="17" data-status="open">Hydrant 17, Market St</li>
-  <li data-id="18" data-status="ok">Hydrant 18, Bridge St</li>
-  <li data-id="19" data-status="ok">Hydrant 19, Station Rd</li>
+<ul id="racks" class="list checked">
+  <li data-id="17" data-status="open">Bike rack 17, Market St</li>
+  <li data-id="18" data-status="ok">Bike rack 18, Bridge St</li>
+  <li data-id="19" data-status="ok">Bike rack 19, Station Rd</li>
 </ul>
 <p hidden>Secret note</p>`,
 ok:c=>(c.match(/data-id=/gi)||[]).length>=3&&/data-status=["']open/i.test(c)&&/<ul[^>]*id=/i.test(c)&&/<ul[^>]*class=/i.test(c)&&/<p[^>]*hidden/i.test(c) },
@@ -7868,25 +7868,25 @@ ok:c=>(c.match(/data-id=/gi)||[]).length>=3&&/data-status=["']open/i.test(c)&&/<
 body:R`A **description list** pairs terms with their descriptions, like a glossary, FAQ or a set of key/value details:
 ~~~
 <dl>
-  <dt>BA</dt>
-  <dd>Breathing apparatus</dd>
-  <dt>RTC</dt>
-  <dd>Road traffic collision</dd>
+  <dt>PSI</dt>
+  <dd>Pounds per square inch (tyre pressure)</dd>
+  <dt>MTB</dt>
+  <dd>Mountain bike</dd>
 </dl>
 ~~~
 - [[<dt>]] is the term; [[<dd>]] is the description
 - One term can have several descriptions, and several terms can share one
 - Perfect for product specs ("Weight: 2kg") and profile details`,
-code:R`<h1>Fire service glossary</h1>
+code:R`<h1>Cycling glossary</h1>
 <!-- a dl with at least 3 terms -->
 `,
 task:R`Write a [[<dl>]] glossary with at least 3 [[<dt>]] terms, each with a [[<dd>]].`,
 hint:R`Follow the example's pattern.`,
-sol:R`<h1>Fire service glossary</h1>
+sol:R`<h1>Cycling glossary</h1>
 <dl>
-  <dt>BA</dt><dd>Breathing apparatus</dd>
-  <dt>RTC</dt><dd>Road traffic collision</dd>
-  <dt>IEC</dt><dd>Immediate emergency care</dd>
+  <dt>PSI</dt><dd>Pounds per square inch (tyre pressure)</dd>
+  <dt>MTB</dt><dd>Mountain bike</dd>
+  <dt>Cadence</dt><dd>Pedal revolutions per minute</dd>
 </dl>`,
 ok:c=>/<dl/i.test(c)&&(c.match(/<dt/gi)||[]).length>=3&&(c.match(/<dd/gi)||[]).length>=3 },
 
@@ -7894,23 +7894,23 @@ ok:c=>/<dl/i.test(c)&&(c.match(/<dt/gi)||[]).length>=3&&(c.match(/<dd/gi)||[]).l
 body:R`Small semantic elements that add meaning machines can read:
 
 - [[<q>]] short inline quotation (browsers add quote marks)
-- [[<abbr title="Breathing apparatus">BA</abbr>]] explains abbreviations
+- [[<abbr title="Mountain bike">MTB</abbr>]] explains abbreviations
 - [[<time datetime="2026-12-01T19:30">Tuesday at 7:30pm</time>]] gives a machine-readable date, so calendars and search engines can understand it
 - [[<address>]] contact details for the page's author or organisation
 - [[<del>]] and [[<ins>]] show edits; [[<s>]] is no-longer-accurate text
 - [[<sub>]] and [[<sup>]] for H₂O and x²`,
-code:R`<p>Drill night is Tuesday 1 December 2026 at 7:30pm.</p>
-<p>Bring your BA set.</p>
+code:R`<p>Club night is Tuesday 1 December 2026 at 7:30pm.</p>
+<p>Bring your MTB.</p>
 <p>The trainer said: Safety first, always.</p>
 <p>Water is H2O. Area is 5m2.</p>
-<p>Station 25, Abergele</p>`,
+<p>Spokes Bike Workshop, Abergele</p>`,
 task:R`Use [[<time datetime>]], [[<abbr title>]], [[<q>]], [[<sub>]], [[<sup>]] and [[<address>]].`,
 hint:R`[[H<sub>2</sub>O]], [[5m<sup>2</sup>]]`,
-sol:R`<p>Drill night is <time datetime="2026-12-01T19:30">Tuesday 1 December 2026 at 7:30pm</time>.</p>
-<p>Bring your <abbr title="Breathing apparatus">BA</abbr> set.</p>
+sol:R`<p>Club night is <time datetime="2026-12-01T19:30">Tuesday 1 December 2026 at 7:30pm</time>.</p>
+<p>Bring your <abbr title="Mountain bike">MTB</abbr>.</p>
 <p>The trainer said: <q>Safety first, always.</q></p>
 <p>Water is H<sub>2</sub>O. Area is 5m<sup>2</sup>.</p>
-<address>Station 25, Abergele</address>`,
+<address>Spokes Bike Workshop, Abergele</address>`,
 ok:c=>/<time[^>]*datetime=/i.test(c)&&/<abbr[^>]*title=/i.test(c)&&/<q>/i.test(c)&&/<sub>/i.test(c)&&/<sup>/i.test(c)&&/<address/i.test(c) },
 
 { t:'html', title:'Input types tour', lang:'web',
@@ -7979,13 +7979,13 @@ ok:c=>/method=["']post/i.test(c)&&/autocomplete=["']email/i.test(c)&&/autocomple
 { t:'html', title:'Datalist, output and meter', lang:'web',
 body:R`Three lesser-known form helpers:
 
-- [[<datalist>]] gives an input **suggestions** while still allowing free text: [[<input list="stations">]] plus [[<datalist id="stations"><option value="Rhyl">…]]
+- [[<datalist>]] gives an input **suggestions** while still allowing free text: [[<input list="towns">]] plus [[<datalist id="towns"><option value="Rhyl">…]]
 - [[<output>]] shows the result of a calculation, and is announced to screen readers
 - [[<meter>]] shows a value within a known range (fuel level, disk use) with [[low]], [[high]] and [[optimum]] thresholds that change its colour. Use [[<progress>]] for task completion instead.
 
 A tiny [[oninput]] on the form can update an output live, as in the calculator below.`,
 code:R`<form>
-  <label for="st">Station</label>
+  <label for="st">Town</label>
   <input id="st">
   <p>
     <input type="number" id="a" value="3"> ×
@@ -7994,12 +7994,12 @@ code:R`<form>
   </p>
   <p>Water tank: <!-- meter at 0.3 with low/high thresholds --></p>
 </form>`,
-task:R`Add a [[<datalist>]] of 3+ stations linked with [[list=]], an [[<output>]] that updates via [[oninput]] on the form, and a [[<meter>]] with [[low]] and [[high]].`,
+task:R`Add a [[<datalist>]] of 3+ towns linked with [[list=]], an [[<output>]] that updates via [[oninput]] on the form, and a [[<meter>]] with [[low]] and [[high]].`,
 hint:R`[[<form oninput="res.value = a.valueAsNumber * b.valueAsNumber">]] and [[<output name="res" for="a b">12</output>]]`,
 sol:R`<form oninput="res.value = a.valueAsNumber * b.valueAsNumber">
-  <label for="st">Station</label>
-  <input id="st" list="stations">
-  <datalist id="stations"><option value="Abergele"><option value="Rhyl"><option value="Colwyn Bay"></datalist>
+  <label for="st">Town</label>
+  <input id="st" list="towns">
+  <datalist id="towns"><option value="Abergele"><option value="Rhyl"><option value="Colwyn Bay"></datalist>
   <p>
     <input type="number" id="a" value="3"> ×
     <input type="number" id="b" value="4"> =
@@ -8022,14 +8022,14 @@ Describe the **purpose**, not every detail. A link containing only an image need
 code:R`<a href="/"><img src="logo.svg"></a>
 <img src="hero.jpg">
 <img src="divider-swirl.png">
-<img src="crew-photo.jpg">`,
-task:R`Give the logo alt "Home", the hero [[width]], [[height]] and [[fetchpriority="high"]], the decorative divider [[alt=""]], and the crew photo descriptive alt, [[width]]/[[height]] and [[loading="lazy"]].`,
+<img src="team-photo.jpg">`,
+task:R`Give the logo alt "Home", the hero [[width]], [[height]] and [[fetchpriority="high"]], the decorative divider [[alt=""]], and the team photo descriptive alt, [[width]]/[[height]] and [[loading="lazy"]].`,
 hint:R`Decorative: [[<img src="divider-swirl.png" alt="">]]`,
 sol:R`<a href="/"><img src="logo.svg" alt="Home" width="120" height="40"></a>
-<img src="hero.jpg" alt="Fire engine leaving the station at night" width="1200" height="600" fetchpriority="high">
+<img src="hero.jpg" alt="Cyclists riding along the seafront at sunset" width="1200" height="600" fetchpriority="high">
 <img src="divider-swirl.png" alt="">
-<img src="crew-photo.jpg" alt="Station 25 crew standing in front of the appliance" width="800" height="533" loading="lazy" decoding="async">`,
-ok:c=>/logo\.svg["'][^>]*alt=["']Home/i.test(c)&&/hero\.jpg[^>]*width=[^>]*height=[^>]*fetchpriority=["']high/i.test(c)&&/divider-swirl\.png["'][^>]*alt=["']["']/i.test(c)&&/crew-photo\.jpg[^>]*alt=["'][^"']{10,}[^>]*loading=["']lazy/i.test(c) },
+<img src="team-photo.jpg" alt="The workshop team standing beside a row of bikes" width="800" height="533" loading="lazy" decoding="async">`,
+ok:c=>/logo\.svg["'][^>]*alt=["']Home/i.test(c)&&/hero\.jpg[^>]*width=[^>]*height=[^>]*fetchpriority=["']high/i.test(c)&&/divider-swirl\.png["'][^>]*alt=["']["']/i.test(c)&&/team-photo\.jpg[^>]*alt=["'][^"']{10,}[^>]*loading=["']lazy/i.test(c) },
 
 { t:'html', title:'Navigation menus and breadcrumbs', lang:'web',
 body:R`A site menu is a **list of links inside [[<nav>]]**. Screen readers announce how many items there are, and users can skip the whole thing.
@@ -8083,7 +8083,7 @@ code:R`<h1>Find us</h1>
 task:R`Add both iframes, each with a [[title]]; the map one needs [[loading="lazy"]] and [[sandbox]], the other uses [[srcdoc]].`,
 hint:R`[[<iframe title="Greeting" srcdoc="<h2>Hello from inside</h2>"></iframe>]]`,
 sol:R`<h1>Find us</h1>
-<iframe src="https://www.openstreetmap.org/export/embed.html" title="Map showing the station" width="400" height="250" loading="lazy" sandbox="allow-scripts"></iframe>
+<iframe src="https://www.openstreetmap.org/export/embed.html" title="Map showing the workshop" width="400" height="250" loading="lazy" sandbox="allow-scripts"></iframe>
 <iframe title="Greeting" srcdoc="<h2>Hello from inside</h2>" height="100"></iframe>`,
 ok:c=>(c.match(/<iframe[^>]*title=/gi)||[]).length>=2&&/<iframe[^>]*loading=["']lazy/i.test(c)&&/<iframe[^>]*sandbox/i.test(c)&&/srcdoc=/i.test(c) },
 
@@ -8139,16 +8139,16 @@ Show a **different crop** on small screens (a tight close-up on phones, the wide
 <source media="(max-width: 600px)" srcset="crop-tall.jpg">
 ~~~
 The [[<img>]] inside is required: it's the fallback, and it carries the [[alt]].`,
-code:R`<h1>Our station</h1>
-<img src="station.jpg" alt="Abergele fire station" width="1200" height="600">`,
+code:R`<h1>Our workshop</h1>
+<img src="workshop.jpg" alt="Spokes Bike Workshop in Abergele" width="1200" height="600">`,
 task:R`Wrap it in a [[<picture>]] with an AVIF [[<source type="image/avif">]], a WebP source, and a [[media]] source for small screens using a tall crop.`,
 hint:R`Put the [[media]] source first so it's checked first on phones.`,
-sol:R`<h1>Our station</h1>
+sol:R`<h1>Our workshop</h1>
 <picture>
-  <source media="(max-width: 600px)" srcset="station-tall.avif" type="image/avif">
-  <source srcset="station.avif" type="image/avif">
-  <source srcset="station.webp" type="image/webp">
-  <img src="station.jpg" alt="Abergele fire station" width="1200" height="600">
+  <source media="(max-width: 600px)" srcset="workshop-tall.avif" type="image/avif">
+  <source srcset="workshop.avif" type="image/avif">
+  <source srcset="workshop.webp" type="image/webp">
+  <img src="workshop.jpg" alt="Spokes Bike Workshop in Abergele" width="1200" height="600">
 </picture>`,
 ok:c=>/<picture/i.test(c)&&/type=["']image\/avif/i.test(c)&&/type=["']image\/webp/i.test(c)&&/<source[^>]*media=/i.test(c)&&/<picture[\s\S]*<img[\s\S]*<\/picture>/i.test(c) },
 
@@ -8234,21 +8234,21 @@ body:R`Custom widgets need **roles** so assistive tech knows what they are. The 
 
 Before building a custom widget, check the **ARIA Authoring Practices Guide** for the expected keyboard behaviour.`,
 code:R`<div>
-  <button>Crew</button>
+  <button>Team</button>
   <button>Kit</button>
 </div>
-<div>Crew list…</div>
+<div>Team list…</div>
 <div hidden>Kit list…</div>
 <script>
   // clicking a tab shows its panel and updates aria-selected
 <\/script>`,
 task:R`Add [[role="tablist"]], [[role="tab"]] with [[aria-selected]] and [[aria-controls]], [[role="tabpanel"]] panels with ids, and a script that switches tabs and keeps [[aria-selected]] in sync.`,
 hint:R`[[tab.setAttribute("aria-selected", String(t === tab)); panel.hidden = t !== tab;]]`,
-sol:R`<div role="tablist" aria-label="Station info">
-  <button role="tab" id="t1" aria-selected="true" aria-controls="p1">Crew</button>
+sol:R`<div role="tablist" aria-label="Workshop info">
+  <button role="tab" id="t1" aria-selected="true" aria-controls="p1">Team</button>
   <button role="tab" id="t2" aria-selected="false" aria-controls="p2" tabindex="-1">Kit</button>
 </div>
-<div role="tabpanel" id="p1" aria-labelledby="t1">Crew list…</div>
+<div role="tabpanel" id="p1" aria-labelledby="t1">Team list…</div>
 <div role="tabpanel" id="p2" aria-labelledby="t2" hidden>Kit list…</div>
 <script>
   const tabs = [...document.querySelectorAll('[role="tab"]')];
@@ -8308,9 +8308,9 @@ The recommended format is **JSON-LD** in a script tag that browsers don't run:
 {
   "@context": "https://schema.org",
   "@type": "Event",
-  "name": "Station open day",
+  "name": "Workshop open day",
   "startDate": "2026-06-14T10:00",
-  "location": { "@type": "Place", "name": "Abergele Fire Station" }
+  "location": { "@type": "Place", "name": "Spokes Bike Workshop, Abergele" }
 }
 <\/script>
 ~~~
@@ -8421,22 +8421,22 @@ This keeps your markup in HTML (easy to read and edit) instead of in long JavaSc
 code:R`<template id="card">
   <article class="card"><h3 class="name"></h3><p class="role"></p></article>
 </template>
-<section id="crew"></section>
+<section id="team"></section>
 <script>
-  const crew = [{ name: "Ann", role: "Watch manager" }, { name: "Bob", role: "Firefighter" }, { name: "Cat", role: "Crew manager" }];
+  const team = [{ name: "Ann", role: "Workshop manager" }, { name: "Bob", role: "Mechanic" }, { name: "Cat", role: "Senior mechanic" }];
   // clone the template for each person and fill it in
 <\/script>`,
-task:R`Clone the template for every crew member, fill in name and role with [[textContent]], and append to [[#crew]].`,
+task:R`Clone the template for every team member, fill in name and role with [[textContent]], and append to [[#team]].`,
 hint:R`[[const c = tpl.content.cloneNode(true);]]`,
 sol:R`<template id="card">
   <article class="card"><h3 class="name"></h3><p class="role"></p></article>
 </template>
-<section id="crew"></section>
+<section id="team"></section>
 <script>
-  const crew = [{ name: "Ann", role: "Watch manager" }, { name: "Bob", role: "Firefighter" }, { name: "Cat", role: "Crew manager" }];
+  const team = [{ name: "Ann", role: "Workshop manager" }, { name: "Bob", role: "Mechanic" }, { name: "Cat", role: "Senior mechanic" }];
   const tpl = document.getElementById("card");
-  const out = document.getElementById("crew");
-  for (const p of crew) {
+  const out = document.getElementById("team");
+  for (const p of team) {
     const c = tpl.content.cloneNode(true);
     c.querySelector(".name").textContent = p.name;
     c.querySelector(".role").textContent = p.role;
@@ -8512,8 +8512,8 @@ root.innerHTML = '<style>p { color: red }</style><p><slot></slot></p>';
 Style the host element from inside with [[:host]].`,
 code:R`<style>p { color: green; font-size: 30px; }</style>
 <info-card>
-  <span slot="title">BA check due</span>
-  Weekly breathing apparatus test on Tuesday.
+  <span slot="title">Bike service due</span>
+  Free safety check on Tuesday.
 </info-card>
 <p>Page paragraph (should stay green and big)</p>
 <script>
@@ -8523,8 +8523,8 @@ task:R`Build [[info-card]] with [[attachShadow]], a [[<slot name="title">]] and 
 hint:R`[[root.innerHTML = '<style>:host{display:block;border:2px solid #0a5cff}</style><b><slot name="title"></slot></b><p><slot></slot></p>';]]`,
 sol:R`<style>p { color: green; font-size: 30px; }</style>
 <info-card>
-  <span slot="title">BA check due</span>
-  Weekly breathing apparatus test on Tuesday.
+  <span slot="title">Bike service due</span>
+  Free safety check on Tuesday.
 </info-card>
 <p>Page paragraph (should stay green and big)</p>
 <script>
@@ -8741,41 +8741,41 @@ sol:R`<!DOCTYPE html>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>How retained firefighters balance two jobs</title>
-  <meta name="description" content="What on-call firefighting involves and how crews juggle it with their day jobs.">
-  <link rel="canonical" href="https://example.com/articles/retained-firefighters">
-  <meta property="og:title" content="How retained firefighters balance two jobs">
+  <title>How to start cycling to work</title>
+  <meta name="description" content="Kit, routes and habits for a happy cycle commute.">
+  <link rel="canonical" href="https://example.com/articles/cycling-to-work">
+  <meta property="og:title" content="How to start cycling to work">
   <meta property="og:type" content="article">
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"Article","headline":"How retained firefighters balance two jobs","author":{"@type":"Person","name":"Steven Williams"},"datePublished":"2026-11-30"}
+  {"@context":"https://schema.org","@type":"Article","headline":"How to start cycling to work","author":{"@type":"Person","name":"Steven Williams"},"datePublished":"2026-11-30"}
   <\/script>
 </head>
 <body>
   <main>
     <article>
       <header>
-        <h1>How retained firefighters balance two jobs</h1>
+        <h1>How to start cycling to work</h1>
         <p>By Steven Williams · <time datetime="2026-11-30">30 November 2026</time></p>
       </header>
       <nav aria-label="Contents">
-        <ol><li><a href="#what">What the role involves</a></li><li><a href="#balance">Finding the balance</a></li></ol>
+        <ol><li><a href="#what">What you need</a></li><li><a href="#balance">Building the habit</a></li></ol>
       </nav>
       <section id="what">
-        <h2>What the role involves</h2>
-        <p>Retained crews respond from home or work when their pager sounds.</p>
+        <h2>What you need</h2>
+        <p>A roadworthy bike, lights, a lock and a route you trust.</p>
         <figure>
-          <img src="pager.jpg" alt="A firefighter's pager on a kitchen table" width="800" height="500" loading="lazy">
-          <figcaption>The pager goes everywhere.</figcaption>
+          <img src="commute.jpg" alt="A bike with panniers locked outside an office" width="800" height="500" loading="lazy">
+          <figcaption>Panniers keep your back dry.</figcaption>
         </figure>
       </section>
       <section id="balance">
-        <h2>Finding the balance</h2>
-        <blockquote>You learn to plan everything around a five-minute turnout.</blockquote>
+        <h2>Building the habit</h2>
+        <blockquote>Start with one day a week and build from there.</blockquote>
       </section>
     </article>
     <aside aria-label="Related">
       <h2>Related</h2>
-      <ul><li><a href="/fitness">Preparing for the fitness test</a></li></ul>
+      <ul><li><a href="/routes">Quiet routes into town</a></li></ul>
     </aside>
   </main>
   <footer>© 2026</footer>
@@ -8802,7 +8802,7 @@ code:R`<p>Intro <div>block inside a paragraph</div></p>
 <span id="box">One</span>
 <span id="box">Two</span>
 <a href="/a">Outer <a href="/b">inner</a></a>
-<img src=photo of crew.jpg alt=Crew>`,
+<img src=photo of team.jpg alt=Team>`,
 task:R`Fix all five problems: no div inside a p, label and input ids matching, unique ids, no nested links, and quoted attribute values.`,
 hint:R`Change the outer [[<p>]] to a [[<div>]], and split the nested link into two links.`,
 sol:R`<div>Intro <div>block inside a container</div></div>
@@ -8811,7 +8811,7 @@ sol:R`<div>Intro <div>block inside a container</div></div>
 <span id="box1">One</span>
 <span id="box2">Two</span>
 <a href="/a">Outer</a> <a href="/b">inner</a>
-<img src="photo-of-crew.jpg" alt="Crew">`,
+<img src="photo-of-team.jpg" alt="Team">`,
 ok:c=>{const ps=c.match(/<p[^>]*>[\s\S]*?<\/p>/gi)||[];if(ps.some(x=>/<div/i.test(x)))return false;const ids=[...c.matchAll(/\bid=["']([^"']+)/gi)].map(m=>m[1]);if(new Set(ids).size!==ids.length)return false;const f=c.match(/for=["']([^"']+)/i);if(!f||!ids.includes(f[1]))return false;if(/<a\b[^>]*>(?:(?!<\/a>)[\s\S])*<a\b/i.test(c))return false;const img=(c.match(/<img[^>]*>/i)||[''])[0];return /src=["'][^"']+["']/.test(img)&&/alt=["']/.test(img)} },
 
 );
@@ -8927,7 +8927,7 @@ Style them in **LVHA** order (later rules win): [[:link]], [[:visited]], [[:hove
 code:R`<style>
   body { font-family: system-ui; }
 </style>
-<ul class="checklist"><li>Hoses</li><li>Radios</li><li>BA sets</li></ul>
+<ul class="checklist"><li>Tyres</li><li>Lights</li><li>Helmets</li></ul>
 <ul class="menu"><li><a href="#">Home</a></li><li><a href="#">Apps</a></li><li><a href="#">Contact</a></li></ul>`,
 task:R`Give [[.checklist]] a custom "✓ " [[list-style-type]] with a coloured [[::marker]]. Turn [[.menu]] into a horizontal bar with no bullets ([[list-style: none]] and flex). Style links with [[:hover]] and [[:focus-visible]].`,
 hint:R`[[.menu { list-style: none; padding: 0; display: flex; gap: 12px; }]]`,
@@ -8940,7 +8940,7 @@ sol:R`<style>
   .menu a:hover { background: #e8efff; text-decoration: underline; }
   .menu a:focus-visible { outline: 3px solid #ffb400; }
 </style>
-<ul class="checklist"><li>Hoses</li><li>Radios</li><li>BA sets</li></ul>
+<ul class="checklist"><li>Tyres</li><li>Lights</li><li>Helmets</li></ul>
 <ul class="menu"><li><a href="#">Home</a></li><li><a href="#">Apps</a></li><li><a href="#">Contact</a></li></ul>`,
 ok:c=>/list-style-type\s*:\s*["']/.test(c)&&/::marker/.test(c)&&/list-style\s*:\s*none/.test(rule(c,'.menu'))&&/display\s*:\s*flex/.test(rule(c,'.menu'))&&/a:hover/.test(c)&&/a:focus-visible/.test(c) },
 
@@ -9216,8 +9216,8 @@ body:R`Readable data tables:
 On phones, wrap wide tables in a scrolling container ([[overflow-x: auto]]).`,
 code:R`<style>body{font-family:system-ui}</style>
 <table>
-  <caption>November turnouts</caption>
-  <thead><tr><th>Week</th><th>Calls</th><th>Hours</th></tr></thead>
+  <caption>November rides</caption>
+  <thead><tr><th>Week</th><th>Rides</th><th>Hours</th></tr></thead>
   <tbody>
     <tr><td>1</td><td class="num">4</td><td class="num">6.5</td></tr>
     <tr><td>2</td><td class="num">11</td><td class="num">14.0</td></tr>
@@ -9238,8 +9238,8 @@ sol:R`<style>
   tbody tr:hover { background: #fff3c4; }
 </style>
 <table>
-  <caption>November turnouts</caption>
-  <thead><tr><th>Week</th><th>Calls</th><th>Hours</th></tr></thead>
+  <caption>November rides</caption>
+  <thead><tr><th>Week</th><th>Rides</th><th>Hours</th></tr></thead>
   <tbody>
     <tr><td>1</td><td class="num">4</td><td class="num">6.5</td></tr>
     <tr><td>2</td><td class="num">11</td><td class="num">14.0</td></tr>
@@ -9522,7 +9522,7 @@ body:R`Media queries can test much more than width:
 - [[(min-width: 600px) and (max-width: 900px)]] ranges; newer syntax: [[(600px <= width <= 900px)]]
 
 ## Print
-[[@media print]] lets you tidy pages for paper: hide navigation and buttons, use black text on white, show link URLs with [[a[href]::after { content: " (" attr(href) ")"; }]], and avoid splitting cards with [[break-inside: avoid]]. Great for checklists, like an IEC pack check sheet.`,
+[[@media print]] lets you tidy pages for paper: hide navigation and buttons, use black text on white, show link URLs with [[a[href]::after { content: " (" attr(href) ")"; }]], and avoid splitting cards with [[break-inside: avoid]]. Great for checklists, like a bike service check sheet.`,
 code:R`<style>
   body { font-family: system-ui; }
   nav, .no-print { background: #111; color: white; padding: 8px; }
@@ -9530,9 +9530,9 @@ code:R`<style>
   button { padding: 6px 10px; }
 </style>
 <nav>Menu</nav>
-<h1>IEC pack checklist</h1>
-<div class="item">Defib pads <a href="https://example.com/pads">spec</a></div>
-<div class="item">Oxygen cylinder</div>
+<h1>Bike service checklist</h1>
+<div class="item">Brake pads <a href="https://example.com/pads">spec</a></div>
+<div class="item">Chain wear</div>
 <button class="no-print">Print</button>`,
 task:R`Add [[@media print]] that hides nav and [[.no-print]], prints link URLs with [[attr(href)]], and uses [[break-inside: avoid]] on items. Also make buttons bigger with [[(pointer: coarse)]].`,
 hint:R`[[@media (pointer: coarse) { button { min-height: 48px; } }]]`,
@@ -9550,9 +9550,9 @@ sol:R`<style>
   }
 </style>
 <nav>Menu</nav>
-<h1>IEC pack checklist</h1>
-<div class="item">Defib pads <a href="https://example.com/pads">spec</a></div>
-<div class="item">Oxygen cylinder</div>
+<h1>Bike service checklist</h1>
+<div class="item">Brake pads <a href="https://example.com/pads">spec</a></div>
+<div class="item">Chain wear</div>
 <button class="no-print">Print</button>`,
 ok:c=>/@media print/.test(c)&&/display\s*:\s*none/.test(c.split('@media print')[1]||'')&&/attr\(href\)/.test(c)&&/break-inside\s*:\s*avoid/.test(c)&&/pointer\s*:\s*coarse/.test(c) },
 
@@ -9681,7 +9681,7 @@ code:R`<style>
   .dots span { display: inline-block; width: 10px; height: 10px; background: #e6261f; border-radius: 50%; margin: 3px; }
 </style>
 <ul>
-  <li style="--i:0">Hoses</li><li style="--i:1">Ladders</li><li style="--i:2">Radios</li><li style="--i:3">BA sets</li>
+  <li style="--i:0">Tyres</li><li style="--i:1">Brakes</li><li style="--i:2">Lights</li><li style="--i:3">Helmets</li>
 </ul>
 <div class="dots"><span></span><span></span><span></span></div>`,
 task:R`Make list items slide in with a staggered [[animation-delay]] using [[calc(var(--i) …)]] and [[animation-fill-mode: both]] (or the [[both]] keyword in the shorthand). Make the dots pulse with keyframes using [[alternate]].`,
@@ -9698,7 +9698,7 @@ sol:R`<style>
   @media (prefers-reduced-motion: reduce) { li, .dots span { animation: none; } }
 </style>
 <ul>
-  <li style="--i:0">Hoses</li><li style="--i:1">Ladders</li><li style="--i:2">Radios</li><li style="--i:3">BA sets</li>
+  <li style="--i:0">Tyres</li><li style="--i:1">Brakes</li><li style="--i:2">Lights</li><li style="--i:3">Helmets</li>
 </ul>
 <div class="dots"><span></span><span></span><span></span></div>`,
 ok:c=>/animation-delay\s*:\s*calc\(\s*var\(--i\)/.test(c)&&/animation(-fill-mode)?\s*:[^;]*\bboth\b/.test(c)&&/alternate/.test(c)&&(c.match(/@keyframes/g)||[]).length>=2 },
@@ -9983,7 +9983,7 @@ code:R`<!DOCTYPE html>
     <button class="btn" data-set="light">Light</button>
     <button class="btn" data-set="dark">Dark</button>
     <button class="btn" data-set="contrast">High contrast</button>
-    <div class="alert">Heads up: drill tonight at 19:30.</div>
+    <div class="alert">Heads up: club ride tonight at 19:30.</div>
   </div>
   <script>
     // clicking a button sets data-theme on <html>
@@ -10017,7 +10017,7 @@ sol:R`<!DOCTYPE html>
     <button class="btn" data-set="light">Light</button>
     <button class="btn" data-set="dark">Dark</button>
     <button class="btn" data-set="contrast">High contrast</button>
-    <div class="alert">Heads up: drill tonight at 19:30.</div>
+    <div class="alert">Heads up: club ride tonight at 19:30.</div>
   </div>
   <script>
     document.querySelectorAll("[data-set]").forEach(b =>
@@ -10113,24 +10113,24 @@ Never build date strings by hand. Let the browser localise:
 new Intl.DateTimeFormat("en-GB", { weekday: "long", day: "numeric", month: "long" }).format(d)
 // "Friday 25 December"
 ~~~`,
-code:R`const drill = new Date("2026-12-01T19:30");
+code:R`const ride = new Date("2026-12-01T19:30");
 const today = new Date("2026-11-30T12:00");
-// 1. log how many hours until the drill (31.5)
-// 2. log the drill date formatted in en-GB as e.g. "Tuesday 1 December" using Intl.DateTimeFormat
-// 3. log the date 14 days after the drill as YYYY-MM-DD (2026-12-15)
+// 1. log how many hours until the ride (31.5)
+// 2. log the ride date formatted in en-GB as e.g. "Tuesday 1 December" using Intl.DateTimeFormat
+// 3. log the date 14 days after the ride as YYYY-MM-DD (2026-12-15)
 // 4. log the time as "19:30" with Intl (hour/minute, 2-digit)
 `,
 task:R`Output [[31.5]], [[Tuesday 1 December]], [[2026-12-15]] and [[19:30]].`,
-hint:R`[[const next = new Date(drill); next.setDate(next.getDate() + 14);]] then build the string with [[padStart]].`,
-sol:R`const drill = new Date("2026-12-01T19:30");
+hint:R`[[const next = new Date(ride); next.setDate(next.getDate() + 14);]] then build the string with [[padStart]].`,
+sol:R`const ride = new Date("2026-12-01T19:30");
 const today = new Date("2026-11-30T12:00");
-console.log((drill - today) / 3600000);
-console.log(new Intl.DateTimeFormat("en-GB", { weekday: "long", day: "numeric", month: "long" }).format(drill));
-const next = new Date(drill);
+console.log((ride - today) / 3600000);
+console.log(new Intl.DateTimeFormat("en-GB", { weekday: "long", day: "numeric", month: "long" }).format(ride));
+const next = new Date(ride);
 next.setDate(next.getDate() + 14);
 const pad = n => String(n).padStart(2, "0");
 console.log(~b~~d~{next.getFullYear()}-~d~{pad(next.getMonth() + 1)}-~d~{pad(next.getDate())}~b~);
-console.log(new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit" }).format(drill));`,
+console.log(new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit" }).format(ride));`,
 ok:(c,o)=>/^31\.5$/m.test(o)&&/Tuesday,? 1 December/.test(o)&&/2026-12-15/.test(o)&&/^19:30$/m.test(o)&&/Intl\.DateTimeFormat/.test(c) },
 
 { t:'js', title:'Formatting numbers and currency', lang:'js',
@@ -10255,7 +10255,7 @@ ok:(c,o)=>/saved: (true|false)/.test(o)&&/theme: light volume: 8/.test(o)&&/try\
 body:R`## Sorting by several keys
 Compare the first key; if equal, fall back to the next:
 ~~~
-people.sort((a, b) => a.station - b.station || a.name.localeCompare(b.name));
+people.sort((a, b) => a.team - b.team || a.name.localeCompare(b.name));
 ~~~
 - Numbers: [[a - b]] (ascending) or [[b - a]]
 - Text: [[a.localeCompare(b)]] handles accents and case properly. Add [[{ sensitivity: "base" }]] to ignore case.
@@ -10264,28 +10264,28 @@ people.sort((a, b) => a.station - b.station || a.name.localeCompare(b.name));
 
 ## Searching
 [[filter]] with [[includes]] for a simple search box; normalise both sides with [[toLowerCase()]] and [[normalize("NFD").replace(/\p{Diacritic}/gu, "")]] to ignore accents (so "dafydd" finds "Dafýdd").`,
-code:R`const crew = [
-  { name: "Siân", station: 25, hours: 120 },
-  { name: "bob", station: 12, hours: 95 },
-  { name: "Aled", station: 25, hours: 210 },
-  { name: "Cerys", station: 12, hours: 95 },
+code:R`const riders = [
+  { name: "Siân", team: 25, hours: 120 },
+  { name: "bob", team: 12, hours: 95 },
+  { name: "Aled", team: 25, hours: 210 },
+  { name: "Cerys", team: 12, hours: 95 },
 ];
-// 1. sort by station ascending, then name A–Z ignoring case; log the names joined with ","
+// 1. sort by team ascending, then name A–Z ignoring case; log the names joined with ","
 // 2. search for "sian" ignoring case AND accents; log the matching name
 `,
 task:R`Output [[bob,Cerys,Aled,Siân]] and [[Siân]].`,
-hint:R`[[a.station - b.station || a.name.localeCompare(b.name, "en", { sensitivity: "base" })]]`,
-sol:R`const crew = [
-  { name: "Siân", station: 25, hours: 120 },
-  { name: "bob", station: 12, hours: 95 },
-  { name: "Aled", station: 25, hours: 210 },
-  { name: "Cerys", station: 12, hours: 95 },
+hint:R`[[a.team - b.team || a.name.localeCompare(b.name, "en", { sensitivity: "base" })]]`,
+sol:R`const riders = [
+  { name: "Siân", team: 25, hours: 120 },
+  { name: "bob", team: 12, hours: 95 },
+  { name: "Aled", team: 25, hours: 210 },
+  { name: "Cerys", team: 12, hours: 95 },
 ];
-const sorted = [...crew].sort((a, b) => a.station - b.station || a.name.localeCompare(b.name, "en", { sensitivity: "base" }));
+const sorted = [...riders].sort((a, b) => a.team - b.team || a.name.localeCompare(b.name, "en", { sensitivity: "base" }));
 console.log(sorted.map(p => p.name).join(","));
 const fold = s => s.toLowerCase().normalize("NFD").replace(/\p{Diacritic}/gu, "");
 const q = fold("sian");
-console.log(crew.filter(p => fold(p.name).includes(q)).map(p => p.name).join(","));`,
+console.log(riders.filter(p => fold(p.name).includes(q)).map(p => p.name).join(","));`,
 ok:(c,o)=>/bob,Cerys,Aled,Siân/.test(o)&&/^Siân$/m.test(o) },
 
 { t:'js', title:'Working with APIs and fetch', lang:'js',
@@ -10297,14 +10297,14 @@ const data = await res.json();
 ~~~
 - [[fetch]] only rejects on **network** failure; a 404 or 500 still resolves, so **always check [[res.ok]]**
 - Send data with [[{ method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(obj) }]]
-- Build query strings safely with [[new URLSearchParams({ q: "fire & rescue" })]]
+- Build query strings safely with [[new URLSearchParams({ q: "bike & repair" })]]
 - Show loading and error states in the UI
 
 This sandbox can't reach the internet, so we'll swap in a **mock fetch** that returns real [[Response]] objects, a standard testing technique.`,
 code:R`// Mock server (pretend this is the network)
 const fetch = async (url) => {
   const u = new URL(url);
-  if (u.pathname === "/stations") return new Response(JSON.stringify([{ id: 25, name: "Abergele" }, { id: 12, name: "Rhyl" }]), { status: 200 });
+  if (u.pathname === "/towns") return new Response(JSON.stringify([{ id: 25, name: "Abergele" }, { id: 12, name: "Rhyl" }]), { status: 200 });
   return new Response("Not found", { status: 404 });
 };
 
@@ -10313,17 +10313,17 @@ async function getJSON(url) {
 }
 
 async function main() {
-  // 1. load https://api.example/stations and log the station names joined with ", "
+  // 1. load https://api.example/towns and log the town names joined with ", "
   // 2. try to load https://api.example/nope and log the error message ("HTTP 404")
-  // 3. log a query string built with URLSearchParams for { q: "fire & rescue", page: 2 }
+  // 3. log a query string built with URLSearchParams for { q: "bike & repair", page: 2 }
 }
 main();`,
-task:R`Output [[Abergele, Rhyl]], [[HTTP 404]] and [[q=fire+%26+rescue&page=2]].`,
+task:R`Output [[Abergele, Rhyl]], [[HTTP 404]] and [[q=bike+%26+repair&page=2]].`,
 hint:R`[[const res = await fetch(url); if (!res.ok) throw new Error("HTTP " + res.status); return res.json();]]`,
 sol:R`// Mock server (pretend this is the network)
 const fetch = async (url) => {
   const u = new URL(url);
-  if (u.pathname === "/stations") return new Response(JSON.stringify([{ id: 25, name: "Abergele" }, { id: 12, name: "Rhyl" }]), { status: 200 });
+  if (u.pathname === "/towns") return new Response(JSON.stringify([{ id: 25, name: "Abergele" }, { id: 12, name: "Rhyl" }]), { status: 200 });
   return new Response("Not found", { status: 404 });
 };
 
@@ -10334,17 +10334,17 @@ async function getJSON(url) {
 }
 
 async function main() {
-  const stations = await getJSON("https://api.example/stations");
-  console.log(stations.map(s => s.name).join(", "));
+  const towns = await getJSON("https://api.example/towns");
+  console.log(towns.map(s => s.name).join(", "));
   try {
     await getJSON("https://api.example/nope");
   } catch (e) {
     console.log(e.message);
   }
-  console.log(new URLSearchParams({ q: "fire & rescue", page: 2 }).toString());
+  console.log(new URLSearchParams({ q: "bike & repair", page: 2 }).toString());
 }
 main();`,
-ok:(c,o)=>/Abergele, Rhyl/.test(o)&&/HTTP 404/.test(o)&&/q=fire\+%26\+rescue&page=2/.test(o)&&/res\.ok|\.ok\)/.test(c) },
+ok:(c,o)=>/Abergele, Rhyl/.test(o)&&/HTTP 404/.test(o)&&/q=bike\+%26\+repair&page=2/.test(o)&&/res\.ok|\.ok\)/.test(c) },
 
 { t:'js', title:'Pointer events and drag', lang:'web',
 body:R`**Pointer events** unify mouse, touch and pen in one API: [[pointerdown]], [[pointermove]], [[pointerup]], [[pointercancel]].
@@ -10461,27 +10461,27 @@ b.tags.push("y");     // a.tags is now ["x", "y"]
 
 ## Immutability
 Many bugs disappear if you never mutate shared data: create new objects instead ([[{ ...user, name: "Ann" }]], [[arr.map]], [[toSorted]], [[with]]). [[Object.freeze(obj)]] makes an object read-only (shallowly). This is how state works in React and Redux.`,
-code:R`const original = { name: "Rota", shifts: [{ day: "Mon", crew: ["Ann"] }] };
+code:R`const original = { name: "Rota", shifts: [{ day: "Mon", staff: ["Ann"] }] };
 
 const shallow = { ...original };
-shallow.shifts[0].crew.push("Bob");
-console.log("original crew after shallow edit:", original.shifts[0].crew.join(","));
+shallow.shifts[0].staff.push("Bob");
+console.log("original staff after shallow edit:", original.shifts[0].staff.join(","));
 
-// 1. make a deep copy with structuredClone, push "Cat" to its crew, and show the original is unaffected
+// 1. make a deep copy with structuredClone, push "Cat" to its staff, and show the original is unaffected
 // 2. freeze a settings object, try to change it, and log that the value didn't change
 // 3. update an array immutably: replace index 1 of [1,2,3] with 9 using .with() or map, keeping the original
 `,
-task:R`Output should show the original crew [[Ann,Bob]] after the shallow edit, still [[Ann,Bob]] after the deep-copy edit, a frozen value unchanged, and [[1,9,3]] with the original [[1,2,3]].`,
+task:R`Output should show the original staff [[Ann,Bob]] after the shallow edit, still [[Ann,Bob]] after the deep-copy edit, a frozen value unchanged, and [[1,9,3]] with the original [[1,2,3]].`,
 hint:R`[[const deep = structuredClone(original);]]`,
-sol:R`const original = { name: "Rota", shifts: [{ day: "Mon", crew: ["Ann"] }] };
+sol:R`const original = { name: "Rota", shifts: [{ day: "Mon", staff: ["Ann"] }] };
 
 const shallow = { ...original };
-shallow.shifts[0].crew.push("Bob");
-console.log("original crew after shallow edit:", original.shifts[0].crew.join(","));
+shallow.shifts[0].staff.push("Bob");
+console.log("original staff after shallow edit:", original.shifts[0].staff.join(","));
 
 const deep = structuredClone(original);
-deep.shifts[0].crew.push("Cat");
-console.log("original crew after deep edit:", original.shifts[0].crew.join(","), "| copy:", deep.shifts[0].crew.join(","));
+deep.shifts[0].staff.push("Cat");
+console.log("original staff after deep edit:", original.shifts[0].staff.join(","), "| copy:", deep.shifts[0].staff.join(","));
 
 const settings = Object.freeze({ volume: 5 });
 try { settings.volume = 11; } catch (e) { /* throws in strict mode */ }
@@ -10656,11 +10656,11 @@ code:R`<style>
   #out { border: 1px solid #ddd; padding: 10px; border-radius: 8px; }
 </style>
 <div class="wrap">
-  <textarea id="src"># Drill notes
-**Tuesday** at *19:30*. Bring ~b~BA~b~ sets.
+  <textarea id="src"># Ride notes
+**Tuesday** at *19:30*. Bring ~b~USB~b~ lights.
 
-- Hose running
-- Ladder pitch
+- Coast road loop
+- Café stop
 
 See [the rota](https://example.com).</textarea>
   <div id="out"></div>
@@ -10679,11 +10679,11 @@ sol:R`<style>
   #out { border: 1px solid #ddd; padding: 10px; border-radius: 8px; }
 </style>
 <div class="wrap">
-  <textarea id="src"># Drill notes
-**Tuesday** at *19:30*. Bring ~b~BA~b~ sets.
+  <textarea id="src"># Ride notes
+**Tuesday** at *19:30*. Bring ~b~USB~b~ lights.
 
-- Hose running
-- Ladder pitch
+- Coast road loop
+- Café stop
 
 See [the rota](https://example.com).</textarea>
   <div id="out"></div>
@@ -10912,18 +10912,18 @@ body:R`- [[d.get(key, default)]]: no KeyError
 - Keys must be hashable: strings, numbers, tuples. Use tuples for compound keys: [[grid[(row, col)]]]`,
 code:R`defaults = {"theme": "light", "volume": 5, "lang": "en"}
 user = {"volume": 8, "lang": "cy"}
-stock = {"hose": 4, "radio": 0, "ladder": 2, "torch": 0}
+stock = {"pump": 4, "radio": 0, "lamp": 2, "torch": 0}
 # 1. merged settings with | (user wins); print it
 # 2. invert {"en": "English", "cy": "Welsh"} and print it
 # 3. print only items in stock (count > 0)
-# 4. print item names sorted by count, highest first: ['hose', 'ladder', 'radio', 'torch']
+# 4. print item names sorted by count, highest first: ['pump', 'lamp', 'radio', 'torch']
 # 5. a grid dict with tuple keys: put "X" at (1, 2), then print grid.get((1, 2)), grid.get((0, 0), ".")
 `,
-task:R`Output the merged dict with volume 8, the inverted dict, [[{'hose': 4, 'ladder': 2}]], the sorted names, and [[X .]].`,
+task:R`Output the merged dict with volume 8, the inverted dict, [[{'pump': 4, 'lamp': 2}]], the sorted names, and [[X .]].`,
 hint:R`[[print(defaults | user)]]`,
 sol:R`defaults = {"theme": "light", "volume": 5, "lang": "en"}
 user = {"volume": 8, "lang": "cy"}
-stock = {"hose": 4, "radio": 0, "ladder": 2, "torch": 0}
+stock = {"pump": 4, "radio": 0, "lamp": 2, "torch": 0}
 print(defaults | user)
 langs = {"en": "English", "cy": "Welsh"}
 print({v: k for k, v in langs.items()})
@@ -10932,7 +10932,7 @@ print([k for k, v in sorted(stock.items(), key=lambda kv: kv[1], reverse=True)])
 grid = {}
 grid[(1, 2)] = "X"
 print(grid.get((1, 2)), grid.get((0, 0), "."))`,
-ok:(c,o)=>o.includes("{'theme': 'light', 'volume': 8, 'lang': 'cy'}")&&o.includes("{'English': 'en', 'Welsh': 'cy'}")&&o.includes("{'hose': 4, 'ladder': 2}")&&o.includes("['hose', 'ladder', 'radio', 'torch']")&&/^X \.$/m.test(o) },
+ok:(c,o)=>o.includes("{'theme': 'light', 'volume': 8, 'lang': 'cy'}")&&o.includes("{'English': 'en', 'Welsh': 'cy'}")&&o.includes("{'pump': 4, 'lamp': 2}")&&o.includes("['pump', 'lamp', 'radio', 'torch']")&&/^X \.$/m.test(o) },
 
 { t:'py', title:'Enums and match statements', lang:'py',
 body:R`## Enum
@@ -11116,13 +11116,13 @@ body:R`[[collections]] has more tools:
 code:R`from collections import namedtuple, Counter, ChainMap, deque
 
 # 1. a namedtuple Stop(postcode, parcels); make two stops, print the first's postcode and the total parcels
-# 2. needed = Counter(hose=4, radio=3, torch=2); have = Counter(hose=1, radio=3, torch=5)
-#    print what is still short: needed - have  -> Counter({'hose': 3})
+# 2. needed = Counter(pump=4, radio=3, torch=2); have = Counter(pump=1, radio=3, torch=5)
+#    print what is still short: needed - have  -> Counter({'pump': 3})
 # 3. ChainMap of cli={"verbose": True}, env={"lang": "cy"}, defaults={"lang": "en", "verbose": False, "theme": "dark"}
 #    print lang, verbose, theme
 # 4. rotate the rota deque(["Ann", "Bob", "Cat"]) by 1 and print it as a list
 `,
-task:R`Output [[LL22 7AB]] and the total, [[Counter({'hose': 3})]], [[cy True dark]] and [[['Cat', 'Ann', 'Bob']]].`,
+task:R`Output [[LL22 7AB]] and the total, [[Counter({'pump': 3})]], [[cy True dark]] and [[['Cat', 'Ann', 'Bob']]].`,
 hint:R`[[config = ChainMap(cli, env, defaults)]]`,
 sol:R`from collections import namedtuple, Counter, ChainMap, deque
 
@@ -11130,8 +11130,8 @@ Stop = namedtuple("Stop", "postcode parcels")
 stops = [Stop("LL22 7AB", 3), Stop("LL18 1AA", 5)]
 print(stops[0].postcode, sum(s.parcels for s in stops))
 
-needed = Counter(hose=4, radio=3, torch=2)
-have = Counter(hose=1, radio=3, torch=5)
+needed = Counter(pump=4, radio=3, torch=2)
+have = Counter(pump=1, radio=3, torch=5)
 print(needed - have)
 
 cli, env = {"verbose": True}, {"lang": "cy"}
@@ -11142,7 +11142,7 @@ print(config["lang"], config["verbose"], config["theme"])
 rota = deque(["Ann", "Bob", "Cat"])
 rota.rotate(1)
 print(list(rota))`,
-ok:(c,o)=>/LL22 7AB 8/.test(o)&&o.includes("Counter({'hose': 3})")&&/cy True dark/.test(o)&&o.includes("['Cat', 'Ann', 'Bob']") },
+ok:(c,o)=>/LL22 7AB 8/.test(o)&&o.includes("Counter({'pump': 3})")&&/cy True dark/.test(o)&&o.includes("['Cat', 'Ann', 'Bob']") },
 
 { t:'py', title:'itertools recipes', lang:'py',
 body:R`[[itertools]] builds fast, memory-friendly loops:
@@ -11429,10 +11429,10 @@ def dispatch(line):
     # unknown -> "Unknown command: name"
     pass
 
-for line in ["hello Steven", "shout drill tonight", "dance now"]:
+for line in ["hello Steven", "shout ride tonight", "dance now"]:
     print(dispatch(line))
 print(sorted(Command.registry))`,
-task:R`Output [[Hello, Steven!]], [[DRILL TONIGHT!!!]], [[Unknown command: dance]] and [[['hello', 'shout']]].`,
+task:R`Output [[Hello, Steven!]], [[RIDE TONIGHT!!!]], [[Unknown command: dance]] and [[['hello', 'shout']]].`,
 hint:R`[[name, _, arg = line.partition(" ")]]`,
 sol:R`class Command:
     registry = {}
@@ -11453,10 +11453,10 @@ def dispatch(line):
         return f"Unknown command: {name}"
     return cls().run(arg)
 
-for line in ["hello Steven", "shout drill tonight", "dance now"]:
+for line in ["hello Steven", "shout ride tonight", "dance now"]:
     print(dispatch(line))
 print(sorted(Command.registry))`,
-ok:(c,o)=>/Hello, Steven!/.test(o)&&/DRILL TONIGHT!!!/.test(o)&&/Unknown command: dance/.test(o)&&o.includes("['hello', 'shout']")&&/__init_subclass__/.test(c) },
+ok:(c,o)=>/Hello, Steven!/.test(o)&&/RIDE TONIGHT!!!/.test(o)&&/Unknown command: dance/.test(o)&&o.includes("['hello', 'shout']")&&/__init_subclass__/.test(c) },
 
 { t:'py', title:'Measuring performance', lang:'py',
 body:R`Don't guess what's slow: **measure**.
@@ -11596,9 +11596,9 @@ body:R`Build a data-driven text adventure engine, a classic way to practise prog
 
 Because this browser Python can't read the keyboard with [[input()]], the engine runs a **scripted list of commands**, which is also exactly how you'd write automated tests for it.`,
 code:R`world = {
-    "yard":    {"desc": "The station yard.", "exits": {"north": "bay"}, "items": ["key"]},
-    "bay":     {"desc": "The appliance bay.", "exits": {"south": "yard", "east": "office"}, "items": [], "locked": {"east": "key"}},
-    "office":  {"desc": "The watch office. You found the rota!", "exits": {"west": "bay"}, "items": ["rota"]},
+    "yard":    {"desc": "The yard outside the bike shop.", "exits": {"north": "bay"}, "items": ["key"]},
+    "bay":     {"desc": "The workshop.", "exits": {"south": "yard", "east": "office"}, "items": [], "locked": {"east": "key"}},
+    "office":  {"desc": "The back office. You found the rota!", "exits": {"west": "bay"}, "items": ["rota"]},
 }
 
 class Game:
@@ -11617,9 +11617,9 @@ print("WON" if g.won else "not yet")`,
 task:R`Implement [[do]] so the script ends with you holding the key and rota and printing [[WON]]. The first "go east" must be refused as locked.`,
 hint:R`[[case ["go", d]: if d not in room["exits"]: return "You can't go that way."]] then check [[room.get("locked", {}).get(d)]].`,
 sol:R`world = {
-    "yard":    {"desc": "The station yard.", "exits": {"north": "bay"}, "items": ["key"]},
-    "bay":     {"desc": "The appliance bay.", "exits": {"south": "yard", "east": "office"}, "items": [], "locked": {"east": "key"}},
-    "office":  {"desc": "The watch office. You found the rota!", "exits": {"west": "bay"}, "items": ["rota"]},
+    "yard":    {"desc": "The yard outside the bike shop.", "exits": {"north": "bay"}, "items": ["key"]},
+    "bay":     {"desc": "The workshop.", "exits": {"south": "yard", "east": "office"}, "items": [], "locked": {"east": "key"}},
+    "office":  {"desc": "The back office. You found the rota!", "exits": {"west": "bay"}, "items": ["rota"]},
 }
 
 class Game:
@@ -12216,11 +12216,11 @@ def rle(s):
     """Run-length encode: 'aaabcc' -> 'a3b1c2' (use a list of parts + join)."""
     pass
 
-print(reverse_words("ready the appliance"))
+print(reverse_words("ready the bikes"))
 print(is_subsequence("ace", "abcde"), is_subsequence("aec", "abcde"))
 print(longest_common_prefix(["llandudno", "llandaff", "llanberis"]))
 print(rle("aaabccdddd"))`,
-task:R`Output [[appliance the ready]], [[True False]], [[llan]] and [[a3b1c2d4]].`,
+task:R`Output [[bikes the ready]], [[True False]], [[llan]] and [[a3b1c2d4]].`,
 hint:R`Prefix: [[a, b = min(words), max(words)]] and compare those two only.`,
 sol:R`def reverse_words(s):
     return " ".join(reversed(s.split()))
@@ -12252,11 +12252,11 @@ def rle(s):
         i = j
     return "".join(parts)
 
-print(reverse_words("ready the appliance"))
+print(reverse_words("ready the bikes"))
 print(is_subsequence("ace", "abcde"), is_subsequence("aec", "abcde"))
 print(longest_common_prefix(["llandudno", "llandaff", "llanberis"]))
 print(rle("aaabccdddd"))`,
-ok:(c,o)=>/appliance the ready/.test(o)&&/True False/.test(o)&&/^llan$/m.test(o)&&/a3b1c2d4/.test(o) },
+ok:(c,o)=>/bikes the ready/.test(o)&&/True False/.test(o)&&/^llan$/m.test(o)&&/a3b1c2d4/.test(o) },
 
 { t:'dsa', title:'Monotonic stacks', lang:'py',
 body:R`A **monotonic stack** keeps its items in increasing (or decreasing) order. When a new item breaks the order, you pop items, and **at that moment** you've found the answer for each popped item.
@@ -12311,7 +12311,7 @@ body:R`Shifts, bookings, meetings and road closures are **intervals** [[(start, 
 
 - **Merge overlapping**: walk in order; if the next start ≤ the current end, extend the end; otherwise start a new block
 - **Any clashes?**: after sorting, check each start against the previous end
-- **Minimum rooms** (or appliances, or crews) needed at once: sort all start and end **events**, sweep through, +1 for a start and −1 for an end, and track the maximum. That's the **sweep line** technique.`,
+- **Minimum rooms** (or vans, or staff) needed at once: sort all start and end **events**, sweep through, +1 for a start and −1 for an end, and track the maximum. That's the **sweep line** technique.`,
 code:R`shifts = [(9, 12), (11, 14), (16, 18), (13, 15), (17, 20)]
 
 def merge(intervals):
@@ -12415,26 +12415,26 @@ ok:(c,o)=>/^3 8$/m.test(o)&&o.includes('[1, 2, 4, 8, 16, 32, 64]')&&/^2$/m.test(
 { t:'dsa', title:'Stable sorting with custom keys', lang:'py',
 body:R`Real data is sorted by **several criteria** at once. Three ways:
 
-1. **Tuple keys**: [[sorted(xs, key=lambda p: (p.station, -p.hours, p.name))]]. Tuples compare item by item; negate a number to reverse just that part.
+1. **Tuple keys**: [[sorted(xs, key=lambda p: (p.group, -p.hours, p.name))]]. Tuples compare item by item; negate a number to reverse just that part.
 2. **Multiple stable passes**: sort by the least important key first, then the most important. A **stable** sort keeps earlier order among ties, so it works.
 3. [[functools.cmp_to_key]] when the rule can't be expressed as a key (rare).
 
 ## Natural sort
 Plain text sorting puts "item10" before "item2". A natural sort key splits out the numbers: [[[int(t) if t.isdigit() else t.lower() for t in re.split(r"(\d+)", s)]]].`,
 code:R`import re
-crew = [("Bob", 12, 95), ("Ann", 25, 120), ("Cat", 12, 140), ("Dan", 25, 120), ("Eve", 12, 95)]
+team = [("Bob", 12, 95), ("Ann", 25, 120), ("Cat", 12, 140), ("Dan", 25, 120), ("Eve", 12, 95)]
 files = ["shift10.pdf", "shift2.pdf", "Shift1.pdf", "shift21.pdf"]
 
-# 1. sort crew by station ascending, then hours DESCENDING, then name; print the names
+# 1. sort team by group ascending, then hours DESCENDING, then name; print the names
 # 2. natural-sort the files ignoring case: ['Shift1.pdf', 'shift2.pdf', 'shift10.pdf', 'shift21.pdf']
 `,
 task:R`Output [[['Cat', 'Bob', 'Eve', 'Ann', 'Dan']]] and the naturally sorted file list.`,
 hint:R`[[key=lambda p: (p[1], -p[2], p[0])]]`,
 sol:R`import re
-crew = [("Bob", 12, 95), ("Ann", 25, 120), ("Cat", 12, 140), ("Dan", 25, 120), ("Eve", 12, 95)]
+team = [("Bob", 12, 95), ("Ann", 25, 120), ("Cat", 12, 140), ("Dan", 25, 120), ("Eve", 12, 95)]
 files = ["shift10.pdf", "shift2.pdf", "Shift1.pdf", "shift21.pdf"]
 
-print([p[0] for p in sorted(crew, key=lambda p: (p[1], -p[2], p[0]))])
+print([p[0] for p in sorted(team, key=lambda p: (p[1], -p[2], p[0]))])
 
 def natural_key(s):
     return [int(t) if t.isdigit() else t.lower() for t in re.split(r"(\d+)", s)]
@@ -12766,7 +12766,7 @@ print("redundant link:", not uf.union(0, 3))`,
 ok:(c,o)=>/groups: 4/.test(o)&&/True False/.test(o)&&/redundant link: True/.test(o) },
 
 { t:'dsa', title:'Minimum spanning trees', lang:'py',
-body:R`You need to connect every station with radio links (or cables, or pipes) at the **lowest total cost**. That's a **minimum spanning tree** (MST): it connects all nodes, has no cycles, and has the smallest total edge weight.
+body:R`You need to connect every town with fibre links (or cables, or pipes) at the **lowest total cost**. That's a **minimum spanning tree** (MST): it connects all nodes, has no cycles, and has the smallest total edge weight.
 
 ## Kruskal's algorithm
 1. Sort all edges by weight
@@ -13118,9 +13118,9 @@ for weight, value in items:
         best[w] = max(best[w], best[w - weight] + value)
 ~~~
 O(n·W). To know **which** items were chosen, keep the full 2D table and trace back. Real uses: budget allocation, cargo loading, choosing features within a memory limit.`,
-code:R`kit = [  # (name, kg, usefulness)
-    ("thermal camera", 3, 9), ("spreader", 8, 12), ("first aid", 2, 6),
-    ("hose length", 5, 7), ("radio", 1, 5), ("torch", 1, 3),
+code:R`kit = [  # (name, kg, usefulness) for a cycling trip
+    ("tool roll", 3, 9), ("bike stand", 8, 12), ("first aid", 2, 6),
+    ("spare wheel", 5, 7), ("radio", 1, 5), ("torch", 1, 3),
 ]
 
 def knapsack(items, capacity):
@@ -13129,11 +13129,11 @@ def knapsack(items, capacity):
 
 print(knapsack(kit, 10))
 print(knapsack(kit, 4))`,
-task:R`Fill the table and trace back. Expect [[(24, ['hose length', 'radio', 'thermal camera', 'torch'])]] for 10 kg and a value of [[14]] for 4 kg.`,
+task:R`Fill the table and trace back. Expect [[(24, ['radio', 'spare wheel', 'tool roll', 'torch'])]] for 10 kg and a value of [[14]] for 4 kg.`,
 hint:R`[[dp[i][w] = max(dp[i-1][w], dp[i-1][w-kg] + val)]]; trace back: if [[dp[i][w] != dp[i-1][w]]] item i was taken.`,
-sol:R`kit = [  # (name, kg, usefulness)
-    ("thermal camera", 3, 9), ("spreader", 8, 12), ("first aid", 2, 6),
-    ("hose length", 5, 7), ("radio", 1, 5), ("torch", 1, 3),
+sol:R`kit = [  # (name, kg, usefulness) for a cycling trip
+    ("tool roll", 3, 9), ("bike stand", 8, 12), ("first aid", 2, 6),
+    ("spare wheel", 5, 7), ("radio", 1, 5), ("torch", 1, 3),
 ]
 
 def knapsack(items, capacity):
@@ -13155,7 +13155,7 @@ def knapsack(items, capacity):
 
 print(knapsack(kit, 10))
 print(knapsack(kit, 4))`,
-ok:(c,o)=>o.includes("(24, ['hose length', 'radio', 'thermal camera', 'torch'])")&&/^\(14, /m.test(o) },
+ok:(c,o)=>o.includes("(24, ['radio', 'spare wheel', 'tool roll', 'torch'])")&&/^\(14, /m.test(o) },
 
 { t:'dsa', title:'DP: longest increasing subsequence', lang:'py',
 body:R`Find the longest subsequence (not necessarily contiguous) whose values strictly increase: e.g. a run of improving fitness scores, ignoring bad days.
@@ -13227,11 +13227,11 @@ code:R`def diff(a, b):
     # trace back from (n, m) collecting lines, then reverse
     return []
 
-old = ["Check hoses", "Test radios", "Clean appliance", "Log hours"]
-new = ["Check hoses", "Test radios", "Restock IEC pack", "Log hours", "Lock up"]
+old = ["Check tyres", "Test lights", "Clean workshop", "Log hours"]
+new = ["Check tyres", "Test lights", "Restock first aid kit", "Log hours", "Lock up"]
 for line in diff(old, new):
     print(line)`,
-task:R`Output the two unchanged lines, [[- Clean appliance]], [[+ Restock IEC pack]], [[  Log hours]] and [[+ Lock up]] in order.`,
+task:R`Output the two unchanged lines, [[- Clean workshop]], [[+ Restock first aid kit]], [[  Log hours]] and [[+ Lock up]] in order.`,
 hint:R`Trace back: [[if i and j and a[i-1] == b[j-1]: keep; elif j and (not i or L[i][j-1] >= L[i-1][j]): added; else: deleted]]`,
 sol:R`def diff(a, b):
     """Return a list of lines prefixed with '  ', '- ' or '+ '."""
@@ -13250,11 +13250,11 @@ sol:R`def diff(a, b):
             out.append("- " + a[i - 1]); i -= 1
     return out[::-1]
 
-old = ["Check hoses", "Test radios", "Clean appliance", "Log hours"]
-new = ["Check hoses", "Test radios", "Restock IEC pack", "Log hours", "Lock up"]
+old = ["Check tyres", "Test lights", "Clean workshop", "Log hours"]
+new = ["Check tyres", "Test lights", "Restock first aid kit", "Log hours", "Lock up"]
 for line in diff(old, new):
     print(line)`,
-ok:(c,o)=>/  Check hoses\n  Test radios\n[-+] (Clean appliance|Restock IEC pack)\n[-+] (Clean appliance|Restock IEC pack)\n  Log hours\n\+ Lock up/.test(o)&&/- Clean appliance/.test(o)&&/\+ Restock IEC pack/.test(o) },
+ok:(c,o)=>/  Check tyres\n  Test lights\n[-+] (Clean workshop|Restock first aid kit)\n[-+] (Clean workshop|Restock first aid kit)\n  Log hours\n\+ Lock up/.test(o)&&/- Clean workshop/.test(o)&&/\+ Restock first aid kit/.test(o) },
 
 { t:'dsa', title:'DP on grids', lang:'py',
 body:R`Many grid problems are DP where each cell's answer depends on its neighbours above and to the left:
@@ -13751,7 +13751,7 @@ ok:(c,o)=>/2-opt no worse than NN: True/.test(o)&&/within 10% of optimal: True/.
 MORE.push(
 
 { t:'ai', title:'Rules versus learning', lang:'py',
-body:R`Before machine learning, "AI" usually meant **hand-written rules**: if the message contains "fire", route it to the fire service. Rules are transparent and need no data, but they're brittle: every new phrasing needs a new rule, and rules conflict.
+body:R`Before machine learning, "AI" usually meant **hand-written rules**: if the message contains "refund", send it to the billing team. Rules are transparent and need no data, but they're brittle: every new phrasing needs a new rule, and rules conflict.
 
 **Machine learning** flips this: instead of writing the rules, you provide **examples** and let an algorithm find the pattern.
 
@@ -13765,12 +13765,12 @@ from collections import Counter
 
 def rule_router(msg):
     m = msg.lower()
-    # rules: "fire" or "smoke" -> fire; "crash" or "collision" -> rtc; else unknown
+    # rules: "refund" or "charge" -> billing; "crash" or "error" -> tech; else unknown
     return "unknown"
 
 examples = [
-    ("smoke coming from the kitchen", "fire"), ("flames in the roof", "fire"), ("bins alight behind shops", "fire"),
-    ("two cars collided on the a55", "rtc"), ("van hit a wall", "rtc"), ("crash near junction 22", "rtc"),
+    ("i was charged twice this month", "billing"), ("please refund my order", "billing"), ("my invoice shows the wrong amount", "billing"),
+    ("the app crashed when i opened it", "tech"), ("login page shows an error", "tech"), ("screen freezes after the update", "tech"),
 ]
 
 def learned_router(msg):
@@ -13778,25 +13778,25 @@ def learned_router(msg):
     words = re.findall(r"[a-z0-9]+", msg.lower())
     pass
 
-tests = ["smoke alarm going off", "lorry hit a bridge", "shed alight in garden"]
+tests = ["refund not received", "page freezes on startup", "wrong amount on my invoice"]
 for t in tests:
     print(f"{t!r}: rules={rule_router(t)} learned={learned_router(t)}")`,
-task:R`Implement both. The rules should miss "lorry hit a bridge" and "shed alight in garden" ([[unknown]]), while the learned router gets [[rtc]] and [[fire]].`,
+task:R`Implement both. The rules should miss "page freezes on startup" and "wrong amount on my invoice" ([[unknown]]), while the learned router gets [[tech]] and [[billing]].`,
 hint:R`Build [[vocab = {label: Counter(words from its examples)}]], then score with [[sum(vocab[label][w] for w in words)]].`,
 sol:R`import re
 from collections import Counter
 
 def rule_router(msg):
     m = msg.lower()
-    if "fire" in m or "smoke" in m:
-        return "fire"
-    if "crash" in m or "collision" in m:
-        return "rtc"
+    if "refund" in m or "charge" in m:
+        return "billing"
+    if "crash" in m or "error" in m:
+        return "tech"
     return "unknown"
 
 examples = [
-    ("smoke coming from the kitchen", "fire"), ("flames in the roof", "fire"), ("bins alight behind shops", "fire"),
-    ("two cars collided on the a55", "rtc"), ("van hit a wall", "rtc"), ("crash near junction 22", "rtc"),
+    ("i was charged twice this month", "billing"), ("please refund my order", "billing"), ("my invoice shows the wrong amount", "billing"),
+    ("the app crashed when i opened it", "tech"), ("login page shows an error", "tech"), ("screen freezes after the update", "tech"),
 ]
 vocab = {}
 for text, label in examples:
@@ -13808,38 +13808,38 @@ def learned_router(msg):
     best = max(scores, key=scores.get)
     return best if scores[best] > 0 else "unknown"
 
-tests = ["smoke alarm going off", "lorry hit a bridge", "shed alight in garden"]
+tests = ["refund not received", "page freezes on startup", "wrong amount on my invoice"]
 for t in tests:
     print(f"{t!r}: rules={rule_router(t)} learned={learned_router(t)}")`,
-ok:(c,o)=>/'smoke alarm going off': rules=fire/.test(o)&&/'lorry hit a bridge': rules=unknown learned=rtc/.test(o)&&/'shed alight in garden': rules=unknown learned=fire/.test(o) },
+ok:(c,o)=>/'refund not received': rules=billing/.test(o)&&/'page freezes on startup': rules=unknown learned=tech/.test(o)&&/'wrong amount on my invoice': rules=unknown learned=billing/.test(o) },
 
 { t:'ai', title:'Preparing data', lang:'py',
 body:R`Data scientists famously spend most of their time **cleaning data**. Models need numbers, without gaps.
 
 - **Missing values**: drop the row, or **impute** (fill in) with the mean or median. Record that you did, as it can matter.
-- **Categorical features** (station, colour) become numbers by **one-hot encoding**: one 0/1 column per category. Never just number them 1, 2, 3, or the model thinks "3" is three times "1".
+- **Categorical features** (town, colour) become numbers by **one-hot encoding**: one 0/1 column per category. Never just number them 1, 2, 3, or the model thinks "3" is three times "1".
 - **Scaling**: standardise numeric columns (mean 0, std 1) so no feature dominates.
 - **Fit on training data only**: compute the means, stds and category lists from the training set, then apply the same transform to test data. Otherwise test information **leaks** into training.`,
 code:R`from statistics import mean, pstdev
 
 train = [
-    {"station": "Rhyl", "age": 34, "calls": 120},
-    {"station": "Abergele", "age": None, "calls": 95},
-    {"station": "Conwy", "age": 51, "calls": 60},
-    {"station": "Rhyl", "age": 28, "calls": 140},
+    {"town": "Rhyl", "age": 34, "rides": 120},
+    {"town": "Abergele", "age": None, "rides": 95},
+    {"town": "Conwy", "age": 51, "rides": 60},
+    {"town": "Rhyl", "age": 28, "rides": 140},
 ]
-test = [{"station": "Conwy", "age": None, "calls": 80}]
+test = [{"town": "Conwy", "age": None, "rides": 80}]
 
 class Prep:
     def fit(self, rows):
-        # learn: sorted station list, age mean (ignoring None), calls mean and std
+        # learn: sorted town list, age mean (ignoring None), rides mean and std
         return self
     def transform(self, row):
-        # return a list: one-hot station columns + standardised age (impute missing with mean) + standardised calls
+        # return a list: one-hot town columns + standardised age (impute missing with mean) + standardised rides
         pass
 
 p = Prep().fit(train)
-print(p.stations)
+print(p.towns)
 for r in train + test:
     print([round(v, 2) for v in p.transform(r)])`,
 task:R`Print [[['Abergele', 'Conwy', 'Rhyl']]] and one vector per row: 3 one-hot columns then 2 scaled numbers. The test row must use the **training** statistics.`,
@@ -13847,28 +13847,28 @@ hint:R`age std: compute from the non-missing training ages; missing age becomes 
 sol:R`from statistics import mean, pstdev
 
 train = [
-    {"station": "Rhyl", "age": 34, "calls": 120},
-    {"station": "Abergele", "age": None, "calls": 95},
-    {"station": "Conwy", "age": 51, "calls": 60},
-    {"station": "Rhyl", "age": 28, "calls": 140},
+    {"town": "Rhyl", "age": 34, "rides": 120},
+    {"town": "Abergele", "age": None, "rides": 95},
+    {"town": "Conwy", "age": 51, "rides": 60},
+    {"town": "Rhyl", "age": 28, "rides": 140},
 ]
-test = [{"station": "Conwy", "age": None, "calls": 80}]
+test = [{"town": "Conwy", "age": None, "rides": 80}]
 
 class Prep:
     def fit(self, rows):
-        self.stations = sorted({r["station"] for r in rows})
+        self.towns = sorted({r["town"] for r in rows})
         ages = [r["age"] for r in rows if r["age"] is not None]
         self.age_mean, self.age_std = mean(ages), pstdev(ages)
-        calls = [r["calls"] for r in rows]
-        self.calls_mean, self.calls_std = mean(calls), pstdev(calls)
+        rides = [r["rides"] for r in rows]
+        self.rides_mean, self.rides_std = mean(rides), pstdev(rides)
         return self
     def transform(self, row):
-        one_hot = [1.0 if row["station"] == s else 0.0 for s in self.stations]
+        one_hot = [1.0 if row["town"] == s else 0.0 for s in self.towns]
         age = row["age"] if row["age"] is not None else self.age_mean
-        return one_hot + [(age - self.age_mean) / self.age_std, (row["calls"] - self.calls_mean) / self.calls_std]
+        return one_hot + [(age - self.age_mean) / self.age_std, (row["rides"] - self.rides_mean) / self.rides_std]
 
 p = Prep().fit(train)
-print(p.stations)
+print(p.towns)
 for r in train + test:
     print([round(v, 2) for v in p.transform(r)])`,
 ok:(c,o)=>o.includes("['Abergele', 'Conwy', 'Rhyl']")&&o.includes('[1.0, 0.0, 0.0, 0.0, -0.29]')&&o.includes('[0.0, 1.0, 0.0, 0.0, -0.8]') },
@@ -14351,7 +14351,7 @@ from collections import Counter, defaultdict
 
 train = ["emma","olivia","ava","isabella","sophia","mia","amelia","harper","evelyn","abigail","ella","chloe",
          "grace","lily","aria","nora","zoe","stella","hazel","luna","liam","noah","oliver","elijah","james",
-         "william","lucas","henry","theo","leo","jack","owen","dylan","ethan","mason","logan","ryan","evan"]
+         "william","lucas","henry","theo","leo","jack","owen","dylan","ethan","max","logan","ryan","evan"]
 test = ["sophie", "harry", "isla", "noel", "anna"]
 chars = sorted(set("".join(train)) | set("".join(test))) + ["."]
 V = len(chars)
@@ -14382,7 +14382,7 @@ from collections import Counter, defaultdict
 
 train = ["emma","olivia","ava","isabella","sophia","mia","amelia","harper","evelyn","abigail","ella","chloe",
          "grace","lily","aria","nora","zoe","stella","hazel","luna","liam","noah","oliver","elijah","james",
-         "william","lucas","henry","theo","leo","jack","owen","dylan","ethan","mason","logan","ryan","evan"]
+         "william","lucas","henry","theo","leo","jack","owen","dylan","ethan","max","logan","ryan","evan"]
 test = ["sophie", "harry", "isla", "noel", "anna"]
 chars = sorted(set("".join(train)) | set("".join(test))) + ["."]
 V = len(chars)
@@ -14424,11 +14424,11 @@ This is how "chat with your documents" tools, company help bots and AI search en
 code:R`import re, math
 from collections import Counter
 
-handbook = """BA sets must be checked weekly and after every use. Record the cylinder pressure on the BA board.
-Turnout target for retained crews is five minutes from alert to the appliance leaving.
-Hydrants are inspected annually; report any defects to Control the same day.
-Drill nights are Tuesdays at 19:30. Attendance counts towards competence records.
-IEC packs are checked monthly. Replace any item past its expiry date."""
+handbook = """Hire bikes must be checked weekly and after every use. Record the tyre pressure on the hire board.
+The target for a standard service is under one hour from booking-in to collection.
+Disc brakes are inspected every six months; report any worn pads to the manager the same day.
+Club rides leave on Tuesdays at 19:30. Attendance counts towards ride leader records.
+First aid kits are checked monthly. Replace any item past its expiry date."""
 
 def chunk(text):
     return [s.strip() for s in re.split(r"(?<=\.)\s+", text) if s.strip()]
@@ -14447,19 +14447,19 @@ def build_prompt(question, context):
     pass
 
 chunks = chunk(handbook)
-q = "How often are BA sets checked?"
+q = "How often are hire bikes checked?"
 top = retrieve(q, chunks)
 print(build_prompt(q, top))`,
-task:R`Implement cosine, retrieval and the prompt. The first retrieved chunk must be the BA sets sentence, shown as [[[1] BA sets must be checked weekly…]], with an instruction to use only the context.`,
+task:R`Implement cosine, retrieval and the prompt. The first retrieved chunk must be the hire bikes sentence, shown as [[[1] Hire bikes must be checked weekly…]], with an instruction to use only the context.`,
 hint:R`[[sorted(chunks, key=lambda ch: cosine(vec(question), vec(ch)), reverse=True)[:k]]]`,
 sol:R`import re, math
 from collections import Counter
 
-handbook = """BA sets must be checked weekly and after every use. Record the cylinder pressure on the BA board.
-Turnout target for retained crews is five minutes from alert to the appliance leaving.
-Hydrants are inspected annually; report any defects to Control the same day.
-Drill nights are Tuesdays at 19:30. Attendance counts towards competence records.
-IEC packs are checked monthly. Replace any item past its expiry date."""
+handbook = """Hire bikes must be checked weekly and after every use. Record the tyre pressure on the hire board.
+The target for a standard service is under one hour from booking-in to collection.
+Disc brakes are inspected every six months; report any worn pads to the manager the same day.
+Club rides leave on Tuesdays at 19:30. Attendance counts towards ride leader records.
+First aid kits are checked monthly. Replace any item past its expiry date."""
 
 def chunk(text):
     return [s.strip() for s in re.split(r"(?<=\.)\s+", text) if s.strip()]
@@ -14484,10 +14484,10 @@ def build_prompt(question, context):
             f"Context:\n{ctx}\n\nQuestion: {question}\nAnswer:")
 
 chunks = chunk(handbook)
-q = "How often are BA sets checked?"
+q = "How often are hire bikes checked?"
 top = retrieve(q, chunks)
 print(build_prompt(q, top))`,
-ok:(c,o)=>/\[1\] BA sets must be checked weekly/.test(o)&&/only/i.test(o)&&/Question: How often are BA sets checked\?/.test(o) },
+ok:(c,o)=>/\[1\] Hire bikes must be checked weekly/.test(o)&&/only/i.test(o)&&/Question: How often are hire bikes checked\?/.test(o) },
 
 { t:'ai', title:'AI agents and tool use', lang:'py',
 body:R`An **AI agent** is a language model in a **loop** that can call **tools**:
@@ -14502,7 +14502,7 @@ The model never runs anything itself; **your code** decides what's allowed, whic
 Here the "model" is a scripted stand-in so the loop is testable, but the agent loop, tool registry and safety checks are exactly what real agents use, including the system you're talking to right now.`,
 code:R`import json
 
-def get_shift(day):      return {"mon": "Day 07:00-15:00", "tue": "Drill 19:30"}.get(day, "Off")
+def get_shift(day):      return {"mon": "Day 07:00-15:00", "tue": "Club ride 19:30"}.get(day, "Off")
 def calculator(expr):    return str(eval(expr, {"__builtins__": {}}, {}))
 def send_message(to, text): return f"SENT to {to}: {text}"
 
@@ -14514,8 +14514,8 @@ def fake_model(history):
     steps = [
         {"tool": "get_shift", "args": {"day": "tue"}},
         {"tool": "calculator", "args": {"expr": "19.5 - 2"}},
-        {"tool": "send_message", "args": {"to": "Ann", "text": "Drill Tuesday 19:30"}},
-        {"answer": "Tuesday is drill at 19:30; I've messaged Ann."},
+        {"tool": "send_message", "args": {"to": "Ann", "text": "Club ride Tuesday 19:30"}},
+        {"answer": "Tuesday is the club ride at 19:30; I've messaged Ann."},
     ]
     return steps[sum(1 for h in history if h["role"] == "tool")]
 
@@ -14534,7 +14534,7 @@ task:R`Implement the loop. It should log each tool result (including [[SENT to A
 hint:R`[[if "answer" in reply: return reply["answer"]]]; then [[name, args = reply["tool"], reply["args"]]].`,
 sol:R`import json
 
-def get_shift(day):      return {"mon": "Day 07:00-15:00", "tue": "Drill 19:30"}.get(day, "Off")
+def get_shift(day):      return {"mon": "Day 07:00-15:00", "tue": "Club ride 19:30"}.get(day, "Off")
 def calculator(expr):    return str(eval(expr, {"__builtins__": {}}, {}))
 def send_message(to, text): return f"SENT to {to}: {text}"
 
@@ -14546,8 +14546,8 @@ def fake_model(history):
     steps = [
         {"tool": "get_shift", "args": {"day": "tue"}},
         {"tool": "calculator", "args": {"expr": "19.5 - 2"}},
-        {"tool": "send_message", "args": {"to": "Ann", "text": "Drill Tuesday 19:30"}},
-        {"answer": "Tuesday is drill at 19:30; I've messaged Ann."},
+        {"tool": "send_message", "args": {"to": "Ann", "text": "Club ride Tuesday 19:30"}},
+        {"answer": "Tuesday is the club ride at 19:30; I've messaged Ann."},
     ]
     return steps[sum(1 for h in history if h["role"] == "tool")]
 
@@ -14569,33 +14569,33 @@ def run_agent(goal, confirm=lambda call: False, max_steps=6):
     return "Stopped: too many steps"
 
 print(run_agent("What's on Tuesday? Tell Ann.", confirm=lambda call: call["args"]["to"] == "Ann"))`,
-ok:(c,o)=>/tool get_shift -> Drill 19:30/.test(o)&&/tool calculator -> 17\.5/.test(o)&&/SENT to Ann/.test(o)&&/messaged Ann/.test(o) },
+ok:(c,o)=>/tool get_shift -> Club ride 19:30/.test(o)&&/tool calculator -> 17\.5/.test(o)&&/SENT to Ann/.test(o)&&/messaged Ann/.test(o) },
 
 );
-const DB_FIRE = R`
-CREATE TABLE stations (id INTEGER PRIMARY KEY, name TEXT NOT NULL, town TEXT, crew_size INTEGER, opened INTEGER);
-INSERT INTO stations VALUES
+const DB_BIKE = R`
+CREATE TABLE workshops (id INTEGER PRIMARY KEY, name TEXT NOT NULL, town TEXT, staff INTEGER, opened INTEGER);
+INSERT INTO workshops VALUES
  (12,'Rhyl','Rhyl',24,1974),(25,'Abergele','Abergele',14,1968),(31,'Colwyn Bay','Colwyn Bay',20,1981),
  (33,'Llandudno','Llandudno',18,1959),(40,'Conwy','Conwy',12,1990),(52,'Denbigh','Denbigh',11,NULL);
-CREATE TABLE crew (id INTEGER PRIMARY KEY, name TEXT, station_id INTEGER, role TEXT, hours INTEGER, joined TEXT, manager_id INTEGER);
-INSERT INTO crew VALUES
- (1,'Ann Jones',25,'Watch Manager',210,'2009-04-01',NULL),(2,'Bob Evans',25,'Firefighter',120,'2018-09-15',1),
- (3,'Cerys Hughes',12,'Crew Manager',180,'2012-02-20',NULL),(4,'Dafydd Roberts',12,'Firefighter',95,'2021-06-01',3),
- (5,'Elin Davies',31,'Firefighter',140,'2016-11-11',NULL),(6,'Gareth Lewis',25,'Firefighter',60,'2023-01-09',1),
- (7,'Huw Price',33,'Watch Manager',200,'2005-03-30',NULL),(8,'Iola Thomas',33,'Firefighter',NULL,'2024-05-20',7),
- (9,'Jac Morgan',40,'Firefighter',75,'2020-08-08',NULL),(10,'Lowri Pugh',12,'Firefighter',150,'2017-07-07',3);
-CREATE TABLE incidents (id INTEGER PRIMARY KEY, station_id INTEGER, type TEXT, date TEXT, minutes INTEGER, casualties INTEGER);
-INSERT INTO incidents VALUES
- (1,25,'Fire','2026-11-01',45,0),(2,25,'RTC','2026-11-03',80,2),(3,12,'Fire','2026-11-03',120,1),
- (4,12,'Flood','2026-11-05',200,0),(5,31,'RTC','2026-11-08',60,1),(6,33,'Fire','2026-11-09',30,0),
- (7,25,'Alarm','2026-11-12',15,0),(8,12,'RTC','2026-11-15',90,3),(9,40,'Fire','2026-11-18',55,0),
- (10,33,'Rescue','2026-11-20',140,1),(11,25,'Fire','2026-11-22',70,0),(12,12,'Alarm','2026-11-25',20,0);
+CREATE TABLE mechanics (id INTEGER PRIMARY KEY, name TEXT, workshop_id INTEGER, role TEXT, hours INTEGER, joined TEXT, manager_id INTEGER);
+INSERT INTO mechanics VALUES
+ (1,'Ann Jones',25,'Workshop Manager',210,'2009-04-01',NULL),(2,'Bob Evans',25,'Mechanic',120,'2018-09-15',1),
+ (3,'Cerys Hughes',12,'Lead Mechanic',180,'2012-02-20',NULL),(4,'Dafydd Roberts',12,'Mechanic',95,'2021-06-01',3),
+ (5,'Elin Davies',31,'Mechanic',140,'2016-11-11',NULL),(6,'Gareth Lewis',25,'Mechanic',60,'2023-01-09',1),
+ (7,'Huw Price',33,'Workshop Manager',200,'2005-03-30',NULL),(8,'Iola Thomas',33,'Mechanic',NULL,'2024-05-20',7),
+ (9,'Jac Morgan',40,'Mechanic',75,'2020-08-08',NULL),(10,'Lowri Pugh',12,'Mechanic',150,'2017-07-07',3);
+CREATE TABLE jobs (id INTEGER PRIMARY KEY, workshop_id INTEGER, type TEXT, date TEXT, minutes INTEGER, parts INTEGER);
+INSERT INTO jobs VALUES
+ (1,25,'Flat','2026-11-01',45,0),(2,25,'Repair','2026-11-03',80,2),(3,12,'Flat','2026-11-03',120,1),
+ (4,12,'Fork','2026-11-05',200,0),(5,31,'Repair','2026-11-08',60,1),(6,33,'Flat','2026-11-09',30,0),
+ (7,25,'Adjust','2026-11-12',15,0),(8,12,'Repair','2026-11-15',90,3),(9,40,'Flat','2026-11-18',55,0),
+ (10,33,'Respoke','2026-11-20',140,1),(11,25,'Flat','2026-11-22',70,0),(12,12,'Adjust','2026-11-25',20,0);
 `;
 const DB_SHOP = R`
 CREATE TABLE customers (id INTEGER PRIMARY KEY, name TEXT, postcode TEXT, joined TEXT);
 INSERT INTO customers VALUES (1,'Ann','LL22 7AB','2025-01-10'),(2,'Bob','LL18 1AA','2025-03-02'),(3,'Cat','LL30 2CD','2025-06-21'),(4,'Dan','LL29 8AB','2026-02-14');
 CREATE TABLE products (id INTEGER PRIMARY KEY, name TEXT, price REAL, category TEXT);
-INSERT INTO products VALUES (1,'Hose reel',49.99,'Kit'),(2,'Torch',12.50,'Kit'),(3,'Gloves',8.00,'Clothing'),(4,'Helmet lamp',22.00,'Kit'),(5,'Socks',4.50,'Clothing');
+INSERT INTO products VALUES (1,'Pump',49.99,'Kit'),(2,'Torch',12.50,'Kit'),(3,'Gloves',8.00,'Clothing'),(4,'Helmet lamp',22.00,'Kit'),(5,'Socks',4.50,'Clothing');
 CREATE TABLE orders (id INTEGER PRIMARY KEY, customer_id INTEGER, date TEXT, status TEXT);
 INSERT INTO orders VALUES (1,1,'2026-11-02','delivered'),(2,1,'2026-11-20','delivered'),(3,2,'2026-11-21','failed'),(4,3,'2026-11-25','out for delivery'),(5,1,'2026-11-28','delivered');
 CREATE TABLE order_items (order_id INTEGER, product_id INTEGER, qty INTEGER);
@@ -14604,111 +14604,111 @@ INSERT INTO order_items VALUES (1,1,1),(1,3,2),(2,2,3),(3,5,4),(4,4,1),(4,2,1),(
 
 MORE.push(
 
-{ t:'sql', title:'What is a database?', lang:'sql', setup:DB_FIRE,
+{ t:'sql', title:'What is a database?', lang:'sql', setup:DB_BIKE,
 body:R`A **relational database** stores data in **tables**: rows (records) and columns (fields), like spreadsheets that are strict about types and can link to each other. Almost every app you've used keeps its data this way.
 
 **SQL** (Structured Query Language) is how you ask a database questions. You describe **what** you want, and the database works out **how** to get it fast.
 ~~~
-SELECT * FROM stations;
+SELECT * FROM workshops;
 ~~~
 - [[SELECT]] chooses columns ([[*]] means all)
 - [[FROM]] names the table
 - End statements with [[;]]. Keywords are traditionally UPPERCASE (SQL doesn't mind, but it's easier to read).
 
 This line uses **SQLite**, the database built into every phone, browser and Python install. Open "Show the database" above the editor to see the tables you can query.`,
-code:R`-- Show every row and column from the stations table
+code:R`-- Show every row and column from the workshops table
 `,
-task:R`Write a query that returns everything from [[stations]].`,
-hint:R`[[SELECT * FROM stations;]]`,
-sol:R`SELECT * FROM stations;`,
-ok:(c,o)=>/^id \| name \| town \| crew_size \| opened$/m.test(o)&&(o.match(/\n/g)||[]).length>=6 },
+task:R`Write a query that returns everything from [[workshops]].`,
+hint:R`[[SELECT * FROM workshops;]]`,
+sol:R`SELECT * FROM workshops;`,
+ok:(c,o)=>/^id \| name \| town \| staff \| opened$/m.test(o)&&(o.match(/\n/g)||[]).length>=6 },
 
-{ t:'sql', title:'Choosing columns and aliases', lang:'sql', setup:DB_FIRE,
+{ t:'sql', title:'Choosing columns and aliases', lang:'sql', setup:DB_BIKE,
 body:R`List only the columns you need. It's faster, and the results are easier to read:
 ~~~
-SELECT name, town FROM stations;
+SELECT name, town FROM workshops;
 ~~~
 Rename a column in the results with [[AS]] (an **alias**):
 ~~~
-SELECT name AS station, crew_size AS crew FROM stations;
+SELECT name AS workshop, staff AS mechanics FROM workshops;
 ~~~
-Use double quotes for aliases containing spaces: [[AS "Crew size"]]. Comments start with [[--]].`,
-code:R`-- Show each crew member's name and role, with the columns renamed to member and position
+Use double quotes for aliases containing spaces: [[AS "Staff count"]]. Comments start with [[--]].`,
+code:R`-- Show each mechanic's name and role, with the columns renamed to member and position
 `,
-task:R`Select [[name]] and [[role]] from [[crew]], aliased as [[member]] and [[position]].`,
-hint:R`[[SELECT name AS member, role AS position FROM crew;]]`,
-sol:R`SELECT name AS member, role AS position FROM crew;`,
-ok:(c,o)=>/^member \| position$/m.test(o)&&/Ann Jones \| Watch Manager/.test(o) },
+task:R`Select [[name]] and [[role]] from [[mechanics]], aliased as [[member]] and [[position]].`,
+hint:R`[[SELECT name AS member, role AS position FROM mechanics;]]`,
+sol:R`SELECT name AS member, role AS position FROM mechanics;`,
+ok:(c,o)=>/^member \| position$/m.test(o)&&/Ann Jones \| Workshop Manager/.test(o) },
 
-{ t:'sql', title:'Filtering with WHERE', lang:'sql', setup:DB_FIRE,
+{ t:'sql', title:'Filtering with WHERE', lang:'sql', setup:DB_BIKE,
 body:R`[[WHERE]] keeps only the rows that match a condition:
 ~~~
-SELECT name, hours FROM crew WHERE hours > 100;
-SELECT * FROM incidents WHERE type = 'Fire';
+SELECT name, hours FROM mechanics WHERE hours > 100;
+SELECT * FROM jobs WHERE type = 'Flat';
 ~~~
 - Comparisons: [[=]], [[<>]] (not equal; [[!=]] also works), [[<]], [[>]], [[<=]], [[>=]]
-- Text goes in **single quotes**: [['Fire']]
-- In SQLite, [[=]] on text is case-sensitive: 'fire' won't match 'Fire'`,
-code:R`-- All incidents attended by station 25
+- Text goes in **single quotes**: [['Flat']]
+- In SQLite, [[=]] on text is case-sensitive: 'flat' won't match 'Flat'`,
+code:R`-- All jobs attended by workshop 25
 `,
-task:R`Return the [[id]], [[type]] and [[date]] of every incident where [[station_id]] is 25.`,
-hint:R`[[WHERE station_id = 25]]`,
-sol:R`SELECT id, type, date FROM incidents WHERE station_id = 25;`,
-ok:(c,o)=>/^id \| type \| date$/m.test(o)&&(o.match(/^\d+ \| /gm)||[]).length===4&&/^11 \| Fire \| 2026-11-22$/m.test(o) },
+task:R`Return the [[id]], [[type]] and [[date]] of every job where [[workshop_id]] is 25.`,
+hint:R`[[WHERE workshop_id = 25]]`,
+sol:R`SELECT id, type, date FROM jobs WHERE workshop_id = 25;`,
+ok:(c,o)=>/^id \| type \| date$/m.test(o)&&(o.match(/^\d+ \| /gm)||[]).length===4&&/^11 \| Flat \| 2026-11-22$/m.test(o) },
 
-{ t:'sql', title:'AND, OR and NOT', lang:'sql', setup:DB_FIRE,
+{ t:'sql', title:'AND, OR and NOT', lang:'sql', setup:DB_BIKE,
 body:R`Combine conditions:
 ~~~
-WHERE type = 'Fire' AND minutes > 50
-WHERE type = 'Fire' OR type = 'RTC'
-WHERE NOT type = 'Alarm'
+WHERE type = 'Flat' AND minutes > 50
+WHERE type = 'Flat' OR type = 'Repair'
+WHERE NOT type = 'Adjust'
 ~~~
 **AND binds tighter than OR**, so always use brackets when mixing them:
 ~~~
-WHERE station_id = 25 AND (type = 'Fire' OR type = 'RTC')
+WHERE workshop_id = 25 AND (type = 'Flat' OR type = 'Repair')
 ~~~
-Without the brackets, that would mean "(station 25 fires) OR (any RTC anywhere)", a classic bug.`,
-code:R`-- Station 12 incidents that were either RTCs or lasted over 150 minutes
+Without the brackets, that would mean "(workshop 25 flats) OR (any repair anywhere)", a classic bug.`,
+code:R`-- Workshop 12 jobs that were either repairs or lasted over 150 minutes
 `,
-task:R`Return [[id]], [[type]] and [[minutes]] for station 12 incidents that were an [['RTC']] **or** lasted more than 150 minutes.`,
+task:R`Return [[id]], [[type]] and [[minutes]] for workshop 12 jobs that were an [['Repair']] **or** lasted more than 150 minutes.`,
 hint:R`Brackets around the OR part.`,
-sol:R`SELECT id, type, minutes FROM incidents WHERE station_id = 12 AND (type = 'RTC' OR minutes > 150);`,
-ok:(c,o)=>{const r=(o.match(/^\d+ \| /gm)||[]).length;return r===2&&/^4 \| Flood \| 200$/m.test(o)&&/^8 \| RTC \| 90$/m.test(o)} },
+sol:R`SELECT id, type, minutes FROM jobs WHERE workshop_id = 12 AND (type = 'Repair' OR minutes > 150);`,
+ok:(c,o)=>{const r=(o.match(/^\d+ \| /gm)||[]).length;return r===2&&/^4 \| Fork \| 200$/m.test(o)&&/^8 \| Repair \| 90$/m.test(o)} },
 
-{ t:'sql', title:'Sorting and limiting', lang:'sql', setup:DB_FIRE,
+{ t:'sql', title:'Sorting and limiting', lang:'sql', setup:DB_BIKE,
 body:R`Rows come back in no guaranteed order unless you say so:
 ~~~
-SELECT name, hours FROM crew ORDER BY hours DESC;
+SELECT name, hours FROM mechanics ORDER BY hours DESC;
 ~~~
 - [[ASC]] (default) smallest first, [[DESC]] largest first
-- Sort by several columns: [[ORDER BY station_id, name]]
+- Sort by several columns: [[ORDER BY workshop_id, name]]
 - [[LIMIT 3]] returns only the first 3 rows; [[LIMIT 3 OFFSET 3]] gets the next 3 (that's how apps page through results)
 
 "Top N" questions are always [[ORDER BY … DESC LIMIT N]].`,
-code:R`-- The three longest incidents
+code:R`-- The three longest jobs
 `,
-task:R`Return [[type]], [[date]] and [[minutes]] of the 3 longest incidents, longest first.`,
+task:R`Return [[type]], [[date]] and [[minutes]] of the 3 longest jobs, longest first.`,
 hint:R`[[ORDER BY minutes DESC LIMIT 3]]`,
-sol:R`SELECT type, date, minutes FROM incidents ORDER BY minutes DESC LIMIT 3;`,
-ok:(c,o)=>/^type \| date \| minutes\nFlood \| 2026-11-05 \| 200\nRescue \| 2026-11-20 \| 140\nFire \| 2026-11-03 \| 120$/m.test(o) },
+sol:R`SELECT type, date, minutes FROM jobs ORDER BY minutes DESC LIMIT 3;`,
+ok:(c,o)=>/^type \| date \| minutes\nFork \| 2026-11-05 \| 200\nRespoke \| 2026-11-20 \| 140\nFlat \| 2026-11-03 \| 120$/m.test(o) },
 
-{ t:'sql', title:'IN, BETWEEN and LIKE', lang:'sql', setup:DB_FIRE,
+{ t:'sql', title:'IN, BETWEEN and LIKE', lang:'sql', setup:DB_BIKE,
 body:R`Handy shortcuts in WHERE:
 
-- [[type IN ('Fire', 'RTC', 'Rescue')]] instead of many ORs
+- [[type IN ('Flat', 'Repair', 'Respoke')]] instead of many ORs
 - [[minutes BETWEEN 30 AND 90]] (both ends included)
 - [[date BETWEEN '2026-11-01' AND '2026-11-15']] works because ISO dates sort as text
 - [[LIKE]] for patterns: [[%]] means any characters, [[_]] exactly one. [[name LIKE 'D%']] starts with D. (In SQLite, LIKE ignores case for English letters.)
 - [[NOT IN]], [[NOT LIKE]], [[NOT BETWEEN]]`,
-code:R`-- Crew whose names contain "ev" (any case), and incidents in the first half of November that were Fire or Flood
+code:R`-- Mechanics whose names contain "ev" (any case), and jobs in the first half of November that were Flat or Fork
 `,
-task:R`Write **two** queries: crew [[name]]s matching [['%ev%']], then incident [[id]], [[type]] for types [[IN ('Fire','Flood')]] with dates [[BETWEEN '2026-11-01' AND '2026-11-15']].`,
+task:R`Write **two** queries: mechanics [[name]]s matching [['%ev%']], then job [[id]], [[type]] for types [[IN ('Flat','Fork')]] with dates [[BETWEEN '2026-11-01' AND '2026-11-15']].`,
 hint:R`Two SELECT statements, each ending with a semicolon.`,
-sol:R`SELECT name FROM crew WHERE name LIKE '%ev%';
-SELECT id, type FROM incidents WHERE type IN ('Fire', 'Flood') AND date BETWEEN '2026-11-01' AND '2026-11-15';`,
-ok:(c,o)=>/^name\nBob Evans$/m.test(o)&&/^1 \| Fire$/m.test(o)&&/^4 \| Flood$/m.test(o)&&/^6 \| Fire$/m.test(o)&&!/^9 \| Fire$/m.test(o) },
+sol:R`SELECT name FROM mechanics WHERE name LIKE '%ev%';
+SELECT id, type FROM jobs WHERE type IN ('Flat', 'Fork') AND date BETWEEN '2026-11-01' AND '2026-11-15';`,
+ok:(c,o)=>/^name\nBob Evans$/m.test(o)&&/^1 \| Flat$/m.test(o)&&/^4 \| Fork$/m.test(o)&&/^6 \| Flat$/m.test(o)&&!/^9 \| Flat$/m.test(o) },
 
-{ t:'sql', title:'NULL: missing values', lang:'sql', setup:DB_FIRE,
+{ t:'sql', title:'NULL: missing values', lang:'sql', setup:DB_BIKE,
 body:R`[[NULL]] means **unknown or missing**, not zero and not an empty string. It behaves unusually:
 
 - Any comparison with NULL gives NULL (treated as false): [[hours = NULL]] never matches anything!
@@ -14716,34 +14716,34 @@ body:R`[[NULL]] means **unknown or missing**, not zero and not an empty string. 
 - [[COALESCE(hours, 0)]] returns the first non-NULL value, giving a default
 - Aggregates like [[AVG]] skip NULLs, which can quietly change your answers
 
-In the data, Denbigh's opening year and one crew member's hours are NULL.`,
-code:R`-- 1. crew members with no recorded hours
--- 2. every crew member's name and hours, showing 0 instead of NULL, as "hours_logged"
+In the data, Denbigh's opening year and one mechanic's hours are NULL.`,
+code:R`-- 1. mechanics with no recorded hours
+-- 2. every mechanic's name and hours, showing 0 instead of NULL, as "hours_logged"
 `,
-task:R`Find crew with [[hours IS NULL]], then list [[name]] and [[COALESCE(hours, 0) AS hours_logged]] for everyone.`,
-hint:R`[[SELECT name, COALESCE(hours, 0) AS hours_logged FROM crew;]]`,
-sol:R`SELECT name FROM crew WHERE hours IS NULL;
-SELECT name, COALESCE(hours, 0) AS hours_logged FROM crew;`,
+task:R`Find mechanics with [[hours IS NULL]], then list [[name]] and [[COALESCE(hours, 0) AS hours_logged]] for everyone.`,
+hint:R`[[SELECT name, COALESCE(hours, 0) AS hours_logged FROM mechanics;]]`,
+sol:R`SELECT name FROM mechanics WHERE hours IS NULL;
+SELECT name, COALESCE(hours, 0) AS hours_logged FROM mechanics;`,
 ok:(c,o)=>/^name\nIola Thomas$/m.test(o)&&/^Iola Thomas \| 0$/m.test(o)&&/hours_logged/.test(o) },
 
-{ t:'sql', title:'DISTINCT values', lang:'sql', setup:DB_FIRE,
+{ t:'sql', title:'DISTINCT values', lang:'sql', setup:DB_BIKE,
 body:R`[[SELECT DISTINCT]] removes duplicate rows from the result:
 ~~~
-SELECT DISTINCT type FROM incidents;
+SELECT DISTINCT type FROM jobs;
 ~~~
-With several columns, it removes duplicate **combinations**: [[SELECT DISTINCT station_id, type]].
+With several columns, it removes duplicate **combinations**: [[SELECT DISTINCT workshop_id, type]].
 
 [[COUNT(DISTINCT type)]] counts the different values. It's a quick way to explore a new dataset: which categories exist, and how many?`,
-code:R`-- 1. the different incident types, alphabetically
--- 2. how many different stations have attended an incident (as "stations")
+code:R`-- 1. the different job types, alphabetically
+-- 2. how many different workshops have attended an job (as "workshops")
 `,
-task:R`List [[DISTINCT type]] sorted A–Z, then [[COUNT(DISTINCT station_id) AS stations]] from incidents.`,
-hint:R`[[SELECT COUNT(DISTINCT station_id) AS stations FROM incidents;]]`,
-sol:R`SELECT DISTINCT type FROM incidents ORDER BY type;
-SELECT COUNT(DISTINCT station_id) AS stations FROM incidents;`,
-ok:(c,o)=>/^type\nAlarm\nFire\nFlood\nRTC\nRescue$/m.test(o)&&/^stations\n5$/m.test(o) },
+task:R`List [[DISTINCT type]] sorted A–Z, then [[COUNT(DISTINCT workshop_id) AS workshops]] from jobs.`,
+hint:R`[[SELECT COUNT(DISTINCT workshop_id) AS workshops FROM jobs;]]`,
+sol:R`SELECT DISTINCT type FROM jobs ORDER BY type;
+SELECT COUNT(DISTINCT workshop_id) AS workshops FROM jobs;`,
+ok:(c,o)=>/^type\nAdjust\nFlat\nFork\nRepair\nRespoke$/m.test(o)&&/^workshops\n5$/m.test(o) },
 
-{ t:'sql', title:'Calculations and text functions', lang:'sql', setup:DB_FIRE,
+{ t:'sql', title:'Calculations and text functions', lang:'sql', setup:DB_BIKE,
 body:R`SELECT can compute new values:
 
 - Arithmetic: [[minutes / 60.0 AS hours]]. Integer division truncates ([[90 / 60]] is 1), so use [[60.0]] for decimals.
@@ -14752,14 +14752,14 @@ body:R`SELECT can compute new values:
 - [[INSTR(text, 'x')]] finds a position
 
 You can ORDER BY a calculated alias.`,
-code:R`-- For each incident: id, minutes converted to hours (1 decimal) as hours, and a label like "FIRE on 2026-11-01"
+code:R`-- For each job: id, minutes converted to hours (1 decimal) as hours, and a label like "FLAT on 2026-11-01"
 `,
 task:R`Select [[id]], [[ROUND(minutes / 60.0, 1) AS hours]] and [[UPPER(type) || ' on ' || date AS label]], ordered by hours descending.`,
 hint:R`[[ORDER BY hours DESC]]`,
-sol:R`SELECT id, ROUND(minutes / 60.0, 1) AS hours, UPPER(type) || ' on ' || date AS label FROM incidents ORDER BY hours DESC;`,
-ok:(c,o)=>/^id \| hours \| label\n4 \| 3\.3 \| FLOOD on 2026-11-05$/m.test(o)&&/\| 0\.3 \| ALARM on/.test(o) },
+sol:R`SELECT id, ROUND(minutes / 60.0, 1) AS hours, UPPER(type) || ' on ' || date AS label FROM jobs ORDER BY hours DESC;`,
+ok:(c,o)=>/^id \| hours \| label\n4 \| 3\.3 \| FORK on 2026-11-05$/m.test(o)&&/\| 0\.3 \| ADJUST on/.test(o) },
 
-{ t:'sql', title:'Aggregate functions', lang:'sql', setup:DB_FIRE,
+{ t:'sql', title:'Aggregate functions', lang:'sql', setup:DB_BIKE,
 body:R`Aggregates squash many rows into one answer:
 
 - [[COUNT(*)]] counts rows; [[COUNT(column)]] counts non-NULL values
@@ -14767,47 +14767,47 @@ body:R`Aggregates squash many rows into one answer:
 - [[GROUP_CONCAT(name, ', ')]] joins text values into one string
 
 ~~~
-SELECT COUNT(*) AS incidents, SUM(minutes) AS total_minutes FROM incidents;
+SELECT COUNT(*) AS jobs, SUM(minutes) AS total_minutes FROM jobs;
 ~~~
-Combine with WHERE to aggregate a subset. Remember AVG ignores NULLs, so [[AVG(hours)]] averages only the crew with recorded hours.`,
-code:R`-- One row: number of incidents, total casualties, average minutes (rounded to 1), longest incident
+Combine with WHERE to aggregate a subset. Remember AVG ignores NULLs, so [[AVG(hours)]] averages only the mechanics with recorded hours.`,
+code:R`-- One row: number of jobs, total parts, average minutes (rounded to 1), longest job
 `,
-task:R`Return [[COUNT(*) AS incidents]], [[SUM(casualties) AS casualties]], [[ROUND(AVG(minutes), 1) AS avg_minutes]] and [[MAX(minutes) AS longest]].`,
+task:R`Return [[COUNT(*) AS jobs]], [[SUM(parts) AS parts]], [[ROUND(AVG(minutes), 1) AS avg_minutes]] and [[MAX(minutes) AS longest]].`,
 hint:R`All four aggregates in one SELECT, with no GROUP BY.`,
-sol:R`SELECT COUNT(*) AS incidents, SUM(casualties) AS casualties, ROUND(AVG(minutes), 1) AS avg_minutes, MAX(minutes) AS longest FROM incidents;`,
-ok:(c,o)=>/^incidents \| casualties \| avg_minutes \| longest\n12 \| 8 \| 77\.1 \| 200$/m.test(o) },
+sol:R`SELECT COUNT(*) AS jobs, SUM(parts) AS parts, ROUND(AVG(minutes), 1) AS avg_minutes, MAX(minutes) AS longest FROM jobs;`,
+ok:(c,o)=>/^jobs \| parts \| avg_minutes \| longest\n12 \| 8 \| 77\.1 \| 200$/m.test(o) },
 
-{ t:'sql', title:'GROUP BY', lang:'sql', setup:DB_FIRE,
+{ t:'sql', title:'GROUP BY', lang:'sql', setup:DB_BIKE,
 body:R`[[GROUP BY]] splits rows into groups and runs the aggregate **once per group**:
 ~~~
-SELECT type, COUNT(*) AS n FROM incidents GROUP BY type;
+SELECT type, COUNT(*) AS n FROM jobs GROUP BY type;
 ~~~
 **Rule**: every column in SELECT must either be in the GROUP BY or inside an aggregate. (SQLite lets you break this rule and silently picks a random row, a sneaky source of wrong answers. Stricter databases like PostgreSQL refuse.)
 
-You can group by several columns: [[GROUP BY station_id, type]].`,
-code:R`-- Incidents per station: station_id, number of incidents, total minutes; busiest first
+You can group by several columns: [[GROUP BY workshop_id, type]].`,
+code:R`-- Jobs per workshop: workshop_id, number of jobs, total minutes; busiest first
 `,
-task:R`Return [[station_id]], [[COUNT(*) AS incidents]] and [[SUM(minutes) AS minutes]] per station, ordered by incidents descending then station_id.`,
-hint:R`[[GROUP BY station_id ORDER BY incidents DESC, station_id]]`,
-sol:R`SELECT station_id, COUNT(*) AS incidents, SUM(minutes) AS minutes FROM incidents GROUP BY station_id ORDER BY incidents DESC, station_id;`,
-ok:(c,o)=>/^station_id \| incidents \| minutes\n12 \| 4 \| 430\n25 \| 4 \| 210\n33 \| 2 \| 170\n31 \| 1 \| 60\n40 \| 1 \| 55$/m.test(o) },
+task:R`Return [[workshop_id]], [[COUNT(*) AS jobs]] and [[SUM(minutes) AS minutes]] per workshop, ordered by jobs descending then workshop_id.`,
+hint:R`[[GROUP BY workshop_id ORDER BY jobs DESC, workshop_id]]`,
+sol:R`SELECT workshop_id, COUNT(*) AS jobs, SUM(minutes) AS minutes FROM jobs GROUP BY workshop_id ORDER BY jobs DESC, workshop_id;`,
+ok:(c,o)=>/^workshop_id \| jobs \| minutes\n12 \| 4 \| 430\n25 \| 4 \| 210\n33 \| 2 \| 170\n31 \| 1 \| 60\n40 \| 1 \| 55$/m.test(o) },
 
-{ t:'sql', title:'HAVING', lang:'sql', setup:DB_FIRE,
+{ t:'sql', title:'HAVING', lang:'sql', setup:DB_BIKE,
 body:R`[[WHERE]] filters **rows before** grouping. [[HAVING]] filters **groups after** aggregating:
 ~~~
 SELECT type, COUNT(*) AS n
-FROM incidents
+FROM jobs
 WHERE date >= '2026-11-05'      -- rows first
 GROUP BY type
 HAVING COUNT(*) >= 2;           -- then groups
 ~~~
 The logical order a query runs in: **FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY → LIMIT**. That explains why you can't use a SELECT alias in WHERE.`,
-code:R`-- Incident types with a total of more than 150 minutes, considering only incidents with at least one minute logged
+code:R`-- Job types with a total of more than 150 minutes, considering only jobs with at least one minute logged
 `,
 task:R`Return [[type]] and [[SUM(minutes) AS total]] grouped by type, keeping only groups where the total is over 150, largest first.`,
 hint:R`[[HAVING SUM(minutes) > 150]]`,
-sol:R`SELECT type, SUM(minutes) AS total FROM incidents WHERE minutes > 0 GROUP BY type HAVING SUM(minutes) > 150 ORDER BY total DESC;`,
-ok:(c,o)=>/^type \| total\nFire \| 320\nRTC \| 230\nFlood \| 200$/m.test(o) },
+sol:R`SELECT type, SUM(minutes) AS total FROM jobs WHERE minutes > 0 GROUP BY type HAVING SUM(minutes) > 150 ORDER BY total DESC;`,
+ok:(c,o)=>/^type \| total\nFlat \| 320\nRepair \| 230\nFork \| 200$/m.test(o) },
 
 { t:'sql', title:'Creating tables', lang:'sql', setup:'',
 body:R`[[CREATE TABLE]] defines a table's columns and their types:
@@ -14853,40 +14853,40 @@ sol:R`INSERT INTO drivers (name, van, started) VALUES
 SELECT * FROM drivers ORDER BY id;`,
 ok:(c,o)=>(o.match(/^\d \| /gm)||[]).length===3&&/O'Brien/.test(o)&&/^1 \| /m.test(o) },
 
-{ t:'sql', title:'Updating rows', lang:'sql', setup:DB_FIRE,
+{ t:'sql', title:'Updating rows', lang:'sql', setup:DB_BIKE,
 body:R`[[UPDATE]] changes existing rows:
 ~~~
-UPDATE crew SET role = 'Crew Manager' WHERE id = 2;
-UPDATE crew SET hours = hours + 10 WHERE station_id = 25;
+UPDATE mechanics SET role = 'Lead Mechanic' WHERE id = 2;
+UPDATE mechanics SET hours = hours + 10 WHERE workshop_id = 25;
 ~~~
-**Always** write the WHERE clause first. [[UPDATE crew SET hours = 0]] with no WHERE changes **every** row. A good habit: run the matching SELECT with the same WHERE first, to see exactly which rows you'll change.
+**Always** write the WHERE clause first. [[UPDATE mechanics SET hours = 0]] with no WHERE changes **every** row. A good habit: run the matching SELECT with the same WHERE first, to see exactly which rows you'll change.
 
 [[SELECT changes();]] tells you how many rows the last statement changed.`,
 code:R`-- Iola's hours are missing: set them to 30.
--- Promote Bob Evans (id 2) to Crew Manager.
--- Then show name, role, hours for station 25 and 33 crew, ordered by id.
+-- Promote Bob Evans (id 2) to Lead Mechanic.
+-- Then show name, role, hours for workshop 25 and 33 mechanics, ordered by id.
 `,
-task:R`Two UPDATEs (Iola's hours to 30 by id, Bob's role), then select [[name, role, hours]] for stations 25 and 33.`,
-hint:R`[[UPDATE crew SET hours = 30 WHERE id = 8;]]`,
-sol:R`UPDATE crew SET hours = 30 WHERE id = 8;
-UPDATE crew SET role = 'Crew Manager' WHERE id = 2;
-SELECT name, role, hours FROM crew WHERE station_id IN (25, 33) ORDER BY id;`,
-ok:(c,o)=>/^Bob Evans \| Crew Manager \| 120$/m.test(o)&&/^Iola Thomas \| Firefighter \| 30$/m.test(o)&&/^Gareth Lewis \| Firefighter \| 60$/m.test(o) },
+task:R`Two UPDATEs (Iola's hours to 30 by id, Bob's role), then select [[name, role, hours]] for workshops 25 and 33.`,
+hint:R`[[UPDATE mechanics SET hours = 30 WHERE id = 8;]]`,
+sol:R`UPDATE mechanics SET hours = 30 WHERE id = 8;
+UPDATE mechanics SET role = 'Lead Mechanic' WHERE id = 2;
+SELECT name, role, hours FROM mechanics WHERE workshop_id IN (25, 33) ORDER BY id;`,
+ok:(c,o)=>/^Bob Evans \| Lead Mechanic \| 120$/m.test(o)&&/^Iola Thomas \| Mechanic \| 30$/m.test(o)&&/^Gareth Lewis \| Mechanic \| 60$/m.test(o) },
 
-{ t:'sql', title:'Deleting rows', lang:'sql', setup:DB_FIRE,
+{ t:'sql', title:'Deleting rows', lang:'sql', setup:DB_BIKE,
 body:R`[[DELETE FROM table WHERE …]] removes rows. As with UPDATE, **no WHERE means every row**.
 
 Safer habits professionals use:
 - Run [[SELECT * … WHERE <same condition>]] first
 - Wrap it in a **transaction** so you can roll back (coming later)
 - Many apps never truly delete: they **soft delete** with a column like [[archived = 1]], so data can be recovered and history is kept`,
-code:R`-- Remove all 'Alarm' incidents (false alarms), then count what's left by type
+code:R`-- Remove all 'Adjust' jobs (quick adjustments), then count what's left by type
 `,
-task:R`Delete incidents whose type is [['Alarm']], then show [[type, COUNT(*) AS n]] grouped by type, ordered by type.`,
-hint:R`[[DELETE FROM incidents WHERE type = 'Alarm';]]`,
-sol:R`DELETE FROM incidents WHERE type = 'Alarm';
-SELECT type, COUNT(*) AS n FROM incidents GROUP BY type ORDER BY type;`,
-ok:(c,o)=>/^type \| n\nFire \| 5\nFlood \| 1\nRTC \| 3\nRescue \| 1$/m.test(o)&&!/Alarm/.test(o) },
+task:R`Delete jobs whose type is [['Adjust']], then show [[type, COUNT(*) AS n]] grouped by type, ordered by type.`,
+hint:R`[[DELETE FROM jobs WHERE type = 'Adjust';]]`,
+sol:R`DELETE FROM jobs WHERE type = 'Adjust';
+SELECT type, COUNT(*) AS n FROM jobs GROUP BY type ORDER BY type;`,
+ok:(c,o)=>/^type \| n\nFlat \| 5\nFork \| 1\nRepair \| 3\nRespoke \| 1$/m.test(o)&&!/Adjust/.test(o) },
 
 { t:'sql', title:'Keys and constraints', lang:'sql', setup:'',
 body:R`**Constraints** make the database refuse bad data, a safety net under all your app code:
@@ -14916,41 +14916,41 @@ INSERT OR IGNORE INTO vans (reg, capacity) VALUES ('VX21 ABC', 200), ('VX23 GHI'
 SELECT reg, capacity, status FROM vans;`,
 ok:(c,o)=>/^reg \| capacity \| status\nVX21 ABC \| 250 \| available\nVX22 DEF \| 300 \| available$/m.test(o)&&/UNIQUE/i.test(c)&&/CHECK/i.test(c)&&/DEFAULT/i.test(c) },
 
-{ t:'sql', title:'INNER JOIN', lang:'sql', setup:DB_FIRE,
-body:R`Data is split across tables to avoid repetition: an incident stores [[station_id]], not the station's name. A **join** combines them back:
+{ t:'sql', title:'INNER JOIN', lang:'sql', setup:DB_BIKE,
+body:R`Data is split across tables to avoid repetition: an job stores [[workshop_id]], not the workshop's name. A **join** combines them back:
 ~~~
-SELECT incidents.id, stations.name, incidents.type
-FROM incidents
-JOIN stations ON stations.id = incidents.station_id;
+SELECT jobs.id, workshops.name, jobs.type
+FROM jobs
+JOIN workshops ON workshops.id = jobs.workshop_id;
 ~~~
 [[JOIN]] (short for INNER JOIN) keeps only rows that have a match in **both** tables. Use short **table aliases** to keep it readable:
 ~~~
-SELECT i.id, s.name, i.type FROM incidents i JOIN stations s ON s.id = i.station_id;
+SELECT i.id, s.name, i.type FROM jobs i JOIN workshops s ON s.id = i.workshop_id;
 ~~~`,
-code:R`-- Each crew member's name with their station's name, alphabetical by crew name
+code:R`-- Each mechanic's name with their workshop's name, alphabetical by mechanic name
 `,
-task:R`Join [[crew]] to [[stations]] and return [[c.name AS member]] and [[s.name AS station]], ordered by member.`,
-hint:R`[[FROM crew c JOIN stations s ON s.id = c.station_id]]`,
-sol:R`SELECT c.name AS member, s.name AS station FROM crew c JOIN stations s ON s.id = c.station_id ORDER BY member;`,
-ok:(c,o)=>/^member \| station\nAnn Jones \| Abergele\nBob Evans \| Abergele\nCerys Hughes \| Rhyl/m.test(o)&&/Jac Morgan \| Conwy/.test(o) },
+task:R`Join [[mechanics]] to [[workshops]] and return [[c.name AS member]] and [[s.name AS workshop]], ordered by member.`,
+hint:R`[[FROM mechanics c JOIN workshops s ON s.id = c.workshop_id]]`,
+sol:R`SELECT c.name AS member, s.name AS workshop FROM mechanics c JOIN workshops s ON s.id = c.workshop_id ORDER BY member;`,
+ok:(c,o)=>/^member \| workshop\nAnn Jones \| Abergele\nBob Evans \| Abergele\nCerys Hughes \| Rhyl/m.test(o)&&/Jac Morgan \| Conwy/.test(o) },
 
-{ t:'sql', title:'LEFT JOIN', lang:'sql', setup:DB_FIRE,
+{ t:'sql', title:'LEFT JOIN', lang:'sql', setup:DB_BIKE,
 body:R`An inner join drops rows that have no match. A [[LEFT JOIN]] keeps **every** row from the left table, filling the right side with NULL where nothing matches.
 ~~~
 SELECT s.name, i.id
-FROM stations s
-LEFT JOIN incidents i ON i.station_id = s.id;
+FROM workshops s
+LEFT JOIN jobs i ON i.workshop_id = s.id;
 ~~~
-That's how you find things with **no** related records ("stations with no incidents", "customers who never ordered"): LEFT JOIN, then [[WHERE i.id IS NULL]].
+That's how you find things with **no** related records ("workshops with no jobs", "customers who never ordered"): LEFT JOIN, then [[WHERE i.id IS NULL]].
 
-Count with [[COUNT(i.id)]] rather than [[COUNT(*)]], so stations with zero incidents show 0 instead of 1.`,
-code:R`-- 1. every station with its number of incidents (including zero), ordered by station name
--- 2. stations with no incidents at all
+Count with [[COUNT(i.id)]] rather than [[COUNT(*)]], so workshops with zero jobs show 0 instead of 1.`,
+code:R`-- 1. every workshop with its number of jobs (including zero), ordered by workshop name
+-- 2. workshops with no jobs at all
 `,
-task:R`Return [[s.name]] and [[COUNT(i.id) AS incidents]] for every station (Denbigh shows 0), then a second query listing stations with no incidents.`,
+task:R`Return [[s.name]] and [[COUNT(i.id) AS jobs]] for every workshop (Denbigh shows 0), then a second query listing workshops with no jobs.`,
 hint:R`[[GROUP BY s.id]]`,
-sol:R`SELECT s.name, COUNT(i.id) AS incidents FROM stations s LEFT JOIN incidents i ON i.station_id = s.id GROUP BY s.id ORDER BY s.name;
-SELECT s.name FROM stations s LEFT JOIN incidents i ON i.station_id = s.id WHERE i.id IS NULL;`,
+sol:R`SELECT s.name, COUNT(i.id) AS jobs FROM workshops s LEFT JOIN jobs i ON i.workshop_id = s.id GROUP BY s.id ORDER BY s.name;
+SELECT s.name FROM workshops s LEFT JOIN jobs i ON i.workshop_id = s.id WHERE i.id IS NULL;`,
 ok:(c,o)=>/^Denbigh \| 0$/m.test(o)&&/^Rhyl \| 4$/m.test(o)&&/^name\nDenbigh$/m.test(o) },
 
 { t:'sql', title:'Joining several tables', lang:'sql', setup:DB_SHOP,
@@ -14977,22 +14977,22 @@ GROUP BY c.id
 ORDER BY spent DESC;`,
 ok:(c,o)=>/^name \| spent\nAnn \| 111\.49$/m.test(o)&&(o.match(/^\w+ \| [\d.]+$/gm)||[]).length===1 },
 
-{ t:'sql', title:'Self joins', lang:'sql', setup:DB_FIRE,
-body:R`A table can join to **itself**. The crew table has a [[manager_id]] pointing at another crew row: a hierarchy stored in one table.
+{ t:'sql', title:'Self joins', lang:'sql', setup:DB_BIKE,
+body:R`A table can join to **itself**. The mechanics table has a [[manager_id]] pointing at another mechanics row: a hierarchy stored in one table.
 ~~~
 SELECT e.name AS member, m.name AS manager
-FROM crew e
-LEFT JOIN crew m ON m.id = e.manager_id;
+FROM mechanics e
+LEFT JOIN mechanics m ON m.id = e.manager_id;
 ~~~
 Two aliases ([[e]] for employee, [[m]] for manager) make it clear which "copy" you mean. LEFT JOIN keeps people who have no manager.`,
-code:R`-- Each crew member with their manager's name ("none" if they have no manager), ordered by member
+code:R`-- Each mechanic with their manager's name ("none" if they have no manager), ordered by member
 `,
-task:R`Self-join [[crew]] and return [[member]] and [[COALESCE(m.name, 'none') AS manager]].`,
-hint:R`[[LEFT JOIN crew m ON m.id = e.manager_id]]`,
-sol:R`SELECT e.name AS member, COALESCE(m.name, 'none') AS manager FROM crew e LEFT JOIN crew m ON m.id = e.manager_id ORDER BY member;`,
+task:R`Self-join [[mechanics]] and return [[member]] and [[COALESCE(m.name, 'none') AS manager]].`,
+hint:R`[[LEFT JOIN mechanics m ON m.id = e.manager_id]]`,
+sol:R`SELECT e.name AS member, COALESCE(m.name, 'none') AS manager FROM mechanics e LEFT JOIN mechanics m ON m.id = e.manager_id ORDER BY member;`,
 ok:(c,o)=>/^Bob Evans \| Ann Jones$/m.test(o)&&/^Ann Jones \| none$/m.test(o)&&/^Iola Thomas \| Huw Price$/m.test(o) },
 
-{ t:'sql', title:'Working with dates', lang:'sql', setup:DB_FIRE,
+{ t:'sql', title:'Working with dates', lang:'sql', setup:DB_BIKE,
 body:R`SQLite stores dates as ISO text ([['2026-11-30']]) and has functions to work with them:
 
 - [[date('now')]], [[date('2026-11-30', '+7 days')]], [[date(d, 'start of month')]]
@@ -15001,14 +15001,14 @@ body:R`SQLite stores dates as ISO text ([['2026-11-30']]) and has functions to w
 - Compare dates directly as text when they're ISO format
 
 Always store dates in ISO format. "30/11/2026" text can't be sorted or compared properly.`,
-code:R`-- For each crew member: name, years of service as of 2026-12-01 (whole years, as "years"), longest-serving first
+code:R`-- For each mechanic: name, years of service as of 2026-12-01 (whole years, as "years"), longest-serving first
 `,
 task:R`Use [[julianday]] to compute [[CAST((julianday('2026-12-01') - julianday(joined)) / 365.25 AS INTEGER) AS years]].`,
 hint:R`[[ORDER BY years DESC]]`,
-sol:R`SELECT name, CAST((julianday('2026-12-01') - julianday(joined)) / 365.25 AS INTEGER) AS years FROM crew ORDER BY years DESC;`,
+sol:R`SELECT name, CAST((julianday('2026-12-01') - julianday(joined)) / 365.25 AS INTEGER) AS years FROM mechanics ORDER BY years DESC;`,
 ok:(c,o)=>/^name \| years\nHuw Price \| 21\nAnn Jones \| 17$/m.test(o)&&/^Iola Thomas \| 2$/m.test(o) },
 
-{ t:'sql', title:'CASE expressions', lang:'sql', setup:DB_FIRE,
+{ t:'sql', title:'CASE expressions', lang:'sql', setup:DB_BIKE,
 body:R`[[CASE]] is SQL's if/else, usable anywhere a value is:
 ~~~
 SELECT id,
@@ -15017,84 +15017,84 @@ SELECT id,
     WHEN minutes >= 45  THEN 'medium'
     ELSE 'short'
   END AS duration
-FROM incidents;
+FROM jobs;
 ~~~
 A powerful trick is **conditional aggregation**: counting several categories in one pass:
 ~~~
-SUM(CASE WHEN type = 'Fire' THEN 1 ELSE 0 END) AS fires
+SUM(CASE WHEN type = 'Flat' THEN 1 ELSE 0 END) AS flats
 ~~~
 That builds a pivot table (one column per category).`,
-code:R`-- One row per station_id with columns fires, rtcs, other (counts), ordered by station_id
+code:R`-- One row per workshop_id with columns flats, repairs, other (counts), ordered by workshop_id
 `,
-task:R`Use [[SUM(CASE WHEN … THEN 1 ELSE 0 END)]] to count [[fires]], [[rtcs]] and [[other]] per station.`,
-hint:R`[[other]]: [[SUM(CASE WHEN type NOT IN ('Fire', 'RTC') THEN 1 ELSE 0 END)]]`,
-sol:R`SELECT station_id,
-  SUM(CASE WHEN type = 'Fire' THEN 1 ELSE 0 END) AS fires,
-  SUM(CASE WHEN type = 'RTC' THEN 1 ELSE 0 END) AS rtcs,
-  SUM(CASE WHEN type NOT IN ('Fire', 'RTC') THEN 1 ELSE 0 END) AS other
-FROM incidents GROUP BY station_id ORDER BY station_id;`,
-ok:(c,o)=>/^station_id \| fires \| rtcs \| other\n12 \| 1 \| 1 \| 2\n25 \| 2 \| 1 \| 1\n31 \| 0 \| 1 \| 0\n33 \| 1 \| 0 \| 1\n40 \| 1 \| 0 \| 0$/m.test(o) },
+task:R`Use [[SUM(CASE WHEN … THEN 1 ELSE 0 END)]] to count [[flats]], [[repairs]] and [[other]] per workshop.`,
+hint:R`[[other]]: [[SUM(CASE WHEN type NOT IN ('Flat', 'Repair') THEN 1 ELSE 0 END)]]`,
+sol:R`SELECT workshop_id,
+  SUM(CASE WHEN type = 'Flat' THEN 1 ELSE 0 END) AS flats,
+  SUM(CASE WHEN type = 'Repair' THEN 1 ELSE 0 END) AS repairs,
+  SUM(CASE WHEN type NOT IN ('Flat', 'Repair') THEN 1 ELSE 0 END) AS other
+FROM jobs GROUP BY workshop_id ORDER BY workshop_id;`,
+ok:(c,o)=>/^workshop_id \| flats \| repairs \| other\n12 \| 1 \| 1 \| 2\n25 \| 2 \| 1 \| 1\n31 \| 0 \| 1 \| 0\n33 \| 1 \| 0 \| 1\n40 \| 1 \| 0 \| 0$/m.test(o) },
 
-{ t:'sql', title:'Subqueries', lang:'sql', setup:DB_FIRE,
+{ t:'sql', title:'Subqueries', lang:'sql', setup:DB_BIKE,
 body:R`A **subquery** is a query inside another, in brackets:
 
-- As a **single value**: [[WHERE minutes > (SELECT AVG(minutes) FROM incidents)]]
-- As a **list**: [[WHERE station_id IN (SELECT id FROM stations WHERE crew_size >= 18)]]
+- As a **single value**: [[WHERE minutes > (SELECT AVG(minutes) FROM jobs)]]
+- As a **list**: [[WHERE workshop_id IN (SELECT id FROM workshops WHERE staff >= 18)]]
 - As a **table** in FROM: [[SELECT … FROM (SELECT …) AS t]]
 
-Subqueries let you answer questions in steps: "incidents longer than average" needs the average first. Many can be rewritten as joins; choose whichever reads more clearly.`,
-code:R`-- 1. incidents (id, type, minutes) longer than the average incident
--- 2. names of crew at stations with 18 or more crew
+Subqueries let you answer questions in steps: "jobs longer than average" needs the average first. Many can be rewritten as joins; choose whichever reads more clearly.`,
+code:R`-- 1. jobs (id, type, minutes) longer than the average job
+-- 2. names of mechanics at workshops with 18 or more mechanics
 `,
 task:R`Write both queries with subqueries.`,
-hint:R`[[WHERE station_id IN (SELECT id FROM stations WHERE crew_size >= 18)]]`,
-sol:R`SELECT id, type, minutes FROM incidents WHERE minutes > (SELECT AVG(minutes) FROM incidents) ORDER BY id;
-SELECT name FROM crew WHERE station_id IN (SELECT id FROM stations WHERE crew_size >= 18) ORDER BY name;`,
-ok:(c,o)=>/^id \| type \| minutes\n2 \| RTC \| 80\n3 \| Fire \| 120\n4 \| Flood \| 200\n8 \| RTC \| 90\n10 \| Rescue \| 140$/m.test(o)&&/^name\nCerys Hughes\nDafydd Roberts\nElin Davies\nHuw Price\nIola Thomas\nLowri Pugh$/m.test(o) },
+hint:R`[[WHERE workshop_id IN (SELECT id FROM workshops WHERE staff >= 18)]]`,
+sol:R`SELECT id, type, minutes FROM jobs WHERE minutes > (SELECT AVG(minutes) FROM jobs) ORDER BY id;
+SELECT name FROM mechanics WHERE workshop_id IN (SELECT id FROM workshops WHERE staff >= 18) ORDER BY name;`,
+ok:(c,o)=>/^id \| type \| minutes\n2 \| Repair \| 80\n3 \| Flat \| 120\n4 \| Fork \| 200\n8 \| Repair \| 90\n10 \| Respoke \| 140$/m.test(o)&&/^name\nCerys Hughes\nDafydd Roberts\nElin Davies\nHuw Price\nIola Thomas\nLowri Pugh$/m.test(o) },
 
-{ t:'sql', title:'Correlated subqueries and EXISTS', lang:'sql', setup:DB_FIRE,
+{ t:'sql', title:'Correlated subqueries and EXISTS', lang:'sql', setup:DB_BIKE,
 body:R`A **correlated** subquery refers to the outer row, so it's re-evaluated for each one:
 ~~~
-SELECT name, hours FROM crew c
-WHERE hours > (SELECT AVG(hours) FROM crew WHERE station_id = c.station_id);
+SELECT name, hours FROM mechanics c
+WHERE hours > (SELECT AVG(hours) FROM mechanics WHERE workshop_id = c.workshop_id);
 ~~~
-"Crew who work more than their **own station's** average."
+"Mechanics who work more than their **own workshop's** average."
 
 [[EXISTS (subquery)]] is true if the subquery returns any row at all. It's ideal for "has at least one…" questions and often faster than IN, because it can stop at the first match. [[NOT EXISTS]] finds things with none.`,
-code:R`-- 1. crew with more hours than their own station's average (name, hours)
--- 2. stations that have had at least one incident with casualties (name), using EXISTS
+code:R`-- 1. mechanics with more hours than their own workshop's average (name, hours)
+-- 2. workshops that have had at least one job with parts (name), using EXISTS
 `,
 task:R`Write the correlated subquery and the [[EXISTS]] query.`,
-hint:R`[[WHERE EXISTS (SELECT 1 FROM incidents i WHERE i.station_id = s.id AND i.casualties > 0)]]`,
-sol:R`SELECT name, hours FROM crew c WHERE hours > (SELECT AVG(hours) FROM crew WHERE station_id = c.station_id) ORDER BY name;
-SELECT name FROM stations s WHERE EXISTS (SELECT 1 FROM incidents i WHERE i.station_id = s.id AND i.casualties > 0) ORDER BY name;`,
+hint:R`[[WHERE EXISTS (SELECT 1 FROM jobs i WHERE i.workshop_id = s.id AND i.parts > 0)]]`,
+sol:R`SELECT name, hours FROM mechanics c WHERE hours > (SELECT AVG(hours) FROM mechanics WHERE workshop_id = c.workshop_id) ORDER BY name;
+SELECT name FROM workshops s WHERE EXISTS (SELECT 1 FROM jobs i WHERE i.workshop_id = s.id AND i.parts > 0) ORDER BY name;`,
 ok:(c,o)=>/^name \| hours\nAnn Jones \| 210\nCerys Hughes \| 180\nLowri Pugh \| 150$/m.test(o)&&/^name\nAbergele\nColwyn Bay\nLlandudno\nRhyl$/m.test(o) },
 
-{ t:'sql', title:'Common table expressions', lang:'sql', setup:DB_FIRE,
+{ t:'sql', title:'Common table expressions', lang:'sql', setup:DB_BIKE,
 body:R`[[WITH]] names a subquery up front, like a temporary view for one statement. Complex queries become a readable series of steps:
 ~~~
-WITH station_totals AS (
-  SELECT station_id, SUM(minutes) AS total FROM incidents GROUP BY station_id
+WITH workshop_totals AS (
+  SELECT workshop_id, SUM(minutes) AS total FROM jobs GROUP BY workshop_id
 ),
 ranked AS (
-  SELECT * FROM station_totals WHERE total > 100
+  SELECT * FROM workshop_totals WHERE total > 100
 )
-SELECT s.name, r.total FROM ranked r JOIN stations s ON s.id = r.station_id;
+SELECT s.name, r.total FROM ranked r JOIN workshops s ON s.id = r.workshop_id;
 ~~~
 Each CTE can use the ones before it. Professionals write almost all non-trivial reporting queries this way.`,
-code:R`-- Using a CTE: each station's share of all incident minutes, as a percentage (1 decimal), largest first
+code:R`-- Using a CTE: each workshop's share of all job minutes, as a percentage (1 decimal), largest first
 `,
-task:R`Write a CTE of minutes per station, then select [[s.name]] and [[ROUND(100.0 * total / (SELECT SUM(total) FROM …), 1) AS pct]].`,
-hint:R`[[WITH t AS (SELECT station_id, SUM(minutes) AS total FROM incidents GROUP BY station_id)]]`,
+task:R`Write a CTE of minutes per workshop, then select [[s.name]] and [[ROUND(100.0 * total / (SELECT SUM(total) FROM …), 1) AS pct]].`,
+hint:R`[[WITH t AS (SELECT workshop_id, SUM(minutes) AS total FROM jobs GROUP BY workshop_id)]]`,
 sol:R`WITH t AS (
-  SELECT station_id, SUM(minutes) AS total FROM incidents GROUP BY station_id
+  SELECT workshop_id, SUM(minutes) AS total FROM jobs GROUP BY workshop_id
 )
 SELECT s.name, ROUND(100.0 * t.total / (SELECT SUM(total) FROM t), 1) AS pct
-FROM t JOIN stations s ON s.id = t.station_id
+FROM t JOIN workshops s ON s.id = t.workshop_id
 ORDER BY pct DESC;`,
 ok:(c,o)=>/^name \| pct\nRhyl \| 46\.5\nAbergele \| 22\.7\nLlandudno \| 18\.4/m.test(o)&&/^WITH/im.test(c) },
 
-{ t:'sql', title:'Recursive CTEs', lang:'sql', setup:DB_FIRE,
+{ t:'sql', title:'Recursive CTEs', lang:'sql', setup:DB_BIKE,
 body:R`A [[WITH RECURSIVE]] CTE refers to **itself**, letting SQL walk hierarchies and generate sequences:
 ~~~
 WITH RECURSIVE days(d) AS (
@@ -15107,59 +15107,59 @@ SELECT d FROM days;
 It has an **anchor** (the starting rows), then a recursive part that keeps adding rows until it produces none.
 
 A great use: a full calendar of dates LEFT JOINed to your data, so days with **zero** activity still appear in reports.`,
-code:R`-- Daily incident counts for 2026-11-01 to 2026-11-07, INCLUDING days with zero incidents
+code:R`-- Daily job counts for 2026-11-01 to 2026-11-07, INCLUDING days with zero jobs
 `,
-task:R`Generate the 7 dates with a recursive CTE, LEFT JOIN incidents, and return [[d]] and [[COUNT(i.id) AS n]] for each day.`,
-hint:R`[[FROM days LEFT JOIN incidents i ON i.date = days.d GROUP BY d ORDER BY d]]`,
+task:R`Generate the 7 dates with a recursive CTE, LEFT JOIN jobs, and return [[d]] and [[COUNT(i.id) AS n]] for each day.`,
+hint:R`[[FROM days LEFT JOIN jobs i ON i.date = days.d GROUP BY d ORDER BY d]]`,
 sol:R`WITH RECURSIVE days(d) AS (
   SELECT '2026-11-01'
   UNION ALL
   SELECT date(d, '+1 day') FROM days WHERE d < '2026-11-07'
 )
-SELECT d, COUNT(i.id) AS n FROM days LEFT JOIN incidents i ON i.date = days.d GROUP BY d ORDER BY d;`,
+SELECT d, COUNT(i.id) AS n FROM days LEFT JOIN jobs i ON i.date = days.d GROUP BY d ORDER BY d;`,
 ok:(c,o)=>/^d \| n\n2026-11-01 \| 1\n2026-11-02 \| 0\n2026-11-03 \| 2\n2026-11-04 \| 0\n2026-11-05 \| 1\n2026-11-06 \| 0\n2026-11-07 \| 0$/m.test(o)&&/RECURSIVE/i.test(c) },
 
-{ t:'sql', title:'Window functions: ranking', lang:'sql', setup:DB_FIRE,
+{ t:'sql', title:'Window functions: ranking', lang:'sql', setup:DB_BIKE,
 body:R`**Window functions** calculate across related rows **without** collapsing them into one like GROUP BY does. Each row keeps its detail and gains a computed column.
 ~~~
-SELECT name, station_id, hours,
-  RANK() OVER (PARTITION BY station_id ORDER BY hours DESC) AS rank_in_station
-FROM crew;
+SELECT name, workshop_id, hours,
+  RANK() OVER (PARTITION BY workshop_id ORDER BY hours DESC) AS rank_in_workshop
+FROM mechanics;
 ~~~
 - [[OVER (...)]] defines the window; [[PARTITION BY]] splits it into groups; [[ORDER BY]] orders within each
 - [[ROW_NUMBER()]] gives 1, 2, 3… with no ties; [[RANK()]] gives ties the same rank and skips (1, 1, 3); [[DENSE_RANK()]] doesn't skip (1, 1, 2)
 
 "Top N per group" = ROW_NUMBER in a CTE, then [[WHERE rn <= N]].`,
-code:R`-- The single longest incident at each station: station_id, type, minutes (use ROW_NUMBER in a CTE)
+code:R`-- The single longest job at each workshop: workshop_id, type, minutes (use ROW_NUMBER in a CTE)
 `,
-task:R`Use [[ROW_NUMBER() OVER (PARTITION BY station_id ORDER BY minutes DESC)]] in a CTE and keep [[rn = 1]].`,
-hint:R`[[WITH r AS (SELECT *, ROW_NUMBER() OVER (...) AS rn FROM incidents) SELECT station_id, type, minutes FROM r WHERE rn = 1 ORDER BY station_id;]]`,
+task:R`Use [[ROW_NUMBER() OVER (PARTITION BY workshop_id ORDER BY minutes DESC)]] in a CTE and keep [[rn = 1]].`,
+hint:R`[[WITH r AS (SELECT *, ROW_NUMBER() OVER (...) AS rn FROM jobs) SELECT workshop_id, type, minutes FROM r WHERE rn = 1 ORDER BY workshop_id;]]`,
 sol:R`WITH r AS (
-  SELECT *, ROW_NUMBER() OVER (PARTITION BY station_id ORDER BY minutes DESC) AS rn FROM incidents
+  SELECT *, ROW_NUMBER() OVER (PARTITION BY workshop_id ORDER BY minutes DESC) AS rn FROM jobs
 )
-SELECT station_id, type, minutes FROM r WHERE rn = 1 ORDER BY station_id;`,
-ok:(c,o)=>/^station_id \| type \| minutes\n12 \| Flood \| 200\n25 \| RTC \| 80\n31 \| RTC \| 60\n33 \| Rescue \| 140\n40 \| Fire \| 55$/m.test(o)&&/OVER\s*\(/i.test(c) },
+SELECT workshop_id, type, minutes FROM r WHERE rn = 1 ORDER BY workshop_id;`,
+ok:(c,o)=>/^workshop_id \| type \| minutes\n12 \| Fork \| 200\n25 \| Repair \| 80\n31 \| Repair \| 60\n33 \| Respoke \| 140\n40 \| Flat \| 55$/m.test(o)&&/OVER\s*\(/i.test(c) },
 
-{ t:'sql', title:'Window functions: running totals and LAG', lang:'sql', setup:DB_FIRE,
+{ t:'sql', title:'Window functions: running totals and LAG', lang:'sql', setup:DB_BIKE,
 body:R`More window powers:
 
 - **Running total**: [[SUM(minutes) OVER (ORDER BY date)]]
 - **Moving average**: [[AVG(x) OVER (ORDER BY date ROWS BETWEEN 2 PRECEDING AND CURRENT ROW)]]
-- [[LAG(x)]] / [[LEAD(x)]]: the previous or next row's value, for "change since last time" and "days since the last incident"
+- [[LAG(x)]] / [[LEAD(x)]]: the previous or next row's value, for "change since last time" and "days since the last job"
 - [[FIRST_VALUE]], [[NTILE(4)]] (quartiles), [[PERCENT_RANK]]
 
 These replace pages of awkward self-joins and are standard in PostgreSQL, MySQL, SQL Server and SQLite.`,
-code:R`-- For station 25's incidents in date order: date, minutes, running_total of minutes, and days_since_previous incident
+code:R`-- For workshop 25's jobs in date order: date, minutes, running_total of minutes, and days_since_previous job
 `,
 task:R`Use [[SUM(minutes) OVER (ORDER BY date)]] and [[julianday(date) - julianday(LAG(date) OVER (ORDER BY date))]] (cast to an integer).`,
 hint:R`[[CAST(julianday(date) - julianday(LAG(date) OVER (ORDER BY date)) AS INTEGER) AS days_since_previous]]`,
 sol:R`SELECT date, minutes,
   SUM(minutes) OVER (ORDER BY date) AS running_total,
   CAST(julianday(date) - julianday(LAG(date) OVER (ORDER BY date)) AS INTEGER) AS days_since_previous
-FROM incidents WHERE station_id = 25 ORDER BY date;`,
+FROM jobs WHERE workshop_id = 25 ORDER BY date;`,
 ok:(c,o)=>/^date \| minutes \| running_total \| days_since_previous\n2026-11-01 \| 45 \| 45 \| NULL\n2026-11-03 \| 80 \| 125 \| 2\n2026-11-12 \| 15 \| 140 \| 9\n2026-11-22 \| 70 \| 210 \| 10$/m.test(o) },
 
-{ t:'sql', title:'UNION, INTERSECT and EXCEPT', lang:'sql', setup:DB_FIRE,
+{ t:'sql', title:'UNION, INTERSECT and EXCEPT', lang:'sql', setup:DB_BIKE,
 body:R`**Set operators** combine the results of two queries that have the same columns:
 
 - [[UNION]]: rows from either (duplicates removed); [[UNION ALL]] keeps duplicates (and is faster)
@@ -15167,60 +15167,60 @@ body:R`**Set operators** combine the results of two queries that have the same c
 - [[EXCEPT]]: rows in the first but not the second
 
 ~~~
-SELECT station_id FROM crew
+SELECT workshop_id FROM mechanics
 EXCEPT
-SELECT station_id FROM incidents;     -- stations with crew but no incidents
+SELECT workshop_id FROM jobs;     -- workshops with mechanics but no jobs
 ~~~
 Use UNION ALL to stack similar data from different tables, such as several years of archives.`,
-code:R`-- 1. station ids that appear in BOTH crew and incidents
--- 2. incident types at station 12 that never happened at station 25
+code:R`-- 1. workshop ids that appear in BOTH mechanics and jobs
+-- 2. job types at workshop 12 that never happened at workshop 25
 `,
 task:R`Write one [[INTERSECT]] query and one [[EXCEPT]] query.`,
-hint:R`[[SELECT type FROM incidents WHERE station_id = 12 EXCEPT SELECT type FROM incidents WHERE station_id = 25;]]`,
-sol:R`SELECT station_id FROM crew INTERSECT SELECT station_id FROM incidents;
-SELECT type FROM incidents WHERE station_id = 12 EXCEPT SELECT type FROM incidents WHERE station_id = 25;`,
-ok:(c,o)=>/^station_id\n12\n25\n31\n33\n40$/m.test(o)&&/^type\nFlood$/m.test(o)&&/INTERSECT/i.test(c)&&/EXCEPT/i.test(c) },
+hint:R`[[SELECT type FROM jobs WHERE workshop_id = 12 EXCEPT SELECT type FROM jobs WHERE workshop_id = 25;]]`,
+sol:R`SELECT workshop_id FROM mechanics INTERSECT SELECT workshop_id FROM jobs;
+SELECT type FROM jobs WHERE workshop_id = 12 EXCEPT SELECT type FROM jobs WHERE workshop_id = 25;`,
+ok:(c,o)=>/^workshop_id\n12\n25\n31\n33\n40$/m.test(o)&&/^type\nFork$/m.test(o)&&/INTERSECT/i.test(c)&&/EXCEPT/i.test(c) },
 
-{ t:'sql', title:'Views', lang:'sql', setup:DB_FIRE,
+{ t:'sql', title:'Views', lang:'sql', setup:DB_BIKE,
 body:R`A **view** is a saved query that behaves like a table:
 ~~~
-CREATE VIEW station_summary AS
-SELECT s.name, COUNT(i.id) AS incidents, COALESCE(SUM(i.minutes), 0) AS minutes
-FROM stations s LEFT JOIN incidents i ON i.station_id = s.id
+CREATE VIEW workshop_summary AS
+SELECT s.name, COUNT(i.id) AS jobs, COALESCE(SUM(i.minutes), 0) AS minutes
+FROM workshops s LEFT JOIN jobs i ON i.workshop_id = s.id
 GROUP BY s.id;
 
-SELECT * FROM station_summary WHERE incidents > 1;
+SELECT * FROM workshop_summary WHERE jobs > 1;
 ~~~
 Views hide complexity, keep a calculation defined in **one place**, and can limit which columns users see (security). They store no data themselves: the query runs each time you use them.`,
-code:R`-- Create a view crew_detail (crew name, role, station name, hours) and use it to list Firefighters with 100+ hours
+code:R`-- Create a view mechanic_detail (mechanic name, role, workshop name, hours) and use it to list Mechanics with 100+ hours
 `,
-task:R`[[CREATE VIEW crew_detail AS …]] with a join, then [[SELECT * FROM crew_detail WHERE role = 'Firefighter' AND hours >= 100]].`,
-hint:R`[[CREATE VIEW crew_detail AS SELECT c.name, c.role, s.name AS station, c.hours FROM crew c JOIN stations s ON s.id = c.station_id;]]`,
-sol:R`CREATE VIEW crew_detail AS
-SELECT c.name, c.role, s.name AS station, c.hours FROM crew c JOIN stations s ON s.id = c.station_id;
-SELECT * FROM crew_detail WHERE role = 'Firefighter' AND hours >= 100 ORDER BY hours DESC;`,
-ok:(c,o)=>/CREATE VIEW/i.test(c)&&/^name \| role \| station \| hours\nLowri Pugh \| Firefighter \| Rhyl \| 150\nElin Davies \| Firefighter \| Colwyn Bay \| 140\nBob Evans \| Firefighter \| Abergele \| 120$/m.test(o) },
+task:R`[[CREATE VIEW mechanic_detail AS …]] with a join, then [[SELECT * FROM mechanic_detail WHERE role = 'Mechanic' AND hours >= 100]].`,
+hint:R`[[CREATE VIEW mechanic_detail AS SELECT c.name, c.role, s.name AS workshop, c.hours FROM mechanics c JOIN workshops s ON s.id = c.workshop_id;]]`,
+sol:R`CREATE VIEW mechanic_detail AS
+SELECT c.name, c.role, s.name AS workshop, c.hours FROM mechanics c JOIN workshops s ON s.id = c.workshop_id;
+SELECT * FROM mechanic_detail WHERE role = 'Mechanic' AND hours >= 100 ORDER BY hours DESC;`,
+ok:(c,o)=>/CREATE VIEW/i.test(c)&&/^name \| role \| workshop \| hours\nLowri Pugh \| Mechanic \| Rhyl \| 150\nElin Davies \| Mechanic \| Colwyn Bay \| 140\nBob Evans \| Mechanic \| Abergele \| 120$/m.test(o) },
 
-{ t:'sql', title:'Indexes and query plans', lang:'sql', setup:DB_FIRE,
+{ t:'sql', title:'Indexes and query plans', lang:'sql', setup:DB_BIKE,
 body:R`Without help, finding rows means **scanning the whole table**: fine for 12 rows, painful for 12 million. An **index** is a sorted lookup structure (a B-tree) on one or more columns, letting the database jump straight to matching rows, like a book's index.
 ~~~
-CREATE INDEX idx_incidents_station ON incidents(station_id);
+CREATE INDEX idx_jobs_workshop ON jobs(workshop_id);
 ~~~
 - Index columns you often filter, join or sort on
 - Primary keys are indexed automatically; [[UNIQUE]] creates one too
 - Indexes speed up reads but slow writes slightly and use space, so don't index everything
 
 [[EXPLAIN QUERY PLAN]] shows how SQLite will run a query: "SCAN" means reading every row; "SEARCH … USING INDEX" means a fast lookup.`,
-code:R`-- 1. EXPLAIN QUERY PLAN for: SELECT * FROM incidents WHERE type = 'Fire';
--- 2. create an index on incidents(type)
+code:R`-- 1. EXPLAIN QUERY PLAN for: SELECT * FROM jobs WHERE type = 'Flat';
+-- 2. create an index on jobs(type)
 -- 3. EXPLAIN QUERY PLAN again: it should now say USING INDEX
 `,
 task:R`Show the plan before (SCAN) and after creating an index on [[type]] (SEARCH … USING INDEX).`,
-hint:R`[[CREATE INDEX idx_incidents_type ON incidents(type);]]`,
-sol:R`EXPLAIN QUERY PLAN SELECT * FROM incidents WHERE type = 'Fire';
-CREATE INDEX idx_incidents_type ON incidents(type);
-EXPLAIN QUERY PLAN SELECT * FROM incidents WHERE type = 'Fire';`,
-ok:(c,o)=>/SCAN incidents/.test(o)&&/SEARCH incidents USING INDEX idx_\w+ \(type=\?\)/.test(o) },
+hint:R`[[CREATE INDEX idx_jobs_type ON jobs(type);]]`,
+sol:R`EXPLAIN QUERY PLAN SELECT * FROM jobs WHERE type = 'Flat';
+CREATE INDEX idx_jobs_type ON jobs(type);
+EXPLAIN QUERY PLAN SELECT * FROM jobs WHERE type = 'Flat';`,
+ok:(c,o)=>/SCAN jobs/.test(o)&&/SEARCH jobs USING INDEX idx_\w+ \(type=\?\)/.test(o) },
 
 { t:'sql', title:'Transactions', lang:'sql', setup:R`CREATE TABLE accounts (name TEXT PRIMARY KEY, balance INTEGER CHECK (balance >= 0));
 INSERT INTO accounts VALUES ('Ann', 100), ('Bob', 50);`,
@@ -15251,33 +15251,33 @@ SELECT * FROM accounts ORDER BY name;`,
 ok:(c,o)=>/^name \| balance\nAnn \| 70\nBob \| 80$/m.test(o)&&/ROLLBACK/i.test(c)&&/COMMIT/i.test(c) },
 
 { t:'sql', title:'Foreign keys and cascades', lang:'sql', setup:'',
-body:R`A **foreign key** says "this column must match a row in that other table". The database then refuses orphans, like an incident pointing at a station that doesn't exist.
+body:R`A **foreign key** says "this column must match a row in that other table". The database then refuses orphans, like an job pointing at a workshop that doesn't exist.
 ~~~
-CREATE TABLE incidents (
+CREATE TABLE jobs (
   id INTEGER PRIMARY KEY,
-  station_id INTEGER NOT NULL REFERENCES stations(id) ON DELETE CASCADE
+  workshop_id INTEGER NOT NULL REFERENCES workshops(id) ON DELETE CASCADE
 );
 ~~~
-- [[ON DELETE CASCADE]]: deleting a station deletes its incidents too
+- [[ON DELETE CASCADE]]: deleting a workshop deletes its jobs too
 - [[ON DELETE SET NULL]] / [[RESTRICT]] are the alternatives
 
 SQLite only enforces foreign keys after [[PRAGMA foreign_keys = ON;]] (other databases always do).`,
 code:R`PRAGMA foreign_keys = ON;
--- 1. create stations(id INTEGER PRIMARY KEY, name TEXT) and drills(id INTEGER PRIMARY KEY, station_id INTEGER REFERENCES stations(id) ON DELETE CASCADE, topic TEXT)
--- 2. insert two stations and three drills (two for the first station)
--- 3. delete the first station, then SELECT * FROM drills
--- (Try adding a drill for station 999 afterwards: the database will refuse it with an error.)
+-- 1. create workshops(id INTEGER PRIMARY KEY, name TEXT) and services(id INTEGER PRIMARY KEY, workshop_id INTEGER REFERENCES workshops(id) ON DELETE CASCADE, topic TEXT)
+-- 2. insert two workshops and three services (two for the first workshop)
+-- 3. delete the first workshop, then SELECT * FROM services
+-- (Try adding a service for workshop 999 afterwards: the database will refuse it with an error.)
 `,
-task:R`After deleting station 1, only the drill belonging to station 2 should remain: the cascade removed the others.`,
-hint:R`[[DELETE FROM stations WHERE id = 1;]]`,
+task:R`After deleting workshop 1, only the service belonging to workshop 2 should remain: the cascade removed the others.`,
+hint:R`[[DELETE FROM workshops WHERE id = 1;]]`,
 sol:R`PRAGMA foreign_keys = ON;
-CREATE TABLE stations (id INTEGER PRIMARY KEY, name TEXT);
-CREATE TABLE drills (id INTEGER PRIMARY KEY, station_id INTEGER REFERENCES stations(id) ON DELETE CASCADE, topic TEXT);
-INSERT INTO stations VALUES (1, 'Abergele'), (2, 'Rhyl');
-INSERT INTO drills (station_id, topic) VALUES (1, 'Ladders'), (1, 'BA'), (2, 'Water rescue');
-DELETE FROM stations WHERE id = 1;
-SELECT * FROM drills;`,
-ok:(c,o)=>/^id \| station_id \| topic\n3 \| 2 \| Water rescue$/m.test(o)&&/ON DELETE CASCADE/i.test(c) },
+CREATE TABLE workshops (id INTEGER PRIMARY KEY, name TEXT);
+CREATE TABLE services (id INTEGER PRIMARY KEY, workshop_id INTEGER REFERENCES workshops(id) ON DELETE CASCADE, topic TEXT);
+INSERT INTO workshops VALUES (1, 'Abergele'), (2, 'Rhyl');
+INSERT INTO services (workshop_id, topic) VALUES (1, 'Brake bleed'), (1, 'Gear tune'), (2, 'Wheel true');
+DELETE FROM workshops WHERE id = 1;
+SELECT * FROM services;`,
+ok:(c,o)=>/^id \| workshop_id \| topic\n3 \| 2 \| Wheel true$/m.test(o)&&/ON DELETE CASCADE/i.test(c) },
 
 { t:'sql', title:'Database design and normalisation', lang:'sql', setup:R`CREATE TABLE messy (order_id INTEGER, customer TEXT, customer_postcode TEXT, product TEXT, price REAL);
 INSERT INTO messy VALUES (1,'Ann','LL22 7AB','Torch',12.5),(2,'Ann','LL22 7AB','Gloves',8.0),(3,'Bob','LL18 1AA','Torch',12.5),(4,'Ann','LL22 7AB','Socks',4.5);`,
@@ -15307,30 +15307,30 @@ SELECT (SELECT COUNT(*) FROM customers) AS customers, (SELECT COUNT(*) FROM prod
 SELECT o.id, c.name AS customer, p.name AS product FROM orders o JOIN customers c ON c.id = o.customer_id JOIN products p ON p.id = o.product_id ORDER BY o.id;`,
 ok:(c,o)=>/^1 \| Ann \| Torch\n2 \| Ann \| Gloves\n3 \| Bob \| Torch\n4 \| Ann \| Socks$/m.test(o)&&/CREATE TABLE customers/i.test(c)&&/INSERT INTO customers[\s\S]*SELECT DISTINCT/i.test(c) },
 
-{ t:'sql', title:'Many-to-many relationships', lang:'sql', setup:DB_FIRE+R`
+{ t:'sql', title:'Many-to-many relationships', lang:'sql', setup:DB_BIKE+R`
 CREATE TABLE skills (id INTEGER PRIMARY KEY, name TEXT);
-INSERT INTO skills VALUES (1,'HGV'),(2,'Water rescue'),(3,'Rope rescue'),(4,'Trauma care');`,
-body:R`A crew member can have many skills, and a skill belongs to many crew. You can't store that in either table alone. The answer is a **junction table** (also called a link or bridge table) with one row per pairing:
+INSERT INTO skills VALUES (1,'E-bikes'),(2,'Wheel building'),(3,'Suspension'),(4,'Tubeless setup');`,
+body:R`A mechanic can have many skills, and a skill belongs to many mechanics. You can't store that in either table alone. The answer is a **junction table** (also called a link or bridge table) with one row per pairing:
 ~~~
-CREATE TABLE crew_skills (
-  crew_id  INTEGER REFERENCES crew(id),
+CREATE TABLE mechanic_skills (
+  mechanic_id  INTEGER REFERENCES mechanics(id),
   skill_id INTEGER REFERENCES skills(id),
-  PRIMARY KEY (crew_id, skill_id)
+  PRIMARY KEY (mechanic_id, skill_id)
 );
 ~~~
 The **composite primary key** stops the same pairing being added twice. Query it by joining through it in both directions. Real examples: students ↔ courses, songs ↔ playlists, orders ↔ products.`,
-code:R`-- 1. create crew_skills with a composite primary key
--- 2. give Ann (1) HGV and Trauma care; Bob (2) HGV; Elin (5) Water rescue and Rope rescue; Jac (9) Water rescue
--- 3. list each skill with how many crew hold it and their names (GROUP_CONCAT), most common first, then by skill name
+code:R`-- 1. create mechanic_skills with a composite primary key
+-- 2. give Ann (1) E-bikes and Tubeless setup; Bob (2) E-bikes; Elin (5) Wheel building and Suspension; Jac (9) Wheel building
+-- 3. list each skill with how many mechanics hold it and their names (GROUP_CONCAT), most common first, then by skill name
 `,
 task:R`Create the junction table, insert the pairings, then report [[skill | holders | names]].`,
-hint:R`[[SELECT s.name AS skill, COUNT(*) AS holders, GROUP_CONCAT(c.name, ', ') AS names FROM crew_skills cs JOIN skills s ON s.id = cs.skill_id JOIN crew c ON c.id = cs.crew_id GROUP BY s.id ORDER BY holders DESC, skill;]]`,
-sol:R`CREATE TABLE crew_skills (crew_id INTEGER REFERENCES crew(id), skill_id INTEGER REFERENCES skills(id), PRIMARY KEY (crew_id, skill_id));
-INSERT INTO crew_skills VALUES (1,1),(1,4),(2,1),(5,2),(5,3),(9,2);
+hint:R`[[SELECT s.name AS skill, COUNT(*) AS holders, GROUP_CONCAT(c.name, ', ') AS names FROM mechanic_skills cs JOIN skills s ON s.id = cs.skill_id JOIN mechanics c ON c.id = cs.mechanic_id GROUP BY s.id ORDER BY holders DESC, skill;]]`,
+sol:R`CREATE TABLE mechanic_skills (mechanic_id INTEGER REFERENCES mechanics(id), skill_id INTEGER REFERENCES skills(id), PRIMARY KEY (mechanic_id, skill_id));
+INSERT INTO mechanic_skills VALUES (1,1),(1,4),(2,1),(5,2),(5,3),(9,2);
 SELECT s.name AS skill, COUNT(*) AS holders, GROUP_CONCAT(c.name, ', ') AS names
-FROM crew_skills cs JOIN skills s ON s.id = cs.skill_id JOIN crew c ON c.id = cs.crew_id
+FROM mechanic_skills cs JOIN skills s ON s.id = cs.skill_id JOIN mechanics c ON c.id = cs.mechanic_id
 GROUP BY s.id ORDER BY holders DESC, skill;`,
-ok:(c,o)=>/PRIMARY KEY\s*\(\s*crew_id\s*,\s*skill_id\s*\)/i.test(c)&&/^HGV \| 2 \| /m.test(o)&&/^Water rescue \| 2 \| /m.test(o)&&/^Rope rescue \| 1 \| Elin Davies$/m.test(o)&&/^Trauma care \| 1 \| Ann Jones$/m.test(o) },
+ok:(c,o)=>/PRIMARY KEY\s*\(\s*mechanic_id\s*,\s*skill_id\s*\)/i.test(c)&&/^E-bikes \| 2 \| /m.test(o)&&/^Wheel building \| 2 \| /m.test(o)&&/^Suspension \| 1 \| Elin Davies$/m.test(o)&&/^Tubeless setup \| 1 \| Ann Jones$/m.test(o) },
 
 { t:'sql', title:'Upserts', lang:'sql', setup:R`CREATE TABLE stock (item TEXT PRIMARY KEY, qty INTEGER NOT NULL, updated TEXT);
 INSERT INTO stock VALUES ('Torch', 5, '2026-11-01'), ('Gloves', 12, '2026-11-01');`,
@@ -15358,32 +15358,32 @@ ok:(c,o)=>/^item \| qty \| updated\nGloves \| 16 \| 2026-12-01\nSocks \| 10 \| 2
 
 { t:'sql', title:'JSON in SQL', lang:'sql', setup:R`CREATE TABLE events (id INTEGER PRIMARY KEY, payload TEXT);
 INSERT INTO events (payload) VALUES
- ('{"type":"turnout","station":25,"crew":["Ann","Bob"],"minutes":4.5}'),
- ('{"type":"turnout","station":12,"crew":["Cerys","Dafydd","Lowri"],"minutes":6.2}'),
- ('{"type":"drill","station":25,"topic":"Ladders"}');`,
+ ('{"type":"service","workshop":25,"mechanics":["Ann","Bob"],"minutes":4.5}'),
+ ('{"type":"service","workshop":12,"mechanics":["Cerys","Dafydd","Lowri"],"minutes":6.2}'),
+ ('{"type":"training","workshop":25,"topic":"Wheel truing"}');`,
 body:R`Apps often store flexible data as **JSON** text. Modern SQL databases can query inside it:
 
-- [[json_extract(payload, '$.station')]] (or the shortcut [[payload ->> '$.station']]) pulls out a value
-- [[$.crew[0]]] indexes arrays; [[json_array_length(payload, '$.crew')]] counts them
+- [[json_extract(payload, '$.workshop')]] (or the shortcut [[payload ->> '$.workshop']]) pulls out a value
+- [[$.mechanics[0]]] indexes arrays; [[json_array_length(payload, '$.mechanics')]] counts them
 - [[json_each(…)]] turns an array into rows you can join or count
 - [[json_object('a', 1)]] and [[json_group_array(x)]] **build** JSON, ideal for API responses
 
 Use JSON for genuinely variable data; keep things you filter and join on as real columns.`,
-code:R`-- 1. for turnout events: station, crew size, minutes (from the JSON)
--- 2. every individual crew name across all events, alphabetically (use json_each)
+code:R`-- 1. for service events: workshop, team size, minutes (from the JSON)
+-- 2. every individual mechanic name across all events, alphabetically (use json_each)
 `,
 task:R`Write both queries with [[json_extract]] / [[json_array_length]] and [[json_each]].`,
-hint:R`[[SELECT j.value AS name FROM events, json_each(events.payload, '$.crew') AS j ORDER BY name;]]`,
-sol:R`SELECT json_extract(payload, '$.station') AS station, json_array_length(payload, '$.crew') AS crew_size, json_extract(payload, '$.minutes') AS minutes
-FROM events WHERE json_extract(payload, '$.type') = 'turnout';
-SELECT j.value AS name FROM events, json_each(events.payload, '$.crew') AS j ORDER BY name;`,
-ok:(c,o)=>/^station \| crew_size \| minutes\n25 \| 2 \| 4\.5\n12 \| 3 \| 6\.2$/m.test(o)&&/^name\nAnn\nBob\nCerys\nDafydd\nLowri$/m.test(o) },
+hint:R`[[SELECT j.value AS name FROM events, json_each(events.payload, '$.mechanics') AS j ORDER BY name;]]`,
+sol:R`SELECT json_extract(payload, '$.workshop') AS workshop, json_array_length(payload, '$.mechanics') AS staff, json_extract(payload, '$.minutes') AS minutes
+FROM events WHERE json_extract(payload, '$.type') = 'service';
+SELECT j.value AS name FROM events, json_each(events.payload, '$.mechanics') AS j ORDER BY name;`,
+ok:(c,o)=>/^workshop \| staff \| minutes\n25 \| 2 \| 4\.5\n12 \| 3 \| 6\.2$/m.test(o)&&/^name\nAnn\nBob\nCerys\nDafydd\nLowri$/m.test(o) },
 
 { t:'sql', title:'Full-text search', lang:'sql', setup:'',
 body:R`[[LIKE '%word%']] can't use an index and doesn't understand words. Databases offer real **full-text search**. SQLite has it built in as the **FTS** extension:
 ~~~
 CREATE VIRTUAL TABLE notes USING fts4(title, body);
-SELECT title FROM notes WHERE notes MATCH 'ladder AND drill';
+SELECT title FROM notes WHERE notes MATCH 'brake AND ride';
 ~~~
 - Matches whole words, with [[AND]], [[OR]], [[NOT]], "exact phrases" and prefixes ([[resc*]])
 - [[snippet(notes, '[', ']', '…')]] returns an excerpt with the matches marked
@@ -15392,28 +15392,28 @@ SELECT title FROM notes WHERE notes MATCH 'ladder AND drill';
 
 It powers the search boxes in thousands of apps, all inside one database file.`,
 code:R`-- 1. create an FTS4 table "notes" with columns title, body
--- 2. insert four notes about drills, kit and rescues (include the words "ladder", "rescue" and "water" across them)
--- 3. search for notes matching 'rescue', showing title and a snippet with [ ] around matches
--- 4. search for notes matching 'ladder NOT drill'
+-- 2. insert four notes about rides, kit and repairs (include the words "brake", "puncture" and "wheel" across them)
+-- 3. search for notes matching 'puncture', showing title and a snippet with [ ] around matches
+-- 4. search for notes matching 'brake NOT ride'
 `,
-task:R`Build the FTS table and run [[MATCH]] searches; the snippet should show [[[rescue]]] (any capitalisation).`,
-hint:R`[[SELECT title, snippet(notes, '[', ']', '…') AS snippet FROM notes WHERE notes MATCH 'rescue';]]`,
+task:R`Build the FTS table and run [[MATCH]] searches; the snippet should show [[[puncture]]] (any capitalisation).`,
+hint:R`[[SELECT title, snippet(notes, '[', ']', '…') AS snippet FROM notes WHERE notes MATCH 'puncture';]]`,
 sol:R`CREATE VIRTUAL TABLE notes USING fts4(title, body);
 INSERT INTO notes VALUES
- ('Tuesday drill', 'Ladder pitching and a casualty rescue from first floor'),
- ('Kit check', 'Torches, gloves and helmet lamps all tested'),
- ('Flood training', 'Water rescue with throw lines at the river'),
- ('Ladder maintenance', 'Inspect ladder rungs and record defects');
-SELECT title, snippet(notes, '[', ']', '…') AS snippet FROM notes WHERE notes MATCH 'rescue';
-SELECT title FROM notes WHERE notes MATCH 'ladder NOT drill';`,
-ok:(c,o)=>/using fts[45]/i.test(c)&&/MATCH/i.test(c)&&/\[rescue\]/i.test(o) },
+ ('Tuesday ride', 'Brake check before the climb and a puncture repair at the top'),
+ ('Kit check', 'Lights, gloves and helmets all tested'),
+ ('Workshop night', 'Puncture repair practice and wheel truing'),
+ ('Brake maintenance', 'Inspect brake pads and record wear');
+SELECT title, snippet(notes, '[', ']', '…') AS snippet FROM notes WHERE notes MATCH 'puncture';
+SELECT title FROM notes WHERE notes MATCH 'brake NOT ride';`,
+ok:(c,o)=>/using fts[45]/i.test(c)&&/MATCH/i.test(c)&&/\[puncture\]/i.test(o) },
 
 { t:'sql', title:'Using SQL from Python', lang:'py',
 body:R`Apps talk to databases through a driver. Python's built-in [[sqlite3]] module:
 ~~~
 import sqlite3
 con = sqlite3.connect("app.db")        # or ":memory:"
-cur = con.execute("SELECT name FROM crew WHERE station_id = ?", (25,))
+cur = con.execute("SELECT name FROM mechanics WHERE workshop_id = ?", (25,))
 rows = cur.fetchall()
 con.commit()
 ~~~
@@ -15456,39 +15456,39 @@ print("safe:  ", find_safe(attack))
 print("normal:", find_safe("bob"))`,
 ok:(c,o)=>/unsafe: \[\('ann', 'a1'\), \('bob', 'b2'\), \('cat', 'c3'\)\]/.test(o)&&/safe:\s+\[\]/.test(o)&&/normal: \[\('bob', 'b2'\)\]/.test(o) },
 
-{ t:'sql', title:'Project: station analytics report', lang:'sql', setup:DB_FIRE,
-body:R`Write one professional reporting query that a station manager could put in a monthly pack. Build it from CTEs, step by step:
+{ t:'sql', title:'Project: workshop analytics report', lang:'sql', setup:DB_BIKE,
+body:R`Write one professional reporting query that a workshop manager could put in a monthly pack. Build it from CTEs, step by step:
 
-1. **Per-station incident stats**: count, total minutes, casualties
-2. **Crew stats**: crew count and average hours (ignoring NULLs)
-3. **Combine** with the stations table using LEFT JOINs so every station appears, even with no incidents
-4. **Derived measures**: minutes per crew member; a [[RANK()]] by total minutes
-5. A **CASE** label: "busy" (3 or more incidents), "steady" (1–2), "quiet" (none)
+1. **Per-workshop job stats**: count, total minutes, parts
+2. **Mechanics stats**: mechanics count and average hours (ignoring NULLs)
+3. **Combine** with the workshops table using LEFT JOINs so every workshop appears, even with no jobs
+4. **Derived measures**: minutes per mechanic; a [[RANK()]] by total minutes
+5. A **CASE** label: "busy" (3 or more jobs), "steady" (1–2), "quiet" (none)
 
 Format numbers sensibly with ROUND and COALESCE, and order the busiest first.`,
-code:R`-- station | incidents | minutes | casualties | crew | avg_hours | workload_rank | status
+code:R`-- workshop | jobs | minutes | parts | mechanics | avg_hours | workload_rank | status
 `,
-task:R`Produce one row per station (all 6) with the columns above. Rhyl should be rank 1 and "busy"; Denbigh "quiet" with 0 incidents.`,
-hint:R`[[WITH inc AS (...), cr AS (...) SELECT ... FROM stations s LEFT JOIN inc ON ... LEFT JOIN cr ON ...]]`,
+task:R`Produce one row per workshop (all 6) with the columns above. Rhyl should be rank 1 and "busy"; Denbigh "quiet" with 0 jobs.`,
+hint:R`[[WITH inc AS (...), cr AS (...) SELECT ... FROM workshops s LEFT JOIN inc ON ... LEFT JOIN cr ON ...]]`,
 sol:R`WITH inc AS (
-  SELECT station_id, COUNT(*) AS incidents, SUM(minutes) AS minutes, SUM(casualties) AS casualties
-  FROM incidents GROUP BY station_id
+  SELECT workshop_id, COUNT(*) AS jobs, SUM(minutes) AS minutes, SUM(parts) AS parts
+  FROM jobs GROUP BY workshop_id
 ), cr AS (
-  SELECT station_id, COUNT(*) AS crew, ROUND(AVG(hours), 1) AS avg_hours FROM crew GROUP BY station_id
+  SELECT workshop_id, COUNT(*) AS mechanics, ROUND(AVG(hours), 1) AS avg_hours FROM mechanics GROUP BY workshop_id
 )
-SELECT s.name AS station,
-  COALESCE(inc.incidents, 0) AS incidents,
+SELECT s.name AS workshop,
+  COALESCE(inc.jobs, 0) AS jobs,
   COALESCE(inc.minutes, 0) AS minutes,
-  COALESCE(inc.casualties, 0) AS casualties,
-  COALESCE(cr.crew, 0) AS crew,
+  COALESCE(inc.parts, 0) AS parts,
+  COALESCE(cr.mechanics, 0) AS mechanics,
   cr.avg_hours,
   RANK() OVER (ORDER BY COALESCE(inc.minutes, 0) DESC) AS workload_rank,
-  CASE WHEN COALESCE(inc.incidents, 0) >= 3 THEN 'busy' WHEN COALESCE(inc.incidents, 0) >= 1 THEN 'steady' ELSE 'quiet' END AS status
-FROM stations s
-LEFT JOIN inc ON inc.station_id = s.id
-LEFT JOIN cr ON cr.station_id = s.id
+  CASE WHEN COALESCE(inc.jobs, 0) >= 3 THEN 'busy' WHEN COALESCE(inc.jobs, 0) >= 1 THEN 'steady' ELSE 'quiet' END AS status
+FROM workshops s
+LEFT JOIN inc ON inc.workshop_id = s.id
+LEFT JOIN cr ON cr.workshop_id = s.id
 ORDER BY workload_rank;`,
-ok:(c,o)=>/^station \| incidents \| minutes \| casualties \| crew \| avg_hours \| workload_rank \| status$/m.test(o)&&/^Rhyl \| 4 \| 430 \| 4 \| 3 \| [\d.]+ \| 1 \| busy$/m.test(o)&&/^Denbigh \| 0 \| 0 \| 0 \| 0 \| NULL \| \d \| quiet$/m.test(o)&&(o.match(/\| (busy|steady|quiet)$/gm)||[]).length===6 },
+ok:(c,o)=>/^workshop \| jobs \| minutes \| parts \| mechanics \| avg_hours \| workload_rank \| status$/m.test(o)&&/^Rhyl \| 4 \| 430 \| 4 \| 3 \| [\d.]+ \| 1 \| busy$/m.test(o)&&/^Denbigh \| 0 \| 0 \| 0 \| 0 \| NULL \| \d \| quiet$/m.test(o)&&(o.match(/\| (busy|steady|quiet)$/gm)||[]).length===6 },
 
 { t:'sql', title:'Project: design a delivery database', lang:'sql', setup:'',
 body:R`Design and build the database behind a parcel delivery app from scratch, the way you'd plan a real product:
@@ -16067,7 +16067,7 @@ def call_model(request, api_key, send=fake_transport, retries=3, base_delay=0.05
     Return (reply_text, usage_dict)."""
     pass
 
-req = build_request("some-model", "You are a concise fire safety assistant.", "How often should I test my smoke alarm?")
+req = build_request("some-model", "You are a concise cycling safety assistant.", "How often should I check my brakes?")
 print(json.dumps(req, indent=2))
 text, usage = call_model(req, api_key="sk-test-not-real")
 print(text)
@@ -16113,12 +16113,12 @@ def call_model(request, api_key, send=fake_transport, retries=3, base_delay=0.05
         raise RuntimeError(f"API error {status}: {raw}")
     raise RuntimeError("gave up after retries")
 
-req = build_request("some-model", "You are a concise fire safety assistant.", "How often should I test my smoke alarm?")
+req = build_request("some-model", "You are a concise cycling safety assistant.", "How often should I check my brakes?")
 print(json.dumps(req, indent=2))
 text, usage = call_model(req, api_key="sk-test-not-real")
 print(text)
 print("tokens used:", usage["input_tokens"] + usage["output_tokens"], "| attempts:", fake_transport.calls)`,
-ok:(c,o)=>/"messages"/.test(o)&&/"role": "user"/.test(o)&&/"max_tokens"/.test(o)&&/You asked: How often should I test my smoke alarm\?/.test(o)&&/tokens used: 18 \| attempts: 2/.test(o) },
+ok:(c,o)=>/"messages"/.test(o)&&/"role": "user"/.test(o)&&/"max_tokens"/.test(o)&&/You asked: How often should I check my brakes\?/.test(o)&&/tokens used: 18 \| attempts: 2/.test(o) },
 
 );
 // [track, level, question, options, correctIndex, explanation]
@@ -16215,7 +16215,7 @@ const QUIZ_RAW = [
 ['sql',1,'In SQL, AND or OR: which binds tighter?',['OR','AND','Neither','They are equal'],1,'Use brackets when mixing them.'],
 ['sql',2,'An INNER JOIN keeps…',['All left rows','Only rows matching in both tables','All rows from both','No rows'],1,'Unmatched rows are dropped.'],
 ['sql',2,'How do you find customers who never ordered?',['INNER JOIN','LEFT JOIN … WHERE order id IS NULL','UNION','HAVING COUNT > 0'],1,'Unmatched rows have NULLs.'],
-['sql',2,'UPDATE crew SET hours = 0; with no WHERE does what?',['Nothing','Updates every row','Updates the first row','Errors'],1,'Always write WHERE first.'],
+['sql',2,'UPDATE mechanics SET hours = 0; with no WHERE does what?',['Nothing','Updates every row','Updates the first row','Errors'],1,'Always write WHERE first.'],
 ['sql',2,'Which constraint stops duplicate emails?',['NOT NULL','UNIQUE','CHECK','DEFAULT'],1,'UNIQUE forbids repeats.'],
 ['sql',2,'In SQLite, 90 / 60 gives…',['1.5','1','2','An error'],1,'Integer division; use 60.0 for decimals.'],
 ['sql',3,'What does a window function NOT do?',['Compute across related rows','Collapse rows into one per group','Use OVER()','Rank rows'],1,'Unlike GROUP BY, rows keep their detail.'],
@@ -16314,7 +16314,7 @@ const ORDER = {
     ['What is a database?','Choosing columns and aliases','Filtering with WHERE','AND, OR and NOT','Sorting and limiting','IN, BETWEEN and LIKE','NULL: missing values','DISTINCT values','Calculations and text functions','Aggregate functions','GROUP BY','HAVING'],
     ['Creating tables','Inserting rows','Updating rows','Deleting rows','Keys and constraints','INNER JOIN','LEFT JOIN','Joining several tables','Self joins','Working with dates','CASE expressions','Subqueries'],
     ['Correlated subqueries and EXISTS','Common table expressions','Recursive CTEs','Window functions: ranking','Window functions: running totals and LAG','UNION, INTERSECT and EXCEPT','Views','Indexes and query plans','Transactions','Foreign keys and cascades'],
-    ['Database design and normalisation','Many-to-many relationships','Upserts','JSON in SQL','Full-text search','Using SQL from Python','Project: station analytics report','Project: design a delivery database'],
+    ['Database design and normalisation','Many-to-many relationships','Upserts','JSON in SQL','Full-text search','Using SQL from Python','Project: workshop analytics report','Project: design a delivery database'],
   ],
   dsa: [
     ['Thinking in algorithms','Big-O by counting','Algorithms and Big-O','Binary search variations','Dynamic arrays and amortised cost','Recursion fundamentals','Simple sorts: bubble and insertion','Counting and frequency tricks','Sets for fast membership','String algorithm basics'],
@@ -17101,7 +17101,7 @@ $('#undoBtn').addEventListener('click', () => { if (stash == null) return; lesso
 const PLAY = {
   web: '<!DOCTYPE html>\n<html lang="en">\n<head>\n<style>\n  body { font-family: system-ui; padding: 20px; }\n  h1 { color: #0a5cff; }\n</style>\n</head>\n<body>\n  <h1>Playground</h1>\n  <button id="b">Click</button>\n  <script>\n    document.getElementById("b").addEventListener("click", () => console.log("Clicked at", new Date().toLocaleTimeString()));\n  <\/script>\n</body>\n</html>',
   py: '# Python playground\nimport math, random\n\ndef greet(name):\n    return f"Hello, {name}!"\n\nname = input("Your name? ")\nprint(greet(name or "world"))\nprint([round(math.sin(x / 2), 2) for x in range(6)])\n',
-  sql: '-- SQL playground: the fire service and shop databases are loaded.\n-- Tables: stations, crew, incidents, customers, products, orders, order_items\nSELECT s.name, COUNT(i.id) AS incidents\nFROM stations s LEFT JOIN incidents i ON i.station_id = s.id\nGROUP BY s.id\nORDER BY incidents DESC;\n'
+  sql: '-- SQL playground: the bike workshop and shop databases are loaded.\n-- Tables: workshops, mechanics, jobs, customers, products, orders, order_items\nSELECT w.name, COUNT(j.id) AS jobs\nFROM workshops w LEFT JOIN jobs j ON j.workshop_id = w.id\nGROUP BY w.id\nORDER BY jobs DESC;\n'
 };
 let pMode = 'web';
 const playIDE = makeIDE($('#pIde'), {
@@ -17114,11 +17114,11 @@ function openPlay() {
   if (playIDE.running) stopPy();
   cur = null; pMode = S.play.mode || pMode;
   playIDE.jsOnly = false;
-  playIDE.setup = pMode === 'sql' ? DB_FIRE + DB_SHOP : '';
+  playIDE.setup = pMode === 'sql' ? DB_BIKE + DB_SHOP : '';
   playIDE.setLang(pMode, pMode === 'py' ? 'scratch.py' : pMode === 'sql' ? 'scratch.sql' : 'scratch.html');
   playIDE.setCode(S.play[pMode] != null ? S.play[pMode] : PLAY[pMode]);
   playIDE.clear();
-  if (pMode === 'web') runWeb(playIDE, false); else playIDE.log(pMode === 'sql' ? 'Press ▶ Run. Tables: stations, crew, incidents, customers, products, orders, order_items.' : 'Press ▶ Run (or Ctrl+Enter). Type answers for input() in the box under the editor.', 'sys');
+  if (pMode === 'web') runWeb(playIDE, false); else playIDE.log(pMode === 'sql' ? 'Press ▶ Run. Tables: workshops, mechanics, jobs, customers, products, orders, order_items.' : 'Press ▶ Run (or Ctrl+Enter). Type answers for input() in the box under the editor.', 'sys');
 }
 
 // ---------- review (spaced repetition) ----------
