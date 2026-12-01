@@ -1,0 +1,11 @@
+{
+  "appId": "com.stevenwilliams.codeline",
+  "appName": "Codeline",
+  "webDir": "www",
+  "backgroundColor": "#ffffff",
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#ffffff",
+    "scheme": "Codeline"
+  }
+}
