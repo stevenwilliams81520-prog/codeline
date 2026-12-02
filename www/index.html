@@ -154,6 +154,11 @@ html{touch-action:manipulation;-webkit-text-size-adjust:100%}
 .wt-ctrl button{min-width:48px;min-height:48px;border-radius:14px;border:1px solid #323a45;background:#1e242c;color:#fff;font:600 15px Figtree,system-ui,sans-serif;padding:0 14px}
 .wt-ctrl .big{background:var(--c);border-color:var(--c);min-width:72px;font-size:20px}
 @media(prefers-reduced-motion:reduce){.scene{animation:none}.rail .train{transition:none}}
+.ask{display:block;margin:8px 0 4px;padding:10px;border:1px solid #3b4654;border-radius:10px;background:#1a1f26;font-family:inherit;white-space:normal}
+.ask label{display:block;color:#ffb400;margin-bottom:6px}
+.ask div{display:flex;gap:8px}
+.ask input{flex:1;min-width:0;background:#0f1318;color:#e6edf3;border:1px solid #323a45;border-radius:8px;padding:8px;font:inherit}
+.btn.confirm{background:#d93a2b;border-color:#d93a2b;color:#fff}
 .stdin{border-top:1px solid #262c35;padding:6px 12px;color:#9aa4b1;font-size:14px}
 .stdin summary{cursor:pointer;min-height:32px;display:flex;align-items:center}
 .stdin textarea{width:100%;min-height:70px;background:#1a1f26;color:#e6edf3;border:1px solid #323a45;border-radius:8px;padding:8px;font:14px/1.5 "JetBrains Mono",monospace;resize:vertical}
@@ -16572,6 +16577,8 @@ try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(S, JSON.
 for (const bag of [S.done, S.code]) for (const k of Object.keys(bag)) if (OLDIDS[k]) { if (bag[OLDIDS[k]] == null) bag[OLDIDS[k]] = bag[k]; delete bag[k]; }
 let saveT;
 const save = () => { clearTimeout(saveT); saveT = setTimeout(() => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }, 250); };
+const saveNow = () => { if (saveT) { clearTimeout(saveT); saveT = null; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} } };
+addEventListener('pagehide', saveNow); document.addEventListener('visibilitychange', () => { if (document.hidden) saveNow(); });
 
 function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('on'), 2200); }
 
@@ -16628,7 +16635,7 @@ const KEYS = ['Tab', '<', '>', '/', '{', '}', '(', ')', '[', ']', '=', ':', ';',
 function makeIDE(root, opts) {
   root.innerHTML =
     '<div class="bar"><span class="file mono"></span>' + (opts.modes ? '<span class="seg" role="group" aria-label="Language"><button data-m="web" aria-pressed="true">Web</button><button data-m="py" aria-pressed="false">Python</button><button data-m="sql" aria-pressed="false">SQL</button></span>' : '') +
-    '<button class="btn sm" data-a="reset">Reset</button><button class="btn sm" data-a="copy">Copy</button><button class="btn sm run" data-a="run">▶ Run</button></div>' +
+    '<button class="btn sm" data-a="clear">Clear</button><button class="btn sm" data-a="reset">Reset</button><button class="btn sm" data-a="copy">Copy</button><button class="btn sm run" data-a="run">▶ Run</button></div>' +
     '<div class="ed"><pre class="gut" aria-hidden="true">1</pre><textarea spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off" aria-label="Code editor"></textarea></div>' +
     '<div class="keys" aria-label="Symbol keys">' + KEYS.map(k => '<button type="button" data-k="' + esc(k) + '">' + esc(k === 'Tab' ? '⇥' : k) + '</button>').join('') + '</div>' +
     '<details class="stdin hide"><summary>Input for input() (one line per call)</summary><textarea spellcheck="false" autocapitalize="off" aria-label="Program input"></textarea></details>' +
@@ -16702,10 +16709,35 @@ function makeIDE(root, opts) {
     if (b.dataset.a === 'run') { if (ide.running) stopPy(); else ide.run(); }
     if (b.dataset.m && ide.running) stopPy();
     if (b.dataset.a === 'reset') opts.onReset && opts.onReset();
+    if (b.dataset.a === 'clear') {
+      if (!b.classList.contains('confirm')) {
+        b.classList.add('confirm'); b.textContent = 'Tap again to clear';
+        clearTimeout(b._t); b._t = setTimeout(() => { b.classList.remove('confirm'); b.textContent = 'Clear'; }, 3500);
+      } else {
+        clearTimeout(b._t); b.classList.remove('confirm'); b.textContent = 'Clear';
+        if (ide.running) stopPy();
+        ide.setCode(''); ide.onChange && ide.onChange(''); ide.clear(); ta.focus(); toast('Editor cleared');
+      }
+    }
     if (b.dataset.a === 'copy') { try { await navigator.clipboard.writeText(ta.value); toast('Code copied'); } catch (err) { ta.select(); toast('Select-all done: copy with your keyboard'); } }
     if (b.dataset.m) opts.onMode && opts.onMode(b.dataset.m);
   });
   ide.setOut = setOut;
+  // interactive input(): when a program runs out of input, ask in the console, then re-run with the answer added
+  ide.askInput = () => {
+    setOut('console');
+    const row = document.createElement('form'); row.className = 'ask';
+    row.innerHTML = '<label>Your program is waiting for input:</label><div><input type="text" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send" aria-label="Program input"><button class="btn sm run">Send</button></div>';
+    con.appendChild(row);
+    const inp = row.querySelector('input'); setTimeout(() => { inp.focus(); row.scrollIntoView({ block: 'nearest' }); }, 50);
+    row.addEventListener('submit', ev => {
+      ev.preventDefault();
+      const box = stdinBox.querySelector('textarea'), prev = box.value.replace(/\n+$/, '');
+      box.value = (prev ? prev + '\n' : '') + inp.value;
+      box.dispatchEvent(new Event('input'));
+      ide.run();
+    });
+  };
   return ide;
 }
 
@@ -16759,7 +16791,8 @@ onmessage = async (e) => {
     py.setStderr({ batched: s => postMessage({ type: 'err', text: s }) });
     const lines = (stdin || '').replace(/\n$/, '').split('\n');
     let i = 0;
-    py.setStdin({ stdin: () => (stdin && i < lines.length) ? lines[i++] : null });
+    let asked = false;
+    py.setStdin({ stdin: () => { if (stdin && i < lines.length) return lines[i++]; asked = true; return null; } });
     try {
       await py.loadPackagesFromImports(code, { messageCallback: m => postMessage({ type: 'sys', text: m }), errorCallback: m => postMessage({ type: 'err', text: m }) });
     } catch (err) { postMessage({ type: 'err', text: 'Could not load a package: ' + (err && err.message || err) }); }
@@ -16773,8 +16806,8 @@ onmessage = async (e) => {
     } catch (err) {
       const all = String(err && err.message || err).split('\n'), k = all.findIndex(l => l.includes('File "<exec>"'));
       let msg = (k > 0 ? ['Traceback (most recent call last):'].concat(all.slice(k)) : all).join('\n').replace(/File "<exec>"/g, 'Your code');
-      if (/EOFError/.test(msg)) msg += '\nTip: your program asked for more input. Add lines in the "Input for input()" box under the editor.';
-      postMessage({ type: 'err', text: msg });
+      if (asked && /EOFError/.test(msg)) postMessage({ type: 'needinput' });
+      else postMessage({ type: 'err', text: msg });
     } finally { ns.destroy && ns.destroy(); }
   } catch (err) {
     postMessage({ type: 'err', text: 'Could not start Python: ' + (err && err.message || err) + '. Check your connection and try again.' });
@@ -16790,6 +16823,7 @@ function getWorker() {
     const d = e.data, job = pyJob;
     if (!job) return;
     if (d.type === 'done') { pyJob = null; job.resolve(); }
+    else if (d.type === 'needinput') job.ide.askInput();
     else job.ide.log(d.text, d.type === 'err' ? 'err' : d.type === 'sys' ? 'sys' : '');
   };
   pyWorker.onerror = e => { if (pyJob) { pyJob.ide.log('Python stopped unexpectedly: ' + (e.message || 'unknown error'), 'err'); const j = pyJob; pyJob = null; j.resolve(); } pyWorker = null; };
