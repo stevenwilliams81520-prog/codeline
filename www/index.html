@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Codeline</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap">
@@ -115,6 +115,8 @@ h2{font-size:24px;line-height:1.2;margin:0 0 8px;font-weight:800}
 .vcard.watched .play{background:#00a05a}
 .ide{position:relative}
 .ide.locked>:not(.gate){filter:blur(4px) grayscale(.5);pointer-events:none;user-select:none}
+html{touch-action:manipulation;-webkit-text-size-adjust:100%}
+@media (pointer:coarse){.gut,.ed textarea,.stdin textarea,.jump,input,select,textarea{font-size:16px}}
 .gate{position:absolute;inset:0;z-index:5;display:none;place-items:start center;padding:70px 20px 20px;background:rgb(14 17 22 / .55)}
 .gate>div{position:sticky;top:90px}
 .ide.locked>.gate{display:grid}
@@ -16951,7 +16953,7 @@ function wtNextState() {
   const b = WT.el && WT.el.querySelector('[data-w=next]');
   if (b) b.disabled = !(wtWatched() || WT.done.has(WT.i)) || (WT.i === WT.scenes.length - 1 && !wtWatched() && !WT.done.has(WT.i));
 }
-const wtWatched = () => !!(WT.lesson && (S.watched && S.watched[WT.lesson.id]));
+const wtWatched = () => true;
 async function wtRun() {
   const token = ++WT.token;
   wtRender();
@@ -16977,10 +16979,10 @@ function wtFinish() {
   WT.playing = false; wtSetPlayBtn();
   const l = WT.lesson;
   S.watched = S.watched || {}; S.watched[l.id] = true; save();
-  WT.el.querySelector('.caption').textContent = 'Lesson watched. The editor is now unlocked.';
+  WT.el.querySelector('.caption').textContent = 'Lesson watched.';
   WT.el.querySelector('[data-w=next]').disabled = false;
   const stage = WT.el.querySelector('.stage');
-  stage.insertAdjacentHTML('beforeend', '<div class="scene" style="background:rgb(5 7 10 / .82);align-items:center;text-align:center"><span class="kicker">✓ Watched</span><h2>Editor unlocked</h2><div class="row" style="justify-content:center;margin-top:10px"><button class="btn pri" data-w="start" style="background:#fff;color:#111;border-color:#fff">Start the task</button><button class="btn" data-w="again" style="background:transparent;color:#fff;border-color:#fff">Watch again</button></div></div>');
+  stage.insertAdjacentHTML('beforeend', '<div class="scene" style="background:rgb(5 7 10 / .82);align-items:center;text-align:center"><span class="kicker">✓ Watched</span><h2>Lesson watched</h2><div class="row" style="justify-content:center;margin-top:10px"><button class="btn pri" data-w="start" style="background:#fff;color:#111;border-color:#fff">Start the task</button><button class="btn" data-w="again" style="background:transparent;color:#fff;border-color:#fff">Watch again</button></div></div>');
   if (cur && cur.id === l.id) applyGate(l);
 }
 function wtSetPlayBtn() { const b = WT.el && WT.el.querySelector('[data-w=play]'); if (b) { b.textContent = WT.playing ? '❚❚' : '▶'; b.setAttribute('aria-label', WT.playing ? 'Pause' : 'Play'); } }
@@ -17016,7 +17018,8 @@ function closeWalkthrough() {
   if (WT.el) WT.el.remove(); WT.el = null; document.documentElement.style.overflow = '';
   if (cur) { applyGate(cur); renderVCard(cur); }
 }
-function isUnlocked(l) { return !!((S.watched && S.watched[l.id]) || S.done[l.id]); }
+function isUnlocked(l) { return true; }
+function isWatched(l) { return !!((S.watched && S.watched[l.id]) || S.done[l.id]); }
 function applyGate(l) {
   const ide = $('#lIde'), open = isUnlocked(l);
   ide.classList.toggle('locked', !open);
@@ -17024,10 +17027,10 @@ function applyGate(l) {
   renderVCard(l);
 }
 function renderVCard(l) {
-  const watched = isUnlocked(l), mins = estimateMinutes(l);
+  const watched = isWatched(l), mins = estimateMinutes(l);
   const c = $('#vCard');
   c.classList.toggle('watched', watched);
-  c.innerHTML = '<span class="play"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z" fill="#fff"/></svg></span><span><b>' + (watched ? 'Watch the lesson again' : 'Watch the lesson') + '</b><span>Narrated walkthrough · about ' + mins + ' min' + (watched ? '' : ' · unlocks the editor') + '</span></span>';
+  c.innerHTML = '<span class="play"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z" fill="#fff"/></svg></span><span><b>' + (watched ? 'Watch the lesson again' : 'Watch the lesson') + '</b><span>Narrated walkthrough · about ' + mins + ' min' + (watched ? '' : ' · optional') + '</span></span>';
 }
 $('#vCard').addEventListener('click', () => { if (cur) openWalkthrough(cur); });
 
@@ -17037,8 +17040,6 @@ const lessonIDE = makeIDE($('#lIde'), {
   onReset() { if (!cur) return; stash = lessonIDE.ta.value; lessonIDE.setCode(cur.code); S.code[cur.id] = cur.code; save(); $('#undoBtn').classList.remove('hide'); toast('Starter code restored'); },
   onRun() { scheduleCheck(); }
 });
-$('#lIde').insertAdjacentHTML('beforeend', '<div class="gate"><div><b style="font-size:18px">Watch the lesson first</b><p>A short narrated walkthrough explains everything you need for this task. The editor unlocks when it finishes.</p><button class="btn pri" id="gateWatch">▶ Watch the lesson</button></div></div>');
-$('#gateWatch').addEventListener('click', () => { if (cur) openWalkthrough(cur); });
 lessonIDE.onChange = v => { if (cur) { S.code[cur.id] = v; save(); } };
 lessonIDE.root.querySelector('.stdin textarea').addEventListener('input', e => { if (cur) { S.stdin = S.stdin || {}; S.stdin[cur.id] = e.target.value; save(); } });
 lessonIDE.onOutput = () => scheduleCheck();
@@ -17224,5 +17225,6 @@ window.addEventListener('hashchange', route);
 route();
 }
 </script>
+<script>['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));</script>
 </body>
 </html>
