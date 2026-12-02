@@ -17030,8 +17030,6 @@ function renderVCard(l) {
   c.innerHTML = '<span class="play"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z" fill="#fff"/></svg></span><span><b>' + (watched ? 'Watch the lesson again' : 'Watch the lesson') + '</b><span>Narrated walkthrough · about ' + mins + ' min' + (watched ? '' : ' · unlocks the editor') + '</span></span>';
 }
 $('#vCard').addEventListener('click', () => { if (cur) openWalkthrough(cur); });
-$('#lIde').insertAdjacentHTML('beforeend', '<div class="gate"><div><b style="font-size:18px">Watch the lesson first</b><p>A short narrated walkthrough explains everything you need for this task. The editor unlocks when it finishes.</p><button class="btn pri" id="gateWatch">▶ Watch the lesson</button></div></div>');
-$('#gateWatch').addEventListener('click', () => { if (cur) openWalkthrough(cur); });
 
 // ---------- lesson view ----------
 let cur = null, stash = null, checkT;
@@ -17039,6 +17037,8 @@ const lessonIDE = makeIDE($('#lIde'), {
   onReset() { if (!cur) return; stash = lessonIDE.ta.value; lessonIDE.setCode(cur.code); S.code[cur.id] = cur.code; save(); $('#undoBtn').classList.remove('hide'); toast('Starter code restored'); },
   onRun() { scheduleCheck(); }
 });
+$('#lIde').insertAdjacentHTML('beforeend', '<div class="gate"><div><b style="font-size:18px">Watch the lesson first</b><p>A short narrated walkthrough explains everything you need for this task. The editor unlocks when it finishes.</p><button class="btn pri" id="gateWatch">▶ Watch the lesson</button></div></div>');
+$('#gateWatch').addEventListener('click', () => { if (cur) openWalkthrough(cur); });
 lessonIDE.onChange = v => { if (cur) { S.code[cur.id] = v; save(); } };
 lessonIDE.root.querySelector('.stdin textarea').addEventListener('input', e => { if (cur) { S.stdin = S.stdin || {}; S.stdin[cur.id] = e.target.value; save(); } });
 lessonIDE.onOutput = () => scheduleCheck();
