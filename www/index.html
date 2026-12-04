@@ -213,7 +213,7 @@ html{touch-action:manipulation;-webkit-text-size-adjust:100%}
     <div class="herorow">
       <div>
         <h1>Learn to code, then build AI from scratch</h1>
-        <p class="lede">Seven lines from first tag to Transformer. Start with HTML, ride through CSS, JavaScript, Python and SQL, master algorithms and data structures, then build machine learning, an autograd engine, attention and a language model with your own code, and finish with NumPy. Every station has a task you solve in the built-in editor.</p>
+        <p class="lede">Eight lines from first tag to Transformer. Start with HTML, ride through CSS, JavaScript, Python and SQL, master algorithms and data structures, then build machine learning, an autograd engine, attention and a language model with your own code, and finish with NumPy. The Foundations line covers how programming works underneath: compilers, data structures, classic algorithms, compression, encryption and a tour of other languages. Every station has a task you solve in the built-in editor.</p>
       </div>
       <div>
         <div class="stats">
@@ -16128,6 +16128,3332 @@ print("tokens used:", usage["input_tokens"] + usage["output_tokens"], "| attempt
 ok:(c,o)=>/"messages"/.test(o)&&/"role": "user"/.test(o)&&/"max_tokens"/.test(o)&&/You asked: How often should I check my brakes\?/.test(o)&&/tokens used: 18 \| attempts: 2/.test(o) },
 
 );
+MORE.push(
+
+// ===================== BEGINNER: how programs work =====================
+{ t:'fnd', title:'What a program really is', lang:'py',
+body:R`A **program** is a list of instructions that a computer follows exactly, one after another. A computer has no common sense: it does what you wrote, not what you meant.
+
+Almost every program has the same three parts:
+- **Input**: data comes in (typed by a user, read from a file, sent by a sensor)
+- **Processing**: the program calculates, compares and decides
+- **Output**: results go out (to the screen, a file, a speaker, another program)
+
+An **algorithm** is the recipe behind the processing: a precise, step-by-step method that always finishes. Before writing code, good programmers write the algorithm in plain English (often called **pseudocode**):
+~~~
+set total to 0
+for each price in the basket
+    add price to total
+if total is over 50, take 10% off
+show total
+~~~
+Then they translate each line into a programming language.`,
+code:R`# A cycle shop sells lights for £12.50, locks for £18 and pumps for £9.99
+basket = ["light", "lock", "pump", "light"]
+
+# 1. INPUT is the basket above
+# 2. PROCESS: add up the prices; if the total is over £50 take 10% off
+# 3. OUTPUT: print the items count and the final total with 2 decimal places, e.g. "3 items: £20.00"
+`,
+task:R`Print [[4 items: £47.69]] (£52.99 minus 10%, rounded to pennies).`,
+hint:R`Use a dictionary of prices, then [[total = sum(prices[i] for i in basket)]]. Format with [[f"{total:.2f}"]].`,
+sol:R`basket = ["light", "lock", "pump", "light"]
+prices = {"light": 12.50, "lock": 18.00, "pump": 9.99}
+
+total = 0
+for item in basket:
+    total += prices[item]
+if total > 50:
+    total = total * 0.9
+
+print(f"{len(basket)} items: £{total:.2f}")`,
+ok:(c,o)=>/4 items: £47\.69/.test(o) },
+
+{ t:'fnd', title:'Compilers, interpreters and virtual machines', lang:'py',
+body:R`Computers only understand **machine code**: raw numbers that tell the processor what to do. Programming languages are for humans, so something must translate.
+
+- A **compiler** translates the whole program into machine code **before** it runs (C, C++, Rust, Swift). The result is fast, but you must recompile after every change and for every type of computer.
+- An **interpreter** reads your program and carries it out **as it goes** (classic BASIC, shell scripts). Easy to experiment with, but slower.
+- A **virtual machine** sits in between: the compiler produces **bytecode** for an imaginary computer, and a program called the VM runs it on any real machine (Java, C#, Python).
+
+Python quietly compiles your code to bytecode first. You can look at it:
+~~~
+code = compile("x = 2 + 3", "<demo>", "exec")
+code.co_consts     # the constants stored in the bytecode
+import dis
+dis.dis(code)      # the bytecode instructions, one per line
+~~~
+Notice that [[2 + 3]] has already become [[5]]: the compiler did the sum ahead of time (**constant folding**), so nothing needs adding when the program runs.`,
+code:R`import dis
+
+source = "speed = 60 * 60 * 3\nprint(speed)"
+
+# 1. compile the source into a code object
+# 2. print whether 10800 is in the code object's co_consts (constant folding at work)
+# 3. run the code object with exec()
+# 4. use dis.dis() to show the bytecode
+`,
+task:R`Print [[folded: True]], then [[10800]] from running the code, then the bytecode listing.`,
+hint:R`[[code = compile(source, "<lesson>", "exec")]] then [[print("folded:", 10800 in code.co_consts)]].`,
+sol:R`import dis
+
+source = "speed = 60 * 60 * 3\nprint(speed)"
+code = compile(source, "<lesson>", "exec")
+print("folded:", 10800 in code.co_consts)
+exec(code)
+dis.dis(code)`,
+ok:(c,o)=>/folded: True/.test(o)&&/^10800$/m.test(o)&&/LOAD_CONST|RETURN/.test(o) },
+
+{ t:'fnd', title:'Families of programming languages', lang:'py',
+body:R`There are thousands of languages, but most belong to a few families:
+- **Beginner languages**: BASIC, Scratch (drag-and-drop blocks). Built for learning.
+- **Curly-bracket languages**: C, C++, Java, C#, JavaScript, Swift, Kotlin, Dart. Blocks of code sit inside [[{ }]]. Learn one and the rest look familiar.
+- **Scripting languages**: Python, Ruby, Perl, PHP, JavaScript. Quick to write, great for automating jobs and gluing programs together.
+- **Database languages**: SQL. You describe *what* data you want, not *how* to find it.
+- **AI and logic languages**: LISP and Prolog were the classic choices; today Python dominates AI.
+
+Languages also differ in **paradigm** (style):
+- **Procedural**: a sequence of steps and subprograms (C, BASIC)
+- **Object-oriented**: programs built from objects that hold data and behaviour (Java, C#)
+- **Functional**: programs built from functions without changing data (Haskell, much of JavaScript)
+- **Declarative**: say what you want, not how (SQL, HTML)
+
+Many modern languages (Python, Swift, Kotlin) are **multi-paradigm**: you can use any of these styles.`,
+code:R`langs = {
+    "C": "curly", "Java": "curly", "Python": "scripting", "Ruby": "scripting",
+    "SQL": "database", "Prolog": "ai", "Kotlin": "curly", "PHP": "scripting",
+    "Scratch": "beginner", "Swift": "curly", "LISP": "ai", "Perl": "scripting",
+}
+
+# 1. group the languages by family into a dictionary of lists (alphabetical within each family)
+# 2. print each family (alphabetical) and its languages, like:  curly: C, Java, Kotlin, Swift
+# 3. print which family has the most languages
+`,
+task:R`Print lines such as [[curly: C, Java, Kotlin, Swift]] and [[scripting: PHP, Perl, Python, Ruby]] (capital letters sort before small ones, so PHP comes before Perl), then [[biggest: curly]] (ties go to the family that comes first alphabetically).`,
+hint:R`[[groups.setdefault(family, []).append(name)]]; then [[sorted(groups)]] for the families and [[sorted(groups[f])]] for each list.`,
+sol:R`langs = {
+    "C": "curly", "Java": "curly", "Python": "scripting", "Ruby": "scripting",
+    "SQL": "database", "Prolog": "ai", "Kotlin": "curly", "PHP": "scripting",
+    "Scratch": "beginner", "Swift": "curly", "LISP": "ai", "Perl": "scripting",
+}
+groups = {}
+for name, family in langs.items():
+    groups.setdefault(family, []).append(name)
+
+for family in sorted(groups):
+    print(f"{family}: {', '.join(sorted(groups[family]))}")
+
+biggest = min(sorted(groups), key=lambda f: -len(groups[f]))
+print("biggest:", biggest)`,
+ok:(c,o)=>/curly: C, Java, Kotlin, Swift/.test(o)&&/scripting: PHP, Perl, Python, Ruby|scripting: Perl, PHP, Python, Ruby/.test(o)&&/ai: LISP, Prolog/.test(o)&&/biggest: curly/.test(o) },
+
+{ t:'fnd', title:'Keywords and the shape of a program', lang:'py',
+body:R`Every language has a small set of **keywords**: reserved words with fixed meanings, such as [[if]], [[for]], [[while]], [[def]] and [[return]]. You can't use them as variable names. Everything else in a program is built by combining keywords with your own names, values and operators.
+
+Python has only about 35 keywords. Compare that with the thousands of words in English: programming languages are small, and the skill is in combining them.
+
+A well-organised program usually reads top to bottom like this:
+1. **Imports**: bring in tools from libraries
+2. **Constants and settings**
+3. **Subprograms** (functions) and **objects** (classes), each doing one job
+4. **The main program** that calls them in order
+
+~~~
+import keyword
+keyword.kwlist          # every reserved word
+keyword.iskeyword("for")
+~~~`,
+code:R`import keyword
+
+candidates = ["total", "class", "lambda", "speed", "for", "elif", "Name", "async", "print"]
+
+# 1. print how many keywords Python has (as "keywords: N")
+# 2. print which candidates are keywords, in the order given, as "reserved: class, lambda, ..."
+# 3. print which candidates are safe to use as variable names
+`,
+task:R`Print [[keywords: N]] (the count for this Python version), [[reserved: class, lambda, for, elif, async]] and [[safe: total, speed, Name, print]].`,
+hint:R`[[[w for w in candidates if keyword.iskeyword(w)]]]. Note [[print]] is a built-in function, not a keyword.`,
+sol:R`import keyword
+
+candidates = ["total", "class", "lambda", "speed", "for", "elif", "Name", "async", "print"]
+print("keywords:", len(keyword.kwlist))
+print("reserved:", ", ".join(w for w in candidates if keyword.iskeyword(w)))
+print("safe:", ", ".join(w for w in candidates if not keyword.iskeyword(w)))`,
+ok:(c,o)=>/keywords: 3\d/.test(o)&&/reserved: class, lambda, for, elif, async/.test(o)&&/safe: total, speed, Name, print/.test(o) },
+
+{ t:'fnd', title:'Variables, data types and constants', lang:'py',
+body:R`A **variable** is a named box that stores a value. Its **data type** says what kind of value: whole numbers ([[int]]), decimals ([[float]]), text ([[str]]) or true/false ([[bool]]).
+
+In languages like C, Java and Swift you **declare** the type up front:
+~~~
+int age = 34;          // C, Java, C#
+let name: String = "Ann"   // Swift
+~~~
+Python works the type out for you (**dynamic typing**), but every value still has one:
+~~~
+type(34)        # <class 'int'>
+type(3.5)       # <class 'float'>
+~~~
+
+## Naming
+Good names explain themselves: [[price_with_vat]] beats [[p2]]. Python uses **snake_case**; Java and JavaScript use **camelCase**.
+
+## Constants
+A **constant** never changes once set. Python has no enforced constants, so the convention is CAPITAL_LETTERS: [[VAT_RATE = 0.2]]. Other languages enforce it with [[const]] or [[final]].`,
+code:R`VAT_RATE = 0.2
+items = [("Helmet", 40), ("Gloves", 15.5), ("Bell", 6)]
+
+# 1. for each item print its name, the type name of its price (int or float), and the price with VAT to 2 dp
+#    e.g. "Helmet int 48.00"
+# 2. print the type name of VAT_RATE and of the expression 40 > 15.5
+`,
+task:R`Print [[Helmet int 48.00]], [[Gloves float 18.60]], [[Bell int 7.20]], then [[float bool]].`,
+hint:R`[[type(price).__name__]] gives just [[int]] or [[float]].`,
+sol:R`VAT_RATE = 0.2
+items = [("Helmet", 40), ("Gloves", 15.5), ("Bell", 6)]
+
+for name, price in items:
+    print(name, type(price).__name__, f"{price * (1 + VAT_RATE):.2f}")
+print(type(VAT_RATE).__name__, type(40 > 15.5).__name__)`,
+ok:(c,o)=>/Helmet int 48\.00/.test(o)&&/Gloves float 18\.60/.test(o)&&/Bell int 7\.20/.test(o)&&/float bool/.test(o) },
+
+{ t:'fnd', title:'Scope: global, local and nonlocal', lang:'py',
+body:R`**Scope** decides where a variable can be seen.
+- A variable created inside a function is **local**: it exists only while that function runs.
+- A variable created at the top level is **global**: everything can read it.
+
+~~~
+count = 0
+def bump():
+    count = 99     # this makes a NEW local variable; the global is untouched
+~~~
+To change a global inside a function you must say so with [[global count]]. To change a variable in an *enclosing function*, use [[nonlocal]].
+
+Globals are risky: any part of a program can change them, so bugs become hard to trace. The safer habit is to **pass data in as parameters and return results**.`,
+code:R`visits = 0
+
+def visit_wrong():
+    visits = visits + 1      # what goes wrong here?
+
+def visit_right():
+    pass                      # 1. fix this one using the global keyword
+
+def make_counter():
+    n = 0
+    def tick():
+        pass                  # 2. use nonlocal so each call adds 1 to n and returns it
+    return tick
+
+# 3. call visit_right three times and print "visits: 3"
+# 4. make a counter, call it twice and print the second result ("tick: 2")
+# 5. call visit_wrong inside try/except and print the error type name (UnboundLocalError)
+`,
+task:R`Print [[visits: 3]], [[tick: 2]] and [[UnboundLocalError]].`,
+hint:R`Inside [[tick]]: [[nonlocal n]], then [[n += 1]], then [[return n]].`,
+sol:R`visits = 0
+
+def visit_wrong():
+    visits = visits + 1
+
+def visit_right():
+    global visits
+    visits += 1
+
+def make_counter():
+    n = 0
+    def tick():
+        nonlocal n
+        n += 1
+        return n
+    return tick
+
+for _ in range(3):
+    visit_right()
+print("visits:", visits)
+
+t = make_counter()
+t()
+print("tick:", t())
+
+try:
+    visit_wrong()
+except Exception as e:
+    print(type(e).__name__)`,
+ok:(c,o)=>/visits: 3/.test(o)&&/tick: 2/.test(o)&&/UnboundLocalError/.test(o) },
+
+{ t:'fnd', title:'Operators and precedence', lang:'py',
+body:R`**Operators** combine values: [[+ - * /]] for arithmetic, plus a few extras:
+- [[//]] whole-number division (floor): [[17 // 5]] is [[3]]
+- [[%]] remainder (modulo): [[17 % 5]] is [[2]]. Brilliant for "every 3rd item", odd/even, and wrapping round a clock
+- [[**]] power: [[2 ** 10]] is [[1024]]
+
+## Precedence
+Like maths at school, some operators go first: [[**]], then [[* / // %]], then [[+ -]]. Brackets override everything.
+~~~
+2 + 3 * 4      # 14, not 20
+(2 + 3) * 4    # 20
+-2 ** 2        # -4 (power before the minus sign!)
+~~~
+When in doubt, add brackets. They cost nothing and make your intent obvious.
+
+## Built-in maths
+[[abs]], [[round]], [[min]], [[max]], and the [[math]] module ([[math.sqrt]], [[math.pi]], [[math.ceil]], [[math.floor]]).`,
+code:R`import math
+
+minutes = 135
+# 1. print the time as hours and minutes using // and %: "2h 15m"
+# 2. a ride is 47 km; bikes are serviced every 10 km. Print how many full services (//) and the km left over (%)
+# 3. print the result of 2 + 3 * 4 ** 2 and then with brackets so the addition happens first: (2 + 3) * 4 ** 2
+# 4. a wheel has diameter 0.7 m: print its circumference rounded to 3 dp, and how many whole turns (math.floor) it makes in 1 km
+`,
+task:R`Print [[2h 15m]], [[services: 4 left: 7]], [[50]] then [[80]], [[2.199]] and [[turns: 454]].`,
+hint:R`Circumference is [[math.pi * 0.7]]. Turns: [[math.floor(1000 / circ)]].`,
+sol:R`import math
+
+minutes = 135
+print(f"{minutes // 60}h {minutes % 60}m")
+print("services:", 47 // 10, "left:", 47 % 10)
+print(2 + 3 * 4 ** 2)
+print((2 + 3) * 4 ** 2)
+circ = math.pi * 0.7
+print(round(circ, 3))
+print("turns:", math.floor(1000 / circ))`,
+ok:(c,o)=>/2h 15m/.test(o)&&/services: 4 left: 7/.test(o)&&/^50$/m.test(o)&&/^80$/m.test(o)&&/2\.199/.test(o)&&/turns: 454/.test(o) },
+
+{ t:'fnd', title:'Boolean logic: and, or, not, xor', lang:'py',
+body:R`A **Boolean** value is either [[True]] or [[False]], named after the mathematician George Boole. Comparisons produce them: [[==]], [[!=]], [[<]], [[>]], [[<=]], [[>=]].
+
+Combine them with **Boolean operators**:
+- [[and]]: true only if **both** sides are true
+- [[or]]: true if **at least one** side is true
+- [[not]]: flips true and false
+- **xor** (exclusive or): true if **exactly one** side is true. Python has no [[xor]] keyword, but for Booleans [[a != b]] (or [[a ^ b]]) does the job
+
+A **truth table** lists every combination:
+~~~
+a     b     and    or     xor
+False False False  False  False
+False True  False  True   True
+...
+~~~
+Python is **lazy** ("short-circuit"): in [[a and b]], if [[a]] is false it never even looks at [[b]].`,
+code:R`# 1. print a truth table for and, or and xor with a header row, using 'T' and 'F'
+#    header:  a b | and or xor
+#    rows like: F F | F F F
+# 2. a light should be ON if the switch at the top of the stairs XOR the switch at the bottom is up.
+#    print the light state for top=True, bottom=True and for top=True, bottom=False
+`,
+task:R`Print the four rows [[F F | F F F]], [[F T | F T T]], [[T F | F T T]], [[T T | T T F]], then [[light: off]] and [[light: on]].`,
+hint:R`[[for a in (False, True): for b in (False, True):]] and a helper [[c = lambda v: "T" if v else "F"]].`,
+sol:R`c = lambda v: "T" if v else "F"
+print("a b | and or xor")
+for a in (False, True):
+    for b in (False, True):
+        print(c(a), c(b), "|", c(a and b), c(a or b), c(a != b))
+
+def light(top, bottom):
+    return "on" if top != bottom else "off"
+print("light:", light(True, True))
+print("light:", light(True, False))`,
+ok:(c,o)=>/F F \| F F F/.test(o)&&/F T \| F T T/.test(o)&&/T F \| F T T/.test(o)&&/T T \| T T F/.test(o)&&/light: off[\s\S]*light: on/.test(o) },
+
+{ t:'fnd', title:'Converting between data types', lang:'py',
+body:R`Data often arrives as the wrong type. Anything typed by a user or read from a file is **text**, even if it looks like a number: [["42" + "8"]] gives [["428"]], not [[50]].
+
+Convert explicitly:
+~~~
+int("42")       # 42
+float("3.75")   # 3.75
+str(99)         # "99"
+int(3.99)       # 3   (chops off the decimals, it does not round)
+round(3.99)     # 4
+bool("")        # False: empty things are false
+bool("no")      # True: any non-empty string is true!
+~~~
+Conversions can fail: [[int("3.5")]] and [[int("ten")]] raise a [[ValueError]]. Robust programs catch that and handle it politely instead of crashing.`,
+code:R`raw = ["12", "7.5", "three", "", "40", " 8 "]
+
+# 1. convert each value to a float where possible (strip spaces first)
+# 2. for values that can't be converted, print "skipped: 'three'" (use repr to show the quotes)
+# 3. print the total of the good numbers and how many were good: "total: 67.5 from 4"
+# 4. print int(7.9), round(7.9) and bool("False") on one line
+`,
+task:R`Print [[skipped: 'three']], [[skipped: '']], [[total: 67.5 from 4]] and [[7 8 True]].`,
+hint:R`[[try: n = float(s.strip()) except ValueError: print("skipped:", repr(s))]]`,
+sol:R`raw = ["12", "7.5", "three", "", "40", " 8 "]
+good = []
+for s in raw:
+    try:
+        good.append(float(s.strip()))
+    except ValueError:
+        print("skipped:", repr(s))
+print("total:", sum(good), "from", len(good))
+print(int(7.9), round(7.9), bool("False"))`,
+ok:(c,o)=>/skipped: 'three'/.test(o)&&/skipped: ''/.test(o)&&/total: 67\.5 from 4/.test(o)&&/7 8 True/.test(o) },
+
+{ t:'fnd', title:'Branching: if-then, else and select case', lang:'py',
+body:R`**Branching** lets a program choose what to do.
+- **if-then**: do something only when a condition is true
+- **if-then-else**: pick one of two paths
+- **if-elseif-else**: pick one of many; the first true condition wins, so order matters
+
+~~~
+if speed > 30:
+    band = "fast"
+elif speed > 15:
+    band = "steady"
+else:
+    band = "easy"
+~~~
+
+## Select case
+Many languages have a **switch** or **select case** statement for choosing on one value: [[switch]] in C and Java, [[when]] in Kotlin, [[case]] in Ruby. Python's version is [[match]]:
+~~~
+match gear:
+    case 1 | 2:            # several values
+        print("climbing")
+    case n if n >= 10:     # a guard for ranges
+        print("sprinting")
+    case _:                # anything else
+        print("cruising")
+~~~`,
+code:R`def band(speed):
+    # return "stopped" for 0, "easy" under 15, "steady" under 30, otherwise "fast"
+    pass
+
+def describe(day):
+    # use match: "Sat" or "Sun" -> "weekend ride", "Tue" -> "club night", anything else -> "commute"
+    pass
+
+for s in (0, 12, 22, 35):
+    print(s, band(s))
+for d in ("Sun", "Tue", "Wed"):
+    print(d, describe(d))
+`,
+task:R`Print [[0 stopped]], [[12 easy]], [[22 steady]], [[35 fast]], [[Sun weekend ride]], [[Tue club night]] and [[Wed commute]].`,
+hint:R`[[case "Sat" | "Sun": return "weekend ride"]]`,
+sol:R`def band(speed):
+    if speed == 0:
+        return "stopped"
+    elif speed < 15:
+        return "easy"
+    elif speed < 30:
+        return "steady"
+    else:
+        return "fast"
+
+def describe(day):
+    match day:
+        case "Sat" | "Sun":
+            return "weekend ride"
+        case "Tue":
+            return "club night"
+        case _:
+            return "commute"
+
+for s in (0, 12, 22, 35):
+    print(s, band(s))
+for d in ("Sun", "Tue", "Wed"):
+    print(d, describe(d))`,
+ok:(c,o)=>/0 stopped/.test(o)&&/12 easy/.test(o)&&/22 steady/.test(o)&&/35 fast/.test(o)&&/Sun weekend ride/.test(o)&&/Tue club night/.test(o)&&/Wed commute/.test(o) },
+
+{ t:'fnd', title:'Counting loops: up, down and in steps', lang:'py',
+body:R`A **counting loop** repeats a fixed number of times. In BASIC it's [[FOR i = 1 TO 10]]; in C-family languages [[for (int i = 0; i < 10; i++)]]. In Python, [[range]] does the counting:
+~~~
+range(5)          # 0 1 2 3 4        (stops BEFORE the end)
+range(1, 6)       # 1 2 3 4 5
+range(0, 20, 5)   # 0 5 10 15        (a step)
+range(10, 0, -3)  # 10 7 4 1         (counting backwards)
+~~~
+Loop over items directly when you don't need the number: [[for name in names:]]. When you need both, use [[enumerate]].
+
+**Nested loops** put one loop inside another. The inner loop runs completely for every turn of the outer loop, so 5 × 5 = 25 steps in total.`,
+code:R`# 1. print the countdown 10, 8, 6, 4, 2 on one line, then "Go!"
+# 2. print a 5x5 multiplication grid, each number right-aligned in 3 spaces
+# 3. print the riders with their position starting at 1: "1. Ann", "2. Bob", "3. Cat"
+riders = ["Ann", "Bob", "Cat"]
+`,
+task:R`Print [[10 8 6 4 2 Go!]], the grid (last row [[  5 10 15 20 25]]) and the numbered riders.`,
+hint:R`[[print(*range(10, 0, -2), "Go!")]]. Grid rows: [[" ".join(f"{r*c:>3}" ...)]] or [["".join(...)]].`,
+sol:R`print(*range(10, 0, -2), "Go!")
+for r in range(1, 6):
+    print("".join(f"{r * c:>3}" for c in range(1, 6)))
+riders = ["Ann", "Bob", "Cat"]
+for i, name in enumerate(riders, start=1):
+    print(f"{i}. {name}")`,
+ok:(c,o)=>/10 8 6 4 2 Go!/.test(o)&&/ {2}5 10 15 20 25/.test(o)&&/1\. Ann[\s\S]*3\. Cat/.test(o) },
+
+{ t:'fnd', title:'While loops, do-loops and exiting early', lang:'py',
+body:R`A **while loop** repeats *as long as* a condition stays true. It might run zero times if the condition starts false.
+
+A **do loop** (do-while, repeat-until) always runs **at least once** and checks at the end. Python has no do loop; the standard pattern is:
+~~~
+while True:
+    answer = ask()
+    if answer_is_valid:
+        break          # leave the loop now
+~~~
+- [[break]] exits the loop immediately
+- [[continue]] skips to the next turn
+- [[for ... else]]: the [[else]] runs only if the loop finished **without** a [[break]] (handy for "searched and didn't find")
+
+Always check your loops can end. A loop whose condition never becomes false is an **infinite loop**, and the program freezes (here the Stop button saves you).`,
+code:R`# A bank of guesses arrives in this order (pretend they were typed in):
+guesses = iter([5, 12, 30, 17, 9])
+secret = 17
+
+# 1. do-loop style: keep taking the next guess, print "too low"/"too high", stop on the right one
+#    then print "got it in N tries"
+# 2. using for/else, search [3, 8, 11] for an even number greater than 9; print "found" or "none found"
+# 3. a ride starts with 100% battery and uses 23% per hour: with a while loop, count whole hours ridden before it would drop below 0
+`,
+task:R`Print [[too low]], [[too low]], [[too high]], [[got it in 4 tries]], [[none found]] and [[hours: 4]].`,
+hint:R`[[g = next(guesses)]] inside [[while True:]]. Battery: [[while battery - 23 >= 0:]].`,
+sol:R`guesses = iter([5, 12, 30, 17, 9])
+secret = 17
+tries = 0
+while True:
+    g = next(guesses)
+    tries += 1
+    if g == secret:
+        break
+    print("too low" if g < secret else "too high")
+print(f"got it in {tries} tries")
+
+for n in [3, 8, 11]:
+    if n % 2 == 0 and n > 9:
+        print("found", n)
+        break
+else:
+    print("none found")
+
+battery, hours = 100, 0
+while battery - 23 >= 0:
+    battery -= 23
+    hours += 1
+print("hours:", hours)`,
+ok:(c,o)=>/too low\s+too low\s+too high/.test(o)&&/got it in 4 tries/.test(o)&&/none found/.test(o)&&/hours: 4/.test(o) },
+
+{ t:'fnd', title:'Profiling: finding the slow part', lang:'py',
+body:R`A **profiler** measures where a program spends its time. Programmers are famously bad at guessing which part is slow, so measure before you optimise.
+
+Other everyday tools:
+- **Editor / IDE**: where you write code. An IDE (integrated development environment) bundles the editor, runner and debugger, like the one in this app
+- **Debugger**: pause a program, step line by line, watch variables change
+- **Version control** (Git): saves every version of your code so you can undo and collaborate
+- **Profiler**: times each part of the program
+
+The simplest profiler is a stopwatch:
+~~~
+import time
+t = time.perf_counter()
+do_work()
+print(time.perf_counter() - t, "seconds")
+~~~
+Python also has a full profiler, [[cProfile]], that reports every function call.`,
+code:R`import time
+
+def slow_unique(items):
+    out = []
+    for x in items:
+        if x not in out:      # searches the whole list every time
+            out.append(x)
+    return out
+
+def fast_unique(items):
+    # same result (keep the first-seen order) but use a set to remember what you've seen
+    pass
+
+data = [i % 3000 for i in range(30000)]
+
+# 1. time both functions with time.perf_counter
+# 2. print whether they give the same answer, and whether fast_unique is at least 10x faster
+`,
+task:R`Print [[same: True]] and [[10x faster: True]].`,
+hint:R`[[seen = set()]]; [[if x not in seen: seen.add(x); out.append(x)]].`,
+sol:R`import time
+
+def slow_unique(items):
+    out = []
+    for x in items:
+        if x not in out:
+            out.append(x)
+    return out
+
+def fast_unique(items):
+    seen, out = set(), []
+    for x in items:
+        if x not in seen:
+            seen.add(x)
+            out.append(x)
+    return out
+
+data = [i % 3000 for i in range(30000)]
+t = time.perf_counter(); a = slow_unique(data); slow = time.perf_counter() - t
+t = time.perf_counter(); b = fast_unique(data); fast = time.perf_counter() - t
+print("same:", a == b)
+print("10x faster:", slow / fast >= 10)`,
+ok:(c,o)=>/same: True/.test(o)&&/10x faster: True/.test(o) },
+
+// ===================== INTERMEDIATE: subprograms, objects, files, quality =====================
+{ t:'fnd', title:'Passing by value and by reference', lang:'py',
+body:R`When you pass data to a subprogram, languages do one of two things:
+- **By value**: the subprogram gets a **copy**. Changing it inside has no effect outside. (C's default; Java for numbers.)
+- **By reference**: the subprogram gets the **original**. Changes are seen outside. (C++ with [[&]], C# with [[ref]], BASIC's default.)
+
+Python does something in between, often called **pass by object reference**:
+- The function receives the same object, not a copy
+- If the object is **mutable** (list, dict, set) and you change it in place, the caller sees the change
+- If you **reassign** the parameter name, or the object is **immutable** (int, str, tuple), the caller's variable is untouched
+
+~~~
+def add_bell(kit): kit.append("bell")     # caller's list changes
+def reset(kit): kit = []                   # only the local name changes
+~~~
+Surprise mutations cause nasty bugs. Copy defensively ([[kit = list(kit)]]) or return a new value instead.`,
+code:R`def add_bell(kit):
+    kit.append("bell")
+
+def replace_kit(kit):
+    kit = ["pump"]
+
+def double(n):
+    n = n * 2
+
+def with_bell(kit):
+    # return a NEW list with "bell" added, leaving the original unchanged
+    pass
+
+kit = ["lock"]
+n = 5
+# 1. call add_bell(kit), replace_kit(kit) and double(n), then print kit and n
+# 2. call with_bell on ["light"] stored in a variable mine; print mine and the result
+`,
+task:R`Print [[['lock', 'bell'] 5]] and then [[['light'] ['light', 'bell']]].`,
+hint:R`[[return kit + ["bell"]]] builds a new list.`,
+sol:R`def add_bell(kit):
+    kit.append("bell")
+
+def replace_kit(kit):
+    kit = ["pump"]
+
+def double(n):
+    n = n * 2
+
+def with_bell(kit):
+    return kit + ["bell"]
+
+kit = ["lock"]
+n = 5
+add_bell(kit)
+replace_kit(kit)
+double(n)
+print(kit, n)
+
+mine = ["light"]
+result = with_bell(mine)
+print(mine, result)`,
+ok:(c,o)=>/\['lock', 'bell'\] 5/.test(o)&&/\['light'\] \['light', 'bell'\]/.test(o) },
+
+{ t:'fnd', title:'Recursion: tracing the call stack', lang:'py',
+body:R`A **recursive** subprogram calls itself on a smaller version of the problem. Every recursive function needs:
+1. A **base case** that stops (otherwise it calls itself forever)
+2. A **recursive case** that moves closer to the base case
+
+Each call gets its own fresh variables, stored in a **stack frame**. The frames pile up on the **call stack**, then unwind as each call returns. Tracing with indentation shows this beautifully:
+~~~
+def countdown(n, depth=0):
+    print("  " * depth + f"countdown({n})")
+    if n == 0:
+        return
+    countdown(n - 1, depth + 1)
+~~~
+Recursion shines on problems that are naturally nested: folders inside folders, trees, and divide-and-conquer algorithms. Python limits the stack to about 1000 frames, so very deep recursion is better written as a loop.`,
+code:R`def total(nums, depth=0):
+    # recursively add up a list: the total of an empty list is 0,
+    # otherwise it's the first number plus the total of the rest.
+    # print a trace line on the way in:  "  " * depth + f"total({nums})"
+    pass
+
+def digits(n):
+    # recursively count the digits in a positive whole number (no str!)
+    pass
+
+print("=", total([4, 2, 7]))
+print("digits:", digits(90210))
+`,
+task:R`Print the trace [[total([4, 2, 7])]], [[  total([2, 7])]], [[    total([7])]], [[      total([])]], then [[= 13]] and [[digits: 5]].`,
+hint:R`[[return nums[0] + total(nums[1:], depth + 1)]]; digits: [[1 if n < 10 else 1 + digits(n // 10)]].`,
+sol:R`def total(nums, depth=0):
+    print("  " * depth + f"total({nums})")
+    if not nums:
+        return 0
+    return nums[0] + total(nums[1:], depth + 1)
+
+def digits(n):
+    return 1 if n < 10 else 1 + digits(n // 10)
+
+print("=", total([4, 2, 7]))
+print("digits:", digits(90210))`,
+ok:(c,o)=>/^total\(\[4, 2, 7\]\)/m.test(o)&&/^  total\(\[2, 7\]\)/m.test(o)&&/^      total\(\[\]\)/m.test(o)&&/= 13/.test(o)&&/digits: 5/.test(o) },
+
+{ t:'fnd', title:'Encapsulation: hiding data inside objects', lang:'py',
+body:R`**Object-oriented programming** (OOP) bundles data and the subprograms that work on it into **objects**. A **class** is the blueprint; an **object** is one thing built from it.
+
+**Encapsulation** means an object guards its own data. Outside code asks the object to do things through its **methods** instead of poking at its insides. That way the object can check every change and keep itself valid.
+
+Java and C# enforce this with [[private]]. Python relies on convention:
+- [[_balance]] (one underscore): "internal, please don't touch"
+- [[@property]]: lets outside code *read* a value like a variable, while you control (or forbid) writing
+
+~~~
+class Tyre:
+    def __init__(self):
+        self._psi = 0
+    @property
+    def psi(self):
+        return self._psi
+    def inflate(self, amount):
+        if self._psi + amount > 65:
+            raise ValueError("over max pressure")
+        self._psi += amount
+~~~`,
+code:R`class GiftCard:
+    def __init__(self, owner, balance=0):
+        # store owner and a private balance
+        pass
+
+    # 1. a read-only balance property
+    # 2. top_up(amount): amount must be positive, else raise ValueError("amount must be positive")
+    # 3. spend(amount): raise ValueError("not enough credit") if it would go below zero
+
+card = GiftCard("Ann", 20)
+card.top_up(15)
+card.spend(30)
+print("balance:", card.balance)
+for action in (lambda: card.spend(10), lambda: card.top_up(-5)):
+    try:
+        action()
+    except ValueError as e:
+        print("refused:", e)
+try:
+    card.balance = 1000
+except AttributeError:
+    print("can't set balance directly")
+`,
+task:R`Print [[balance: 5]], [[refused: not enough credit]], [[refused: amount must be positive]] and [[can't set balance directly]].`,
+hint:R`[[@property def balance(self): return self._balance]]. With no setter, assignment raises [[AttributeError]].`,
+sol:R`class GiftCard:
+    def __init__(self, owner, balance=0):
+        self.owner = owner
+        self._balance = balance
+
+    @property
+    def balance(self):
+        return self._balance
+
+    def top_up(self, amount):
+        if amount <= 0:
+            raise ValueError("amount must be positive")
+        self._balance += amount
+
+    def spend(self, amount):
+        if amount > self._balance:
+            raise ValueError("not enough credit")
+        self._balance -= amount
+
+card = GiftCard("Ann", 20)
+card.top_up(15)
+card.spend(30)
+print("balance:", card.balance)
+for action in (lambda: card.spend(10), lambda: card.top_up(-5)):
+    try:
+        action()
+    except ValueError as e:
+        print("refused:", e)
+try:
+    card.balance = 1000
+except AttributeError:
+    print("can't set balance directly")`,
+ok:(c,o)=>/balance: 5/.test(o)&&/refused: not enough credit/.test(o)&&/refused: amount must be positive/.test(o)&&/can't set balance directly/.test(o) },
+
+{ t:'fnd', title:'Polymorphism: one name, many shapes', lang:'py',
+body:R`**Inheritance** lets a new class reuse an existing one: a [[Circle]] *is a* [[Shape]], so it gets everything [[Shape]] has and adds its own details.
+
+**Polymorphism** ("many shapes") means different classes answer the same method name in their own way. Code that calls [[shape.area()]] doesn't need to know which kind of shape it has:
+~~~
+for s in shapes:
+    print(s.area())     # each class runs its own version
+~~~
+The child class **overrides** the parent's method. It can still call the parent's version with [[super()]].
+
+Why it matters: you can add a new kind of shape later without touching the loop. Code that depends on a shared interface instead of specific classes is far easier to extend.`,
+code:R`import math
+
+class Shape:
+    def __init__(self, name):
+        self.name = name
+    def area(self):
+        raise NotImplementedError
+    def describe(self):
+        return f"{self.name}: {self.area():.1f}"
+
+# 1. Rectangle(w, h) and Circle(r) that inherit from Shape and override area()
+# 2. Square(side) that inherits from Rectangle (a square is a rectangle) and passes the name "square"
+
+shapes = [Rectangle(3, 4), Circle(1), Square(5)]
+for s in shapes:
+    print(s.describe())
+print("total:", round(sum(s.area() for s in shapes), 1))
+print(isinstance(shapes[2], Rectangle))
+`,
+task:R`Print [[rectangle: 12.0]], [[circle: 3.1]], [[square: 25.0]], [[total: 40.1]] and [[True]].`,
+hint:R`[[class Square(Rectangle): def __init__(self, side): super().__init__(side, side); self.name = "square"]]`,
+sol:R`import math
+
+class Shape:
+    def __init__(self, name):
+        self.name = name
+    def area(self):
+        raise NotImplementedError
+    def describe(self):
+        return f"{self.name}: {self.area():.1f}"
+
+class Rectangle(Shape):
+    def __init__(self, w, h):
+        super().__init__("rectangle")
+        self.w, self.h = w, h
+    def area(self):
+        return self.w * self.h
+
+class Circle(Shape):
+    def __init__(self, r):
+        super().__init__("circle")
+        self.r = r
+    def area(self):
+        return math.pi * self.r ** 2
+
+class Square(Rectangle):
+    def __init__(self, side):
+        super().__init__(side, side)
+        self.name = "square"
+
+shapes = [Rectangle(3, 4), Circle(1), Square(5)]
+for s in shapes:
+    print(s.describe())
+print("total:", round(sum(s.area() for s in shapes), 1))
+print(isinstance(shapes[2], Rectangle))`,
+ok:(c,o)=>/rectangle: 12\.0/.test(o)&&/circle: 3\.1/.test(o)&&/square: 25\.0/.test(o)&&/total: 40\.1/.test(o)&&/^True$/m.test(o) },
+
+{ t:'fnd', title:'Design patterns: factory, strategy and singleton', lang:'py',
+body:R`A **design pattern** is a proven solution to a problem that keeps coming up. Patterns give programmers a shared vocabulary: say "use a strategy here" and a colleague knows the shape of the code.
+
+Three classics:
+- **Factory**: one function decides which class to create, so the rest of the program never needs to know. [[make_shape("circle", 2)]]
+- **Strategy**: swap an algorithm at run time by passing it in. A checkout takes a [[pricing]] function: normal, member discount, or sale
+- **Singleton**: there is only ever one instance of something (a settings object, a log). In Python, a module is already a singleton; with classes you can cache the instance
+
+Patterns are tools, not rules. Use one when it makes the code simpler, never just to show off.`,
+code:R`# STRATEGY: pricing rules that can be swapped
+def normal(total): return total
+def member(total): return total * 0.9
+def sale(total):   return max(total - 15, 0)
+
+def checkout(total, pricing=normal):
+    return round(pricing(total), 2)
+
+# FACTORY: build the right object from a name
+class Road: wheels, kind = 2, "road bike"
+class Trike: wheels, kind = 3, "trike"
+def make_bike(name):
+    # return an instance of the right class; raise ValueError(f"unknown bike: {name}") otherwise
+    pass
+
+# SINGLETON
+class Settings:
+    _instance = None
+    def __new__(cls):
+        # always return the same instance
+        pass
+
+for p in (normal, member, sale):
+    print(p.__name__, checkout(80, p))
+print(make_bike("trike").kind, make_bike("road").wheels)
+try:
+    make_bike("unicycle")
+except ValueError as e:
+    print(e)
+a, b = Settings(), Settings()
+a.theme = "dark"
+print("same object:", a is b, b.theme)
+`,
+task:R`Print [[normal 80]], [[member 72.0]], [[sale 65]], [[trike 2]], [[unknown bike: unicycle]] and [[same object: True dark]].`,
+hint:R`Factory: a dict [[{"road": Road, "trike": Trike}]]. Singleton: [[if cls._instance is None: cls._instance = super().__new__(cls)]] then return it.`,
+sol:R`def normal(total): return total
+def member(total): return total * 0.9
+def sale(total):   return max(total - 15, 0)
+
+def checkout(total, pricing=normal):
+    return round(pricing(total), 2)
+
+class Road: wheels, kind = 2, "road bike"
+class Trike: wheels, kind = 3, "trike"
+def make_bike(name):
+    kinds = {"road": Road, "trike": Trike}
+    if name not in kinds:
+        raise ValueError(f"unknown bike: {name}")
+    return kinds[name]()
+
+class Settings:
+    _instance = None
+    def __new__(cls):
+        if cls._instance is None:
+            cls._instance = super().__new__(cls)
+        return cls._instance
+
+for p in (normal, member, sale):
+    print(p.__name__, checkout(80, p))
+print(make_bike("trike").kind, make_bike("road").wheels)
+try:
+    make_bike("unicycle")
+except ValueError as e:
+    print(e)
+a, b = Settings(), Settings()
+a.theme = "dark"
+print("same object:", a is b, b.theme)`,
+ok:(c,o)=>/normal 80/.test(o)&&/member 72\.0/.test(o)&&/sale 65/.test(o)&&/trike 2/.test(o)&&/unknown bike: unicycle/.test(o)&&/same object: True dark/.test(o) },
+
+{ t:'fnd', title:'Reading and writing text files', lang:'py',
+body:R`Variables vanish when a program ends. To keep data, save it to a **file**. The simplest kind is a **text file**: lines of readable characters.
+
+~~~
+with open("notes.txt", "w") as f:     # "w" writes (replaces), "a" appends
+    f.write("first line\n")
+
+with open("notes.txt") as f:          # read mode is the default
+    for line in f:                     # one line at a time, memory friendly
+        print(line.rstrip("\n"))
+~~~
+The [[with]] block closes the file automatically, even if an error happens. Always use it.
+
+Text files are easy to read and edit by hand, but slow to search: to find line 5,000 you must read the 4,999 before it. In this app, files live in a temporary in-memory disk that's wiped when Python restarts.`,
+code:R`rides = [("Mon", 12.5), ("Wed", 30.0), ("Sat", 54.2)]
+
+# 1. write the rides to rides.txt, one per line as "Mon,12.5"
+# 2. append one more ride ("Sun", 21.3) using append mode
+# 3. read the file back, print each line as "Mon: 12.5 km", and finally "total: 118.0 km"
+# 4. print how many lines the file has
+`,
+task:R`Print [[Mon: 12.5 km]] … [[Sun: 21.3 km]], [[total: 118.0 km]] and [[lines: 4]].`,
+hint:R`[[day, km = line.strip().split(",")]] then [[float(km)]].`,
+sol:R`rides = [("Mon", 12.5), ("Wed", 30.0), ("Sat", 54.2)]
+with open("rides.txt", "w") as f:
+    for day, km in rides:
+        f.write(f"{day},{km}\n")
+with open("rides.txt", "a") as f:
+    f.write("Sun,21.3\n")
+
+total, count = 0, 0
+with open("rides.txt") as f:
+    for line in f:
+        day, km = line.strip().split(",")
+        print(f"{day}: {km} km")
+        total += float(km)
+        count += 1
+print(f"total: {total:.1f} km")
+print("lines:", count)`,
+ok:(c,o)=>/Mon: 12\.5 km/.test(o)&&/Sun: 21\.3 km/.test(o)&&/total: 118\.0 km/.test(o)&&/lines: 4/.test(o) },
+
+{ t:'fnd', title:'Random-access files with fixed-size records', lang:'py',
+body:R`If every record in a file takes exactly the **same number of bytes**, you can jump straight to any record without reading the ones before it: record *n* starts at byte *n × size*. This is a **random-access file**, and it's how simple databases work.
+
+Python's [[struct]] module packs values into fixed-size bytes:
+~~~
+import struct
+FMT = "10s i f"          # 10-byte text, an int, a float
+SIZE = struct.calcsize(FMT)
+data = struct.pack(FMT, b"Ann", 34, 1.75)   # always SIZE bytes
+name, age, height = struct.unpack(FMT, data)
+~~~
+- Open the file in **binary** mode: [["wb"]], [["rb"]], [["r+b"]]
+- [[f.seek(n * SIZE)]] jumps to record *n*; [[f.read(SIZE)]] reads one record
+- Text is padded with zero bytes, so strip them: [[name.rstrip(b"\0").decode()]]
+
+The catch: fixed sizes waste space for short values and cut off long ones. Files of **varying-size** data are smaller but you lose the ability to jump.`,
+code:R`import struct
+
+FMT = "12s i"            # name (12 bytes), stock count
+SIZE = struct.calcsize(FMT)
+stock = [("chain", 14), ("tube", 52), ("saddle", 6), ("grips", 23)]
+
+# 1. write all records to stock.dat in binary mode
+# 2. print the record size and file size: "record: 16 bytes, file: 64 bytes"
+# 3. open in r+b, jump straight to record 2 and read it; print "saddle 6"
+# 4. overwrite record 2 with ("saddle", 9), then read record 2 again and print it
+`,
+task:R`Print [[record: 16 bytes, file: 64 bytes]], [[saddle 6]] and then [[saddle 9]].`,
+hint:R`File size: [[os.path.getsize("stock.dat")]]. To read: [[f.seek(2 * SIZE); name, n = struct.unpack(FMT, f.read(SIZE))]].`,
+sol:R`import struct, os
+
+FMT = "12s i"
+SIZE = struct.calcsize(FMT)
+stock = [("chain", 14), ("tube", 52), ("saddle", 6), ("grips", 23)]
+
+with open("stock.dat", "wb") as f:
+    for name, n in stock:
+        f.write(struct.pack(FMT, name.encode(), n))
+print(f"record: {SIZE} bytes, file: {os.path.getsize('stock.dat')} bytes")
+
+def read(f, i):
+    f.seek(i * SIZE)
+    name, n = struct.unpack(FMT, f.read(SIZE))
+    return name.rstrip(b"\0").decode(), n
+
+with open("stock.dat", "r+b") as f:
+    print(*read(f, 2))
+    f.seek(2 * SIZE)
+    f.write(struct.pack(FMT, b"saddle", 9))
+    print(*read(f, 2))`,
+ok:(c,o)=>/record: 16 bytes, file: 64 bytes/.test(o)&&/saddle 6[\s\S]*saddle 9/.test(o) },
+
+{ t:'fnd', title:'Documenting code: comments, docstrings and doctests', lang:'py',
+body:R`Code is read far more often than it's written, usually by you, months later. Two kinds of documentation help:
+
+- **Comments** inside the code explain *why*, not *what*. [[# add 1]] is useless; [[# shops close at 18:00 so cap the slot]] is gold. Comments are also handy for temporarily switching off lines while debugging.
+- **Docstrings** describe what a function does, its inputs and its output. Tools read them: [[help(fn)]], IDE pop-ups and documentation generators.
+
+A **doctest** is an example inside a docstring that Python can *run* to check it's still true. Documentation that tests itself never goes out of date:
+~~~
+def area(w, h):
+    """Return the area of a rectangle.
+
+    >>> area(3, 4)
+    12
+    """
+    return w * h
+
+import doctest
+runner = doctest.DocTestRunner()
+for test in doctest.DocTestFinder().find(area, globs=globals()):
+    runner.run(test)
+runner.summarize()      # TestResults(failed=0, attempted=1)
+~~~
+Beyond code: **user manuals**, **tutorials** and **help screens** are documentation too.`,
+code:R`import doctest
+
+def pace(km, minutes):
+    # 1. write a docstring explaining it returns minutes per km rounded to 2 dp
+    # 2. include two doctests: pace(10, 45) gives 4.5 and pace(3, 20) gives 6.67
+    return round(minutes / km, 2)
+
+# 3. run the doctests with a DocTestFinder and DocTestRunner, and print the result as "attempted: 2 failed: 0"
+# 4. print the first line of the docstring
+`,
+task:R`Print [[attempted: 2 failed: 0]] and the first line of your docstring.`,
+hint:R`[[runner = doctest.DocTestRunner()]], run each test from [[doctest.DocTestFinder().find(pace, globs=globals())]], then [[r = runner.summarize(verbose=False)]] gives [[r.attempted]] and [[r.failed]].`,
+sol:R`import doctest
+
+def pace(km, minutes):
+    """Return the pace in minutes per km, rounded to 2 decimal places.
+
+    >>> pace(10, 45)
+    4.5
+    >>> pace(3, 20)
+    6.67
+    """
+    return round(minutes / km, 2)
+
+runner = doctest.DocTestRunner()
+for test in doctest.DocTestFinder().find(pace, globs=globals()):
+    runner.run(test)
+r = runner.summarize(verbose=False)
+print("attempted:", r.attempted, "failed:", r.failed)
+print(pace.__doc__.splitlines()[0])`,
+ok:(c,o)=>/attempted: 2 failed: 0/.test(o)&&/\S/.test(o.split('failed: 0')[1]||'') },
+
+{ t:'fnd', title:'User interface design principles', lang:'py',
+body:R`A **user interface** (UI) is how people talk to your program. It has evolved from **command lines** (typed commands), to **menus**, to **graphical interfaces** with windows, buttons and touch.
+
+Whatever the style, the same principles make it usable:
+- **Know the user**: a mechanic and a first-time customer need different screens
+- **Hide or disable options that can't be used right now** instead of letting people fail
+- **Tolerate mistakes**: accept "Y", "yes" and " y "; ask again instead of crashing; offer undo
+- **Be consistent**: the same action looks and works the same everywhere
+- **Make navigation easy**: people should always know where they are and how to go back
+- **Give feedback**: confirm what happened
+
+Even a text menu can follow these. Here the "user" is a list of typed answers, so you can test the interface automatically.`,
+code:R`answers = iter([" 2", "seven", "9", "1", "  YES "])
+
+def ask_choice(options):
+    # show numbered options, keep asking until a valid number is typed;
+    # strip spaces; on bad input print "Please type a number from 1 to N"
+    # return the chosen option
+    pass
+
+def ask_yes_no():
+    # accept y / yes / n / no in any case with spaces; return True or False
+    pass
+
+def typed():
+    return next(answers)
+
+menu = ["Book a service", "Buy parts", "Opening hours"]
+print("You chose:", ask_choice(menu))
+print("You chose:", ask_choice(menu))
+print("Confirmed:", ask_yes_no())
+`,
+task:R`Print [[You chose: Buy parts]], two [[Please type a number from 1 to 3]] messages, [[You chose: Book a service]] and [[Confirmed: True]].`,
+hint:R`[[s = typed().strip()]]; [[if s.isdigit() and 1 <= int(s) <= len(options): return options[int(s) - 1]]].`,
+sol:R`answers = iter([" 2", "seven", "9", "1", "  YES "])
+
+def typed():
+    return next(answers)
+
+def ask_choice(options):
+    for i, o in enumerate(options, 1):
+        print(f"  {i}. {o}")
+    while True:
+        s = typed().strip()
+        if s.isdigit() and 1 <= int(s) <= len(options):
+            return options[int(s) - 1]
+        print(f"Please type a number from 1 to {len(options)}")
+
+def ask_yes_no():
+    while True:
+        s = typed().strip().lower()
+        if s in ("y", "yes"):
+            return True
+        if s in ("n", "no"):
+            return False
+        print("Please answer yes or no")
+
+menu = ["Book a service", "Buy parts", "Opening hours"]
+print("You chose:", ask_choice(menu))
+print("You chose:", ask_choice(menu))
+print("Confirmed:", ask_yes_no())`,
+ok:(c,o)=>/You chose: Buy parts/.test(o)&&(o.match(/Please type a number from 1 to 3/g)||[]).length===2&&/You chose: Book a service/.test(o)&&/Confirmed: True/.test(o) },
+
+{ t:'fnd', title:'Syntax, runtime and logic errors', lang:'py',
+body:R`Every programmer writes bugs. They come in three kinds:
+- **Syntax errors**: the code breaks the language's grammar (a missing bracket or colon). The program won't even start, and the message points near the problem.
+- **Runtime errors**: the code is valid but something impossible happens while running: dividing by zero, a missing file, a list index that doesn't exist.
+- **Logic errors**: the program runs happily and gives the **wrong answer**. The hardest kind, because nothing complains.
+
+Classic hunting techniques:
+- **Print statements**: show variable values at key points
+- **Comment out** lines to narrow down which one causes trouble
+- **Assertions**: [[assert total >= 0, "total went negative"]] stops the program the moment an assumption breaks
+- A **debugger** with **breakpoints** (pause here), **stepping** (one line at a time) and **watches** (keep an eye on a variable)`,
+code:R`# This should give the average of the scores, ignoring any negative (invalid) ones.
+def average(scores):
+    total = 0
+    count = 0
+    for s in scores:
+        if s > 0:
+            total += s
+        count += 1
+    return total / count
+
+# 1. find and fix the logic error (0 is a valid score; only negatives are invalid)
+# 2. add an assert that count > 0, with the message "no valid scores"
+print(average([10, 0, 20, -5]))      # should be 10.0
+# 3. classify each snippet below by compiling/running it inside try/except and print the error type name
+for snippet in ["print('hi'", "1 / 0", "[1, 2][5]"]:
+    pass
+`,
+task:R`Print [[10.0]], then [[SyntaxError]], [[ZeroDivisionError]] and [[IndexError]].`,
+hint:R`Move [[count += 1]] inside the [[if]], and use [[s >= 0]]. For the snippets: [[exec(snippet)]] in a try, then [[type(e).__name__]].`,
+sol:R`def average(scores):
+    total = 0
+    count = 0
+    for s in scores:
+        if s >= 0:
+            total += s
+            count += 1
+    assert count > 0, "no valid scores"
+    return total / count
+
+print(average([10, 0, 20, -5]))
+for snippet in ["print('hi'", "1 / 0", "[1, 2][5]"]:
+    try:
+        exec(snippet)
+    except Exception as e:
+        print(type(e).__name__)`,
+ok:(c,o)=>/^10\.0$/m.test(o)&&/SyntaxError[\s\S]*ZeroDivisionError[\s\S]*IndexError/.test(o) },
+
+{ t:'fnd', title:'Unit and integration testing', lang:'py',
+body:R`**Testing** proves your code works, and keeps proving it every time you change something.
+- **Unit tests** check one small piece (a function) on its own
+- **Integration tests** check that pieces work *together*
+- **User interface tests** check what a person sees and clicks
+
+Python's built-in [[unittest]] framework:
+~~~
+import unittest
+class TestPrice(unittest.TestCase):
+    def test_discount(self):
+        self.assertEqual(discount(100, 10), 90)
+    def test_bad_input(self):
+        with self.assertRaises(ValueError):
+            discount(100, 150)
+suite = unittest.defaultTestLoader.loadTestsFromTestCase(TestPrice)
+unittest.TextTestRunner().run(suite)
+~~~
+Good tests cover the **normal case**, **edge cases** (zero, empty, the biggest value) and **bad input**. A habit worth building: when you find a bug, first write a test that fails because of it, then fix it.`,
+code:R`import unittest
+
+def discount(price, percent):
+    if not 0 <= percent <= 100:
+        raise ValueError("percent must be 0-100")
+    return round(price * (100 - percent) / 100, 2)
+
+def basket_total(prices, percent):
+    return round(sum(discount(p, percent) for p in prices), 2)
+
+class TestShop(unittest.TestCase):
+    # 1. unit test: discount(80, 25) is 60.0
+    # 2. edge cases: 0% leaves the price alone, 100% makes it 0
+    # 3. bad input: 150% raises ValueError
+    # 4. integration test: basket_total([10, 20.5], 10) is 27.45
+    pass
+
+suite = unittest.defaultTestLoader.loadTestsFromTestCase(TestShop)
+result = unittest.TextTestRunner(verbosity=1).run(suite)
+print("ran:", result.testsRun, "failures:", len(result.failures) + len(result.errors))
+`,
+task:R`Write at least 4 test methods; print [[ran: N failures: 0]] with N of 4 or more.`,
+hint:R`Each test is a method whose name starts with [[test_]]. Use [[self.assertEqual]] and [[with self.assertRaises(ValueError):]].`,
+sol:R`import unittest
+
+def discount(price, percent):
+    if not 0 <= percent <= 100:
+        raise ValueError("percent must be 0-100")
+    return round(price * (100 - percent) / 100, 2)
+
+def basket_total(prices, percent):
+    return round(sum(discount(p, percent) for p in prices), 2)
+
+class TestShop(unittest.TestCase):
+    def test_discount(self):
+        self.assertEqual(discount(80, 25), 60.0)
+    def test_edges(self):
+        self.assertEqual(discount(80, 0), 80)
+        self.assertEqual(discount(80, 100), 0)
+    def test_bad_input(self):
+        with self.assertRaises(ValueError):
+            discount(80, 150)
+    def test_basket(self):
+        self.assertEqual(basket_total([10, 20.5], 10), 27.45)
+
+suite = unittest.defaultTestLoader.loadTestsFromTestCase(TestShop)
+result = unittest.TextTestRunner(verbosity=1).run(suite)
+print("ran:", result.testsRun, "failures:", len(result.failures) + len(result.errors))`,
+ok:(c,o)=>{const m=o.match(/ran: (\d+) failures: 0/);return !!m&&+m[1]>=4;} },
+
+{ t:'fnd', title:'Structures and arrays of records', lang:'py',
+body:R`A **structure** (or **record**) groups related values under one name: a bike has a make, a size and a price. C calls it a [[struct]], Swift and C# have [[struct]] too. In Python, a **dataclass** does the job:
+~~~
+from dataclasses import dataclass
+@dataclass
+class Bike:
+    make: str
+    size: int
+    price: float
+~~~
+An **array** stores many values of the same kind in order, reached by an index starting at 0. Put the two together, an **array of structures**, and you have a little table: the basis of almost every real program.
+
+Classic arrays have drawbacks: a fixed size, one data type, and slow inserts and deletes in the middle (everything after must shuffle along). Python lists are **resizable arrays** that grow for you.`,
+code:R`from dataclasses import dataclass
+
+# 1. define a dataclass Bike with make (str), size (int, frame cm) and price (float)
+
+stock = [
+    # 2. add: Trek 54 650.0, Giant 56 820.0, Brompton 50 1450.0, Ribble 54 990.0
+]
+
+# 3. print the cheapest bike's make
+# 4. print the makes of all size-54 bikes
+# 5. print the average price to 2 dp, and the first bike (to see the automatic repr)
+`,
+task:R`Print [[cheapest: Trek]], [[size 54: Trek, Ribble]], [[average: 977.50]] and [[Bike(make='Trek', size=54, price=650.0)]].`,
+hint:R`[[min(stock, key=lambda b: b.price).make]]`,
+sol:R`from dataclasses import dataclass
+
+@dataclass
+class Bike:
+    make: str
+    size: int
+    price: float
+
+stock = [
+    Bike("Trek", 54, 650.0), Bike("Giant", 56, 820.0),
+    Bike("Brompton", 50, 1450.0), Bike("Ribble", 54, 990.0),
+]
+print("cheapest:", min(stock, key=lambda b: b.price).make)
+print("size 54:", ", ".join(b.make for b in stock if b.size == 54))
+print(f"average: {sum(b.price for b in stock) / len(stock):.2f}")
+print(stock[0])`,
+ok:(c,o)=>/cheapest: Trek/.test(o)&&/size 54: Trek, Ribble/.test(o)&&/average: 977\.50/.test(o)&&/Bike\(make='Trek', size=54, price=650\.0\)/.test(o) },
+
+{ t:'fnd', title:'Multidimensional arrays and grids', lang:'py',
+body:R`A **two-dimensional array** is a grid of rows and columns, like a spreadsheet, a chessboard or the pixels of an image. You reach a cell with two indexes: [[grid[row][col]]]. Three dimensions add depth (a stack of grids), and so on.
+
+In Python, a 2D array is a list of lists. Build it carefully:
+~~~
+grid = [[0] * 4 for _ in range(3)]    # 3 rows of 4: correct
+bad  = [[0] * 4] * 3                   # 3 references to the SAME row!
+~~~
+Common jobs:
+- Loop over every cell with nested loops
+- **Row** totals: [[sum(row)]]; **column** totals: [[sum(r[c] for r in grid)]]
+- **Transpose** (swap rows and columns): [[list(zip(*grid))]]`,
+code:R`# Weekly km ridden: rows are riders, columns are Mon..Fri
+riders = ["Ann", "Bob", "Cat"]
+km = [
+    [5, 0, 12, 7, 3],
+    [0, 20, 0, 18, 0],
+    [8, 8, 8, 8, 8],
+]
+days = ["Mon", "Tue", "Wed", "Thu", "Fri"]
+
+# 1. print each rider's weekly total: "Ann 27"
+# 2. print the busiest day (highest column total): "busiest: Thu 33"
+# 3. demonstrate the [[0]*3]*2 trap: make bad = [[0] * 3] * 2, set bad[0][0] = 1, print bad
+# 4. print the transposed grid's first row as a list (Monday for every rider)
+`,
+task:R`Print [[Ann 27]], [[Bob 38]], [[Cat 40]], [[busiest: Thu 33]], [[[[1, 0, 0], [1, 0, 0]]]] and [[[5, 0, 8]]].`,
+hint:R`Column total for day [[d]]: [[sum(row[d] for row in km)]]. Transpose: [[list(zip(*km))[0]]].`,
+sol:R`riders = ["Ann", "Bob", "Cat"]
+km = [
+    [5, 0, 12, 7, 3],
+    [0, 20, 0, 18, 0],
+    [8, 8, 8, 8, 8],
+]
+days = ["Mon", "Tue", "Wed", "Thu", "Fri"]
+
+for name, row in zip(riders, km):
+    print(name, sum(row))
+totals = [sum(row[d] for row in km) for d in range(len(days))]
+best = max(range(len(days)), key=lambda d: totals[d])
+print("busiest:", days[best], totals[best])
+
+bad = [[0] * 3] * 2
+bad[0][0] = 1
+print(bad)
+print(list(list(zip(*km))[0]))`,
+ok:(c,o)=>/Ann 27/.test(o)&&/Bob 38/.test(o)&&/Cat 40/.test(o)&&/busiest: Thu 33/.test(o)&&/\[\[1, 0, 0\], \[1, 0, 0\]\]/.test(o)&&/\[5, 0, 8\]/.test(o) },
+
+);
+MORE.push(
+
+// ===================== ADVANCED: data structures and classic algorithms =====================
+{ t:'fnd', title:'Set algebra: union, intersection and difference', lang:'py',
+body:R`A **set** is an unordered collection with **no duplicates**. Adding something that's already there does nothing, and checking membership is very fast, however big the set.
+
+Sets come from maths, and so do their operations:
+- **Union** [[a | b]]: everything in either
+- **Intersection** [[a & b]]: only what's in both
+- **Difference** [[a - b]]: in [[a]] but not in [[b]]
+- **Symmetric difference** [[a ^ b]]: in exactly one of them
+- **Subset** [[a <= b]]: is everything in [[a]] also in [[b]]?
+
+Sets can't be indexed ([[s[0]]] fails) because they have no order. Sort them when you print, so output is predictable.`,
+code:R`road = {"Ann", "Bob", "Cat", "Dai", "Eve"}
+mtb = {"Cat", "Eve", "Fin", "Gwen"}
+committee = {"Ann", "Cat"}
+
+# print each result as a sorted list:
+# 1. members of either club            (union)
+# 2. members of both clubs             (intersection)
+# 3. road-only members                 (difference)
+# 4. members of exactly one club       (symmetric difference)
+# 5. is the committee a subset of the road club? and of the mtb club?
+# 6. add "Ann" to mtb twice and print len(mtb)
+`,
+task:R`Print [[['Ann', 'Bob', 'Cat', 'Dai', 'Eve', 'Fin', 'Gwen']]], [[['Cat', 'Eve']]], [[['Ann', 'Bob', 'Dai']]], [[['Ann', 'Bob', 'Dai', 'Fin', 'Gwen']]], [[True False]] and [[5]].`,
+hint:R`[[print(sorted(road | mtb))]]`,
+sol:R`road = {"Ann", "Bob", "Cat", "Dai", "Eve"}
+mtb = {"Cat", "Eve", "Fin", "Gwen"}
+committee = {"Ann", "Cat"}
+print(sorted(road | mtb))
+print(sorted(road & mtb))
+print(sorted(road - mtb))
+print(sorted(road ^ mtb))
+print(committee <= road, committee <= mtb)
+mtb.add("Ann"); mtb.add("Ann")
+print(len(mtb))`,
+ok:(c,o)=>/\['Ann', 'Bob', 'Cat', 'Dai', 'Eve', 'Fin', 'Gwen'\]/.test(o)&&/\['Cat', 'Eve'\]/.test(o)&&/\['Ann', 'Bob', 'Dai'\]\n/.test(o)&&/\['Ann', 'Bob', 'Dai', 'Fin', 'Gwen'\]/.test(o)&&/True False/.test(o)&&/^5$/m.test(o) },
+
+{ t:'fnd', title:'Doubly linked lists', lang:'py',
+body:R`An array keeps items side by side in memory, so inserting in the middle means shuffling everything along. A **linked list** stores each item in its own **node** that points to the next one. Inserting is just re-pointing two links.
+
+A **doubly linked list** has links both ways: each node knows its **next** and its **previous**. You can walk forwards or backwards, and remove a node without hunting for the one before it.
+~~~
+head <-> [A] <-> [B] <-> [C] <-> tail
+~~~
+The costs: every node carries extra pointers, and there's no jumping to item 500: you must walk there one node at a time. And in languages like C, pointer mistakes crash programs, which is why they're feared.`,
+code:R`class Node:
+    def __init__(self, value):
+        self.value, self.prev, self.next = value, None, None
+
+class DList:
+    def __init__(self):
+        self.head = self.tail = None
+
+    def append(self, value):
+        # add a node at the tail
+        pass
+
+    def remove(self, value):
+        # unlink the first node holding value (it may be the head, the tail, or in the middle)
+        pass
+
+    def forwards(self):
+        out, n = [], self.head
+        while n:
+            out.append(n.value); n = n.next
+        return out
+
+    def backwards(self):
+        # walk from the tail using prev
+        pass
+
+playlist = DList()
+for song in ["intro", "verse", "chorus", "bridge", "outro"]:
+    playlist.append(song)
+playlist.remove("bridge"); playlist.remove("intro"); playlist.remove("outro")
+print(playlist.forwards())
+print(playlist.backwards())
+`,
+task:R`Print [[['verse', 'chorus']]] and [[['chorus', 'verse']]].`,
+hint:R`In remove: [[if n.prev: n.prev.next = n.next else: self.head = n.next]], and the mirror image for [[n.next]] / [[self.tail]].`,
+sol:R`class Node:
+    def __init__(self, value):
+        self.value, self.prev, self.next = value, None, None
+
+class DList:
+    def __init__(self):
+        self.head = self.tail = None
+
+    def append(self, value):
+        node = Node(value)
+        if self.tail is None:
+            self.head = self.tail = node
+        else:
+            node.prev = self.tail
+            self.tail.next = node
+            self.tail = node
+
+    def remove(self, value):
+        n = self.head
+        while n and n.value != value:
+            n = n.next
+        if n is None:
+            return
+        if n.prev: n.prev.next = n.next
+        else: self.head = n.next
+        if n.next: n.next.prev = n.prev
+        else: self.tail = n.prev
+
+    def forwards(self):
+        out, n = [], self.head
+        while n:
+            out.append(n.value); n = n.next
+        return out
+
+    def backwards(self):
+        out, n = [], self.tail
+        while n:
+            out.append(n.value); n = n.prev
+        return out
+
+playlist = DList()
+for song in ["intro", "verse", "chorus", "bridge", "outro"]:
+    playlist.append(song)
+playlist.remove("bridge"); playlist.remove("intro"); playlist.remove("outro")
+print(playlist.forwards())
+print(playlist.backwards())`,
+ok:(c,o)=>/\['verse', 'chorus'\]\n\['chorus', 'verse'\]/.test(o) },
+
+{ t:'fnd', title:'Hash tables: buckets, collisions and resizing', lang:'py',
+body:R`How does a dictionary find a key instantly, without searching? It's a **hash table**:
+1. A **hash function** turns the key into a number
+2. That number, modulo the table size, picks a **bucket**
+3. The value is stored in (and later found in) that bucket
+
+Two different keys can land in the same bucket: a **collision**. A common fix is **chaining**: each bucket holds a small list of (key, value) pairs.
+
+When buckets get crowded, lookups slow down, so real hash tables **resize** (typically doubling) once the **load factor** (items ÷ buckets) passes a limit, then re-hash everything into the new buckets. Python's [[dict]] and [[set]] are highly tuned hash tables.`,
+code:R`class HashTable:
+    def __init__(self, size=4):
+        self.buckets = [[] for _ in range(size)]
+        self.count = 0
+
+    def _index(self, key):
+        # a simple string hash: add up the character codes, then modulo the number of buckets
+        return sum(ord(ch) for ch in key) % len(self.buckets)
+
+    def put(self, key, value):
+        # replace the value if the key exists in its bucket, else append (key, value)
+        # afterwards, if count / buckets > 0.75, call self._resize()
+        pass
+
+    def get(self, key):
+        # return the value or raise KeyError(key)
+        pass
+
+    def _resize(self):
+        # double the number of buckets and re-insert every pair
+        pass
+
+t = HashTable()
+for k, v in [("tyre", 25), ("chain", 18), ("saddle", 40), ("pump", 12), ("grips", 9), ("tyre", 27)]:
+    t.put(k, v)
+print("tyre:", t.get("tyre"), "pump:", t.get("pump"))
+print("items:", t.count, "buckets:", len(t.buckets))
+print("collisions in 'god'/'dog':", t._index("god") == t._index("dog"))
+`,
+task:R`Print [[tyre: 27 pump: 12]], [[items: 5 buckets: 8]] and [[collisions in 'god'/'dog': True]].`,
+hint:R`Updating an existing key must not increase [[count]]. In [[_resize]]: save the old pairs, make new empty buckets, set [[count = 0]], then [[put]] each pair back.`,
+sol:R`class HashTable:
+    def __init__(self, size=4):
+        self.buckets = [[] for _ in range(size)]
+        self.count = 0
+
+    def _index(self, key):
+        return sum(ord(ch) for ch in key) % len(self.buckets)
+
+    def put(self, key, value):
+        bucket = self.buckets[self._index(key)]
+        for i, (k, _) in enumerate(bucket):
+            if k == key:
+                bucket[i] = (key, value)
+                return
+        bucket.append((key, value))
+        self.count += 1
+        if self.count / len(self.buckets) > 0.75:
+            self._resize()
+
+    def get(self, key):
+        for k, v in self.buckets[self._index(key)]:
+            if k == key:
+                return v
+        raise KeyError(key)
+
+    def _resize(self):
+        pairs = [p for b in self.buckets for p in b]
+        self.buckets = [[] for _ in range(len(self.buckets) * 2)]
+        self.count = 0
+        for k, v in pairs:
+            self.put(k, v)
+
+t = HashTable()
+for k, v in [("tyre", 25), ("chain", 18), ("saddle", 40), ("pump", 12), ("grips", 9), ("tyre", 27)]:
+    t.put(k, v)
+print("tyre:", t.get("tyre"), "pump:", t.get("pump"))
+print("items:", t.count, "buckets:", len(t.buckets))
+print("collisions in 'god'/'dog':", t._index("god") == t._index("dog"))`,
+ok:(c,o)=>/tyre: 27 pump: 12/.test(o)&&/items: 5 buckets: 8/.test(o)&&/collisions in 'god'\/'dog': True/.test(o) },
+
+{ t:'fnd', title:'Circular buffers and deques', lang:'py',
+body:R`A **queue** is first-in, first-out; a **stack** is last-in, first-out. A **deque** ("deck", double-ended queue) lets you add and remove at **both** ends, so it can act as either.
+
+A neat way to build a fixed-size queue is a **circular buffer** (ring buffer): an array where the end wraps round to the start. Two indexes track the **head** (next to read) and the **tail** (next free slot), and [[% size]] makes them wrap. Nothing ever shuffles along, so every operation is instant.
+
+Ring buffers are everywhere: keyboard input, audio streaming, and "the last 10 readings" in sensors.
+~~~
+from collections import deque
+recent = deque(maxlen=3)   # a ready-made ring buffer
+~~~`,
+code:R`class Ring:
+    def __init__(self, size):
+        self.data = [None] * size
+        self.head = 0      # index of the oldest item
+        self.count = 0
+
+    def push(self, x):
+        # write at (head + count) % size; if full, overwrite the oldest by moving head on instead
+        pass
+
+    def pop(self):
+        # remove and return the oldest item; raise IndexError("empty") if there are none
+        pass
+
+    def items(self):
+        return [self.data[(self.head + i) % len(self.data)] for i in range(self.count)]
+
+r = Ring(3)
+for reading in [71, 74, 80, 77]:
+    r.push(reading)
+print(r.items())
+print("oldest:", r.pop(), "now:", r.items())
+
+from collections import deque
+d = deque([2, 3])
+# 1. add 1 at the left and 4 at the right, then print list(d)
+# 2. rotate the deque by 1 to the right and print list(d)
+`,
+task:R`Print [[[74, 80, 77]]], [[oldest: 74 now: [80, 77]]], [[[1, 2, 3, 4]]] and [[[4, 1, 2, 3]]].`,
+hint:R`Full case: [[self.data[self.head] = x; self.head = (self.head + 1) % len(self.data)]]. Deque: [[appendleft]], [[append]], [[rotate(1)]].`,
+sol:R`class Ring:
+    def __init__(self, size):
+        self.data = [None] * size
+        self.head = 0
+        self.count = 0
+
+    def push(self, x):
+        n = len(self.data)
+        if self.count < n:
+            self.data[(self.head + self.count) % n] = x
+            self.count += 1
+        else:
+            self.data[self.head] = x
+            self.head = (self.head + 1) % n
+
+    def pop(self):
+        if self.count == 0:
+            raise IndexError("empty")
+        x = self.data[self.head]
+        self.head = (self.head + 1) % len(self.data)
+        self.count -= 1
+        return x
+
+    def items(self):
+        return [self.data[(self.head + i) % len(self.data)] for i in range(self.count)]
+
+r = Ring(3)
+for reading in [71, 74, 80, 77]:
+    r.push(reading)
+print(r.items())
+print("oldest:", r.pop(), "now:", r.items())
+
+from collections import deque
+d = deque([2, 3])
+d.appendleft(1); d.append(4)
+print(list(d))
+d.rotate(1)
+print(list(d))`,
+ok:(c,o)=>/\[74, 80, 77\]/.test(o)&&/oldest: 74 now: \[80, 77\]/.test(o)&&/\[1, 2, 3, 4\]/.test(o)&&/\[4, 1, 2, 3\]/.test(o) },
+
+{ t:'fnd', title:'Graph representations: matrix and list', lang:'py',
+body:R`A **graph** is a set of **nodes** (vertices) joined by **edges**: towns and roads, people and friendships, web pages and links.
+- **Undirected**: edges go both ways (a road). **Directed**: one way (following someone)
+- **Weighted**: edges carry a cost (distance, time)
+
+Two ways to store one:
+- **Adjacency matrix**: an n × n grid where [[m[a][b]]] is the edge weight (or 0). Instant to check one edge, but n² cells even if there are few roads
+- **Adjacency list**: each node keeps a list of its neighbours. Compact, and quick to loop over neighbours
+
+Most real graphs are **sparse** (few edges per node), so adjacency lists win. A **tree** is a special graph: connected, with no loops.`,
+code:R`towns = ["Rhyl", "Abergele", "Conwy", "Llandudno"]
+roads = [("Rhyl", "Abergele", 8), ("Abergele", "Conwy", 18), ("Conwy", "Llandudno", 6), ("Abergele", "Llandudno", 20)]
+
+# 1. build an adjacency matrix (list of lists, 0 for no road) and print it row by row
+# 2. build an adjacency list: dict town -> sorted list of (neighbour, km)
+# 3. print the neighbours of Abergele
+# 4. print each town's degree (number of roads), e.g. "Rhyl 1"
+# 5. print how many cells of the matrix are empty (0)
+`,
+task:R`Print the rows [[[0, 8, 0, 0]]] … [[[0, 20, 6, 0]]], [[[('Conwy', 18), ('Llandudno', 20), ('Rhyl', 8)]]], degrees such as [[Abergele 3]], and [[empty: 8]].`,
+hint:R`[[idx = {t: i for i, t in enumerate(towns)}]]; set both [[m[a][b]]] and [[m[b][a]]] for an undirected road.`,
+sol:R`towns = ["Rhyl", "Abergele", "Conwy", "Llandudno"]
+roads = [("Rhyl", "Abergele", 8), ("Abergele", "Conwy", 18), ("Conwy", "Llandudno", 6), ("Abergele", "Llandudno", 20)]
+
+idx = {t: i for i, t in enumerate(towns)}
+m = [[0] * len(towns) for _ in towns]
+adj = {t: [] for t in towns}
+for a, b, km in roads:
+    m[idx[a]][idx[b]] = m[idx[b]][idx[a]] = km
+    adj[a].append((b, km)); adj[b].append((a, km))
+for row in m:
+    print(row)
+for t in adj:
+    adj[t].sort()
+print(adj["Abergele"])
+for t in towns:
+    print(t, len(adj[t]))
+print("empty:", sum(row.count(0) for row in m))`,
+ok:(c,o)=>/\[0, 8, 0, 0\]/.test(o)&&/\[0, 20, 6, 0\]/.test(o)&&/\[\('Conwy', 18\), \('Llandudno', 20\), \('Rhyl', 8\)\]/.test(o)&&/Abergele 3/.test(o)&&/Rhyl 1/.test(o)&&/empty: 8/.test(o) },
+
+{ t:'fnd', title:'Tree traversals: pre, in, post and level order', lang:'py',
+body:R`To **traverse** a tree is to visit every node once. The order matters:
+- **Pre-order**: node, then left, then right. Good for copying a tree or printing a folder listing
+- **In-order**: left, node, right. On a **binary search tree** this visits values in **sorted** order
+- **Post-order**: left, right, then node. Good for deleting, or totting up sizes (children before parent)
+- **Level-order** (breadth-first): row by row from the top, using a queue
+
+~~~
+        8
+      /   \
+     3     10
+    / \      \
+   1   6      14
+~~~
+Pre: 8 3 1 6 10 14 · In: 1 3 6 8 10 14 · Post: 1 6 3 14 10 8 · Level: 8 3 10 1 6 14
+
+Other trees you'll meet: **B-trees** (many children per node, used inside databases and file systems) and **heaps**.`,
+code:R`from collections import deque
+
+class Node:
+    def __init__(self, v, left=None, right=None):
+        self.v, self.left, self.right = v, left, right
+
+root = Node(8, Node(3, Node(1), Node(6)), Node(10, None, Node(14)))
+
+def pre(n):
+    return [n.v] + pre(n.left) + pre(n.right) if n else []
+
+# 1. write inorder(n) and post(n) recursively
+# 2. write level(root) with a deque
+# 3. write insert(n, v) for a binary search tree (returns the node), insert 7 and 2, then print inorder again
+
+print("pre:", pre(root))
+`,
+task:R`Print [[pre: [8, 3, 1, 6, 10, 14]]], [[in: [1, 3, 6, 8, 10, 14]]], [[post: [1, 6, 3, 14, 10, 8]]], [[level: [8, 3, 10, 1, 6, 14]]] and [[in: [1, 2, 3, 6, 7, 8, 10, 14]]].`,
+hint:R`Insert: [[if n is None: return Node(v)]]; go left if [[v < n.v]], else right; return [[n]].`,
+sol:R`from collections import deque
+
+class Node:
+    def __init__(self, v, left=None, right=None):
+        self.v, self.left, self.right = v, left, right
+
+root = Node(8, Node(3, Node(1), Node(6)), Node(10, None, Node(14)))
+
+def pre(n):
+    return [n.v] + pre(n.left) + pre(n.right) if n else []
+def inorder(n):
+    return inorder(n.left) + [n.v] + inorder(n.right) if n else []
+def post(n):
+    return post(n.left) + post(n.right) + [n.v] if n else []
+def level(r):
+    out, q = [], deque([r])
+    while q:
+        n = q.popleft()
+        if n:
+            out.append(n.v)
+            q.append(n.left); q.append(n.right)
+    return out
+def insert(n, v):
+    if n is None:
+        return Node(v)
+    if v < n.v:
+        n.left = insert(n.left, v)
+    else:
+        n.right = insert(n.right, v)
+    return n
+
+print("pre:", pre(root))
+print("in:", inorder(root))
+print("post:", post(root))
+print("level:", level(root))
+insert(root, 7); insert(root, 2)
+print("in:", inorder(root))`,
+ok:(c,o)=>/pre: \[8, 3, 1, 6, 10, 14\]/.test(o)&&/in: \[1, 3, 6, 8, 10, 14\]/.test(o)&&/post: \[1, 6, 3, 14, 10, 8\]/.test(o)&&/level: \[8, 3, 10, 1, 6, 14\]/.test(o)&&/in: \[1, 2, 3, 6, 7, 8, 10, 14\]/.test(o) },
+
+{ t:'fnd', title:'Selection sort and Shell sort', lang:'py',
+body:R`**Selection sort**: find the smallest item, swap it to the front, then repeat on the rest. Simple, and it makes very few swaps, but it always does about n²/2 comparisons.
+
+**Shell sort** (invented by Donald Shell in 1959) speeds up insertion sort. Insertion sort is slow when an item has to travel a long way, one step at a time. Shell sort first sorts items that are far apart (a big **gap**), moving them long distances in one jump, then shrinks the gap until it's 1 (a final ordinary insertion sort on almost-sorted data):
+~~~
+gap = n // 2
+while gap > 0:
+    for i in range(gap, n):
+        # insertion sort, but comparing with the item gap places back
+    gap //= 2
+~~~
+Neither is used for big jobs today (merge sort and quicksort win), but they're great for understanding how sorting works.`,
+code:R`def selection_sort(a):
+    a = list(a)
+    swaps = 0
+    # for each position i, find the index of the smallest item from i onwards and swap it into place
+    # count the swaps (only when the smallest isn't already at i)
+    return a, swaps
+
+def shell_sort(a):
+    a = list(a)
+    # gap sequence n//2, n//4, ..., 1 with gapped insertion sort
+    return a
+
+data = [29, 10, 14, 37, 13, 5, 88, 1]
+print(selection_sort(data))
+print(shell_sort(data))
+import random
+random.seed(4)
+big = [random.randint(0, 999) for _ in range(500)]
+print("shell ok:", shell_sort(big) == sorted(big))
+`,
+task:R`Print [[([1, 5, 10, 13, 14, 29, 37, 88], 7)]], [[[1, 5, 10, 13, 14, 29, 37, 88]]] and [[shell ok: True]].`,
+hint:R`Shell inner loop: [[tmp = a[i]; j = i; while j >= gap and a[j - gap] > tmp: a[j] = a[j - gap]; j -= gap]] then [[a[j] = tmp]].`,
+sol:R`def selection_sort(a):
+    a = list(a)
+    swaps = 0
+    for i in range(len(a)):
+        m = min(range(i, len(a)), key=lambda k: a[k])
+        if m != i:
+            a[i], a[m] = a[m], a[i]
+            swaps += 1
+    return a, swaps
+
+def shell_sort(a):
+    a = list(a)
+    gap = len(a) // 2
+    while gap > 0:
+        for i in range(gap, len(a)):
+            tmp, j = a[i], i
+            while j >= gap and a[j - gap] > tmp:
+                a[j] = a[j - gap]
+                j -= gap
+            a[j] = tmp
+        gap //= 2
+    return a
+
+data = [29, 10, 14, 37, 13, 5, 88, 1]
+print(selection_sort(data))
+print(shell_sort(data))
+import random
+random.seed(4)
+big = [random.randint(0, 999) for _ in range(500)]
+print("shell ok:", shell_sort(big) == sorted(big))`,
+ok:(c,o)=>/\(\[1, 5, 10, 13, 14, 29, 37, 88\], 7\)/.test(o)&&/^\[1, 5, 10, 13, 14, 29, 37, 88\]$/m.test(o)&&/shell ok: True/.test(o) },
+
+{ t:'fnd', title:'Heap sort', lang:'py',
+body:R`A **max-heap** is a binary tree stored in an array where every parent is bigger than its children, so the biggest item is always at index 0. For the node at index [[i]]:
+- left child at [[2*i + 1]], right child at [[2*i + 2]], parent at [[(i - 1) // 2]]
+
+**Heap sort** uses it in two phases:
+1. **Heapify**: rearrange the array into a max-heap
+2. Repeatedly swap the top (the biggest) to the end of the array, shrink the heap by one, and **sift down** the new top to restore the heap
+
+It's always O(n log n), even on the worst input, and sorts in place with no extra memory. (Python's [[heapq]] gives you a ready-made *min*-heap.)`,
+code:R`def sift_down(a, i, size):
+    # while i has a child inside size: find the larger child; if it's bigger than a[i], swap and continue from there
+    pass
+
+def heap_sort(a):
+    a = list(a)
+    n = len(a)
+    # 1. heapify: sift down every parent, from the last parent (n//2 - 1) back to 0
+    # 2. for end from n-1 down to 1: swap a[0] and a[end], then sift_down(a, 0, end)
+    return a
+
+nums = [4, 10, 3, 5, 1, 12, 7]
+h = list(nums)
+for i in range(len(h) // 2 - 1, -1, -1):
+    sift_down(h, i, len(h))
+print("heap:", h)
+print("sorted:", heap_sort(nums))
+`,
+task:R`Print [[heap: [12, 10, 7, 5, 1, 3, 4]]] and [[sorted: [1, 3, 4, 5, 7, 10, 12]]].`,
+hint:R`[[big = i; l, r = 2*i+1, 2*i+2; if l < size and a[l] > a[big]: big = l]], same for [[r]]; stop when [[big == i]].`,
+sol:R`def sift_down(a, i, size):
+    while True:
+        big, l, r = i, 2 * i + 1, 2 * i + 2
+        if l < size and a[l] > a[big]: big = l
+        if r < size and a[r] > a[big]: big = r
+        if big == i:
+            return
+        a[i], a[big] = a[big], a[i]
+        i = big
+
+def heap_sort(a):
+    a = list(a)
+    n = len(a)
+    for i in range(n // 2 - 1, -1, -1):
+        sift_down(a, i, n)
+    for end in range(n - 1, 0, -1):
+        a[0], a[end] = a[end], a[0]
+        sift_down(a, 0, end)
+    return a
+
+nums = [4, 10, 3, 5, 1, 12, 7]
+h = list(nums)
+for i in range(len(h) // 2 - 1, -1, -1):
+    sift_down(h, i, len(h))
+print("heap:", h)
+print("sorted:", heap_sort(nums))`,
+ok:(c,o)=>/heap: \[12, 10, 7, 5, 1, 3, 4\]/.test(o)&&/sorted: \[1, 3, 4, 5, 7, 10, 12\]/.test(o) },
+
+{ t:'fnd', title:'Comparing sorting algorithms', lang:'py',
+body:R`Which sort is best? It depends on the data. Count the work to find out.
+
+- **Bubble**: n² typical and worst. Teaching only
+- **Selection**: n² always, but very few swaps
+- **Insertion**: n² worst, but **very fast on nearly sorted data**
+- **Shell**: roughly n^1.3 typical. Simple and decent
+- **Heap**: n log n always, sorts in place
+- **Merge**: n log n always, stable, needs extra memory
+- **Quick**: n log n typical (n² worst), usually the fastest in practice
+
+Real libraries mix them: Python's sort (**Timsort**) combines merge sort with insertion sort and is brilliant on partly ordered data. Counting comparisons on different inputs shows these differences clearly.`,
+code:R`import random
+
+def insertion(a):
+    a, c = list(a), 0
+    for i in range(1, len(a)):
+        j = i
+        while j > 0:
+            c += 1
+            if a[j - 1] <= a[j]:
+                break
+            a[j - 1], a[j] = a[j], a[j - 1]
+            j -= 1
+    return c
+
+def merge(a):
+    # return the number of comparisons merge sort makes (count each comparison while merging)
+    pass
+
+random.seed(1)
+shuffled = random.sample(range(1000), 1000)
+nearly = list(range(1000)); nearly[10], nearly[20] = nearly[20], nearly[10]
+
+# print the comparison counts for both algorithms on both inputs, then which wins on each
+`,
+task:R`Print counts for both inputs, then [[shuffled winner: merge]] and [[nearly sorted winner: insertion]].`,
+hint:R`Write a recursive helper that returns [[(sorted_list, comparisons)]]: split, sort each half, then merge while counting.`,
+sol:R`import random
+
+def insertion(a):
+    a, c = list(a), 0
+    for i in range(1, len(a)):
+        j = i
+        while j > 0:
+            c += 1
+            if a[j - 1] <= a[j]:
+                break
+            a[j - 1], a[j] = a[j], a[j - 1]
+            j -= 1
+    return c
+
+def merge(a):
+    def ms(xs):
+        if len(xs) <= 1:
+            return xs, 0
+        mid = len(xs) // 2
+        l, cl = ms(xs[:mid]); r, cr = ms(xs[mid:])
+        out, i, j, c = [], 0, 0, cl + cr
+        while i < len(l) and j < len(r):
+            c += 1
+            if l[i] <= r[j]: out.append(l[i]); i += 1
+            else: out.append(r[j]); j += 1
+        return out + l[i:] + r[j:], c
+    return ms(list(a))[1]
+
+random.seed(1)
+shuffled = random.sample(range(1000), 1000)
+nearly = list(range(1000)); nearly[10], nearly[20] = nearly[20], nearly[10]
+for name, data in (("shuffled", shuffled), ("nearly sorted", nearly)):
+    ci, cm = insertion(data), merge(data)
+    print(f"{name}: insertion {ci}, merge {cm}")
+    print(f"{name} winner:", "insertion" if ci < cm else "merge")`,
+ok:(c,o)=>/shuffled winner: merge/.test(o)&&/nearly sorted winner: insertion/.test(o) },
+
+{ t:'fnd', title:'Interpolation and jump search', lang:'py',
+body:R`**Binary search** halves a sorted list each step. Two clever cousins:
+
+**Jump search** (also called block search) leaps ahead in blocks of √n until it passes the target, then searches backwards within that block. Useful when jumping backwards is expensive (like tape or some disks).
+
+**Interpolation search** guesses *where* the target should be, like you do with a phone book: looking for "Williams", you open near the end, not the middle.
+~~~
+pos = lo + (target - a[lo]) * (hi - lo) // (a[hi] - a[lo])
+~~~
+On evenly spread data it needs only about log(log n) steps: remarkably few. On bunched-up data it can be slow, so binary search remains the safe default.`,
+code:R`import math
+
+def binary(a, x):
+    lo, hi, steps = 0, len(a) - 1, 0
+    while lo <= hi:
+        steps += 1
+        mid = (lo + hi) // 2
+        if a[mid] == x: return mid, steps
+        if a[mid] < x: lo = mid + 1
+        else: hi = mid - 1
+    return -1, steps
+
+def interpolation(a, x):
+    # like binary search, but probe at the interpolated position; count steps; guard against a[hi] == a[lo]
+    pass
+
+def jump(a, x):
+    # jump in blocks of int(sqrt(n)) until a[min(end, n) - 1] >= x, then scan that block; count every probe
+    pass
+
+data = list(range(0, 100000, 3))       # evenly spread
+for target in (3, 59997, 74001):
+    print(target, "binary", binary(data, target), "interp", interpolation(data, target), "jump", jump(data, target))
+`,
+task:R`Each search must find the same index; interpolation should need only 1 or 2 steps here. Print a final line [[agree: True]].`,
+hint:R`Interpolation loop: [[while lo <= hi and a[lo] <= x <= a[hi]]]. Compare the indexes from all three and print [[agree:]].`,
+sol:R`import math
+
+def binary(a, x):
+    lo, hi, steps = 0, len(a) - 1, 0
+    while lo <= hi:
+        steps += 1
+        mid = (lo + hi) // 2
+        if a[mid] == x: return mid, steps
+        if a[mid] < x: lo = mid + 1
+        else: hi = mid - 1
+    return -1, steps
+
+def interpolation(a, x):
+    lo, hi, steps = 0, len(a) - 1, 0
+    while lo <= hi and a[lo] <= x <= a[hi]:
+        steps += 1
+        if a[hi] == a[lo]:
+            pos = lo
+        else:
+            pos = lo + (x - a[lo]) * (hi - lo) // (a[hi] - a[lo])
+        if a[pos] == x: return pos, steps
+        if a[pos] < x: lo = pos + 1
+        else: hi = pos - 1
+    return -1, steps
+
+def jump(a, x):
+    n = len(a); step = int(math.sqrt(n)); prev, steps = 0, 0
+    end = step
+    while True:
+        steps += 1
+        if a[min(end, n) - 1] >= x or end >= n:
+            break
+        prev, end = end, end + step
+    for i in range(prev, min(end, n)):
+        steps += 1
+        if a[i] == x: return i, steps
+    return -1, steps
+
+data = list(range(0, 100000, 3))
+same = True
+for target in (3, 59997, 74001):
+    b, i, j = binary(data, target), interpolation(data, target), jump(data, target)
+    print(target, "binary", b, "interp", i, "jump", j)
+    same = same and b[0] == i[0] == j[0] and i[1] <= 2
+print("agree:", same)`,
+ok:(c,o)=>/agree: True/.test(o) },
+
+{ t:'fnd', title:'Database indexes', lang:'py',
+body:R`Searching a million records one by one is slow. An **index** is a separate, sorted lookup structure that points to where each record lives, exactly like the index at the back of a book.
+
+- A **clustered** index is the order the records are physically stored in. There can only be one (a book is printed in one order)
+- **Unclustered** (secondary) indexes are extra lookup tables pointing into the data. You can have many: by name, by postcode, by date
+
+The trade-offs:
+- Indexes make **reads** much faster
+- They make **writes** slower: every insert, update or delete must update every index too
+- They take extra space
+
+So you index the columns you search on often, and nothing else. Databases build indexes with **B-trees**; here a dictionary plays the same role.`,
+code:R`records = [
+    {"id": 1, "name": "Ann", "town": "Rhyl"},
+    {"id": 2, "name": "Bob", "town": "Conwy"},
+    {"id": 3, "name": "Cat", "town": "Rhyl"},
+    {"id": 4, "name": "Dai", "town": "Abergele"},
+    {"id": 5, "name": "Eve", "town": "Conwy"},
+]
+
+def build_index(rows, field):
+    # return dict: value -> list of positions in rows
+    pass
+
+# 1. build an index on town and print the names of everyone in Conwy using it
+# 2. count how many records a full scan checks to find everyone in Abergele (it must check all of them)
+#    vs. how many the index touches (just the matching positions); print "scan: 5 index: 1"
+# 3. add a new record (6, "Fin", "Rhyl") to records AND keep the index up to date; print the Rhyl names
+`,
+task:R`Print [[['Bob', 'Eve']]], [[scan: 5 index: 1]] and [[['Ann', 'Cat', 'Fin']]].`,
+hint:R`[[idx.setdefault(r[field], []).append(i)]]. When adding, append the record and its position to [[idx[town]]].`,
+sol:R`records = [
+    {"id": 1, "name": "Ann", "town": "Rhyl"},
+    {"id": 2, "name": "Bob", "town": "Conwy"},
+    {"id": 3, "name": "Cat", "town": "Rhyl"},
+    {"id": 4, "name": "Dai", "town": "Abergele"},
+    {"id": 5, "name": "Eve", "town": "Conwy"},
+]
+
+def build_index(rows, field):
+    idx = {}
+    for i, r in enumerate(rows):
+        idx.setdefault(r[field], []).append(i)
+    return idx
+
+by_town = build_index(records, "town")
+print([records[i]["name"] for i in by_town["Conwy"]])
+scan = len(records)
+print("scan:", scan, "index:", len(by_town["Abergele"]))
+
+new = {"id": 6, "name": "Fin", "town": "Rhyl"}
+records.append(new)
+by_town.setdefault(new["town"], []).append(len(records) - 1)
+print([records[i]["name"] for i in by_town["Rhyl"]])`,
+ok:(c,o)=>/\['Bob', 'Eve'\]/.test(o)&&/scan: 5 index: 1/.test(o)&&/\['Ann', 'Cat', 'Fin'\]/.test(o) },
+
+{ t:'fnd', title:'Game trees: minimax and alpha-beta pruning', lang:'py',
+body:R`How does a computer play noughts and crosses or chess? It searches a **game tree**: every possible move, every reply, every reply to that, and so on. This is **adversarial search**.
+
+**Minimax**: score finished games (+1 win, -1 loss, 0 draw). On your turn pick the move with the **max** score; assume the opponent picks the **min**. The scores bubble up the tree.
+
+The tree explodes in size (chess has more positions than atoms in the universe), so programs:
+- **Prune**: **alpha-beta pruning** skips branches that can't change the decision. Same answer, far fewer positions examined
+- **Limit depth** and use a guess (an evaluation function) at the cut-off
+- Use an **opening book**: a library of known good moves
+
+Noughts and crosses is small enough to search completely.`,
+code:R`LINES = [(0,1,2),(3,4,5),(6,7,8),(0,3,6),(1,4,7),(2,5,8),(0,4,8),(2,4,6)]
+def winner(b):
+    for x, y, z in LINES:
+        if b[x] != " " and b[x] == b[y] == b[z]:
+            return b[x]
+    return None
+
+nodes = 0
+def minimax(b, player):
+    global nodes; nodes += 1
+    w = winner(b)
+    if w: return 1 if w == "X" else -1
+    if " " not in b: return 0
+    scores = []
+    for i in range(9):
+        if b[i] == " ":
+            b[i] = player
+            scores.append(minimax(b, "O" if player == "X" else "X"))
+            b[i] = " "
+    return max(scores) if player == "X" else min(scores)
+
+def alphabeta(b, player, alpha=-2, beta=2):
+    # same as minimax, but stop looping over moves once alpha >= beta
+    # X raises alpha with each score; O lowers beta; count nodes too
+    pass
+
+board = list("XO  X  O ")   # X to move
+print("minimax:", minimax(board, "X"), "nodes", nodes)
+m_nodes = nodes; nodes = 0
+print("alphabeta:", alphabeta(board, "X"), "nodes", nodes)
+print("pruned:", nodes < m_nodes)
+`,
+task:R`Both searches must give the same score ([[1]]: X can force a win), and print [[pruned: True]].`,
+hint:R`On X's turn: [[best = max(best, score); alpha = max(alpha, best)]]; on O's: [[best = min(best, score); beta = min(beta, best)]]; [[if alpha >= beta: break]].`,
+sol:R`LINES = [(0,1,2),(3,4,5),(6,7,8),(0,3,6),(1,4,7),(2,5,8),(0,4,8),(2,4,6)]
+def winner(b):
+    for x, y, z in LINES:
+        if b[x] != " " and b[x] == b[y] == b[z]:
+            return b[x]
+    return None
+
+nodes = 0
+def minimax(b, player):
+    global nodes; nodes += 1
+    w = winner(b)
+    if w: return 1 if w == "X" else -1
+    if " " not in b: return 0
+    scores = []
+    for i in range(9):
+        if b[i] == " ":
+            b[i] = player
+            scores.append(minimax(b, "O" if player == "X" else "X"))
+            b[i] = " "
+    return max(scores) if player == "X" else min(scores)
+
+def alphabeta(b, player, alpha=-2, beta=2):
+    global nodes; nodes += 1
+    w = winner(b)
+    if w: return 1 if w == "X" else -1
+    if " " not in b: return 0
+    best = -2 if player == "X" else 2
+    for i in range(9):
+        if b[i] == " ":
+            b[i] = player
+            score = alphabeta(b, "O" if player == "X" else "X", alpha, beta)
+            b[i] = " "
+            if player == "X":
+                best = max(best, score); alpha = max(alpha, best)
+            else:
+                best = min(best, score); beta = min(beta, best)
+            if alpha >= beta:
+                break
+    return best
+
+board = list("XO  X  O ")
+print("minimax:", minimax(board, "X"), "nodes", nodes)
+m_nodes = nodes; nodes = 0
+print("alphabeta:", alphabeta(board, "X"), "nodes", nodes)
+print("pruned:", nodes < m_nodes)`,
+ok:(c,o)=>/minimax: 1 nodes/.test(o)&&/alphabeta: 1 nodes/.test(o)&&/pruned: True/.test(o) },
+
+{ t:'fnd', title:'String search: Boyer-Moore-Horspool', lang:'py',
+body:R`Finding a word in text by checking every position, letter by letter, is the **naive** search. **Boyer-Moore** (and its simpler cousin **Horspool**) is much smarter:
+1. Compare the pattern from its **last** letter backwards
+2. On a mismatch, look at the text character under the pattern's last position. Use a **skip table** to jump the pattern forwards as far as safely possible
+
+If that character doesn't appear in the pattern at all, the whole pattern can leap past it. The longer the pattern, the bigger the jumps, so it often checks only a fraction of the text. Text editors' "Find" boxes have used it for decades.
+~~~
+skip = {ch: len(p) - 1 - i for i, ch in enumerate(p[:-1])}
+shift = skip.get(text[pos + len(p) - 1], len(p))
+~~~`,
+code:R`text = "the quick brown fox jumps over the lazy dog while the brown hare naps"
+pattern = "brown"
+
+def naive(text, p):
+    comps, hits = 0, []
+    for i in range(len(text) - len(p) + 1):
+        for j in range(len(p)):
+            comps += 1
+            if text[i + j] != p[j]:
+                break
+        else:
+            hits.append(i)
+    return hits, comps
+
+def horspool(text, p):
+    # build the skip table; at each position compare right-to-left, counting comparisons;
+    # then shift by skip.get(last char under the pattern, len(p))
+    pass
+
+print("naive:", naive(text, pattern))
+print("horspool:", horspool(text, pattern))
+`,
+task:R`Both must find [[[10, 54]]]; print a final line [[fewer: True]] showing Horspool made fewer comparisons.`,
+hint:R`[[while pos <= len(text) - m: j = m - 1; while j >= 0 and text[pos + j] == p[j]: j -= 1]] (count each comparison), then shift.`,
+sol:R`text = "the quick brown fox jumps over the lazy dog while the brown hare naps"
+pattern = "brown"
+
+def naive(text, p):
+    comps, hits = 0, []
+    for i in range(len(text) - len(p) + 1):
+        for j in range(len(p)):
+            comps += 1
+            if text[i + j] != p[j]:
+                break
+        else:
+            hits.append(i)
+    return hits, comps
+
+def horspool(text, p):
+    m = len(p)
+    skip = {ch: m - 1 - i for i, ch in enumerate(p[:-1])}
+    pos, comps, hits = 0, 0, []
+    while pos <= len(text) - m:
+        j = m - 1
+        while j >= 0:
+            comps += 1
+            if text[pos + j] != p[j]:
+                break
+            j -= 1
+        if j < 0:
+            hits.append(pos)
+        pos += skip.get(text[pos + m - 1], m)
+    return hits, comps
+
+n, h = naive(text, pattern), horspool(text, pattern)
+print("naive:", n)
+print("horspool:", h)
+print("fewer:", h[0] == n[0] and h[1] < n[1])`,
+ok:(c,o)=>/\[10, 54\]/.test(o)&&/fewer: True/.test(o) },
+
+{ t:'fnd', title:'Rabin-Karp rolling hash search', lang:'py',
+body:R`**Rabin-Karp** compares *numbers* instead of letters. It hashes the pattern once, then slides a window across the text, comparing the window's hash with the pattern's. Only when the hashes match does it check the actual letters (two different strings can share a hash).
+
+The clever part is the **rolling hash**: moving the window one place doesn't need a full recount. Treat the text like digits in a big number: drop the leading character's contribution, shift, and add the new one:
+~~~
+h = (h - ord(old) * high) * BASE + ord(new)      # all modulo a prime
+~~~
+Its superpower is searching for **many patterns at once** (hash them all into a set): plagiarism checkers and virus scanners use the idea.`,
+code:R`BASE, MOD = 256, 1_000_003
+
+def rabin_karp(text, p):
+    m = len(p)
+    if m > len(text): return [], 0
+    high = pow(BASE, m - 1, MOD)
+    hp = hw = 0
+    for i in range(m):
+        hp = (hp * BASE + ord(p[i])) % MOD
+        hw = (hw * BASE + ord(text[i])) % MOD
+    hits, checks = [], 0
+    # for each window start i: if hw == hp, count a check and compare text[i:i+m] == p
+    # then roll the hash forward (if there is a next character)
+    return hits, checks
+
+dna = "GATTACAGATTTACAGATTACA"
+print(rabin_karp(dna, "GATTACA"))
+print(rabin_karp("abracadabra", "abra"))
+`,
+task:R`Print [[([0, 15], 2)]] and [[([0, 7], 2)]].`,
+hint:R`Roll: [[hw = ((hw - ord(text[i]) * high) * BASE + ord(text[i + m])) % MOD]].`,
+sol:R`BASE, MOD = 256, 1_000_003
+
+def rabin_karp(text, p):
+    m = len(p)
+    if m > len(text): return [], 0
+    high = pow(BASE, m - 1, MOD)
+    hp = hw = 0
+    for i in range(m):
+        hp = (hp * BASE + ord(p[i])) % MOD
+        hw = (hw * BASE + ord(text[i])) % MOD
+    hits, checks = [], 0
+    for i in range(len(text) - m + 1):
+        if hw == hp:
+            checks += 1
+            if text[i:i + m] == p:
+                hits.append(i)
+        if i + m < len(text):
+            hw = ((hw - ord(text[i]) * high) * BASE + ord(text[i + m])) % MOD
+    return hits, checks
+
+dna = "GATTACAGATTTACAGATTACA"
+print(rabin_karp(dna, "GATTACA"))
+print(rabin_karp("abracadabra", "abra"))`,
+ok:(c,o)=>/\(\[0, 15\], 2\)/.test(o)&&/\(\[0, 7\], 2\)/.test(o) },
+
+);
+MORE.push(
+
+// ===================== EXPERT: text, compression, security, other languages, applications =====================
+{ t:'fnd', title:'Finite automaton and Shift-Or search', lang:'py',
+body:R`Two more ways to search text, both reading each character **exactly once**:
+
+**Finite automaton search**: turn the pattern into a little machine with states 0…m (how many pattern letters matched so far). For each state and each possible character, a **transition table** says which state comes next. Feed the text through, one character at a time; reaching state m means a match. The table takes work to build, but searching is as fast as reading.
+
+**Shift-Or** (bitap) keeps the whole automaton in the **bits of one number**. Each bit tracks whether a partial match is still alive, and each step is just a shift and an OR, which processors do incredibly fast. Variants allow typos, which is how tools like [[agrep]] do fuzzy searching.
+~~~
+mask[c] has a 0 bit at every position where c appears in the pattern
+state = ((state << 1) | mask[c])      # bit m-1 being 0 means a match ends here
+~~~`,
+code:R`def build_dfa(p, alphabet):
+    m = len(p)
+    dfa = [{} for _ in range(m + 1)]
+    for state in range(m + 1):
+        for c in alphabet:
+            # next state = length of the longest prefix of p that is a suffix of (p[:state] + c)
+            k = min(m, state + 1)
+            while k > 0 and (p[:state] + c)[-k:] != p[:k]:
+                k -= 1
+            dfa[state][c] = k
+    return dfa
+
+def dfa_search(text, p):
+    # run the text through the automaton; record the start index whenever state reaches len(p)
+    pass
+
+def shift_or(text, p):
+    m = len(p)
+    masks = {}
+    for c in set(text):
+        masks[c] = ~0
+    for i, c in enumerate(p):
+        masks[c] = masks.get(c, ~0) & ~(1 << i)
+    # state starts as ~0; for each char: state = (state << 1) | masks.get(ch, ~0)
+    # if bit m-1 is 0, a match ends at this position
+    pass
+
+text = "ababcabcabababd"
+print(dfa_search(text, "ababd"))
+print(shift_or(text, "abab"))
+print(dfa_search(text, "abc"), shift_or(text, "abc"))
+`,
+task:R`Print [[[10]]], [[[0, 8, 10]]] and [[[2, 5] [2, 5]]].`,
+hint:R`DFA: [[state = dfa[state].get(ch, 0)]]; on [[state == m]] record [[i - m + 1]]. Shift-Or: [[if not state & (1 << (m - 1)): hits.append(i - m + 1)]].`,
+sol:R`def build_dfa(p, alphabet):
+    m = len(p)
+    dfa = [{} for _ in range(m + 1)]
+    for state in range(m + 1):
+        for c in alphabet:
+            k = min(m, state + 1)
+            while k > 0 and (p[:state] + c)[-k:] != p[:k]:
+                k -= 1
+            dfa[state][c] = k
+    return dfa
+
+def dfa_search(text, p):
+    dfa = build_dfa(p, set(text) | set(p))
+    state, hits = 0, []
+    for i, ch in enumerate(text):
+        state = dfa[state].get(ch, 0)
+        if state == len(p):
+            hits.append(i - len(p) + 1)
+    return hits
+
+def shift_or(text, p):
+    m = len(p)
+    masks = {}
+    for c in set(text):
+        masks[c] = ~0
+    for i, c in enumerate(p):
+        masks[c] = masks.get(c, ~0) & ~(1 << i)
+    state, hits = ~0, []
+    for i, ch in enumerate(text):
+        state = (state << 1) | masks.get(ch, ~0)
+        if not state & (1 << (m - 1)):
+            hits.append(i - m + 1)
+    return hits
+
+text = "ababcabcabababd"
+print(dfa_search(text, "ababd"))
+print(shift_or(text, "abab"))
+print(dfa_search(text, "abc"), shift_or(text, "abc"))`,
+ok:(c,o)=>/^\[10\]$/m.test(o)&&/^\[0, 8, 10\]$/m.test(o)&&/\[2, 5\] \[2, 5\]/.test(o) },
+
+{ t:'fnd', title:'Searching by sound with Soundex', lang:'py',
+body:R`People misspell names: Smith, Smyth, Smythe. **Phonetic search** matches words by how they *sound*. **Soundex**, patented in 1918 and still used in genealogy records and databases (SQL has a [[SOUNDEX()]] function), turns a name into a letter plus three digits:
+1. Keep the first letter
+2. Replace consonants with digits: **b f p v → 1**, **c g j k q s x z → 2**, **d t → 3**, **l → 4**, **m n → 5**, **r → 6**
+3. Vowels (a e i o u y) are dropped but they *separate* repeated digits; **h** and **w** don't separate
+4. Collapse runs of the same digit, then pad with zeros or cut to 4 characters
+
+Robert and Rupert both become **R163**. Smarter successors (Metaphone, Double Metaphone) handle more spelling rules.`,
+code:R`CODES = {**dict.fromkeys("bfpv", "1"), **dict.fromkeys("cgjkqsxz", "2"),
+         **dict.fromkeys("dt", "3"), "l": "4", **dict.fromkeys("mn", "5"), "r": "6"}
+
+def soundex(name):
+    name = name.lower()
+    first = name[0]
+    # build the digits for the rest of the name:
+    #  - start "prev" as the code of the first letter (so a repeat right after it is skipped)
+    #  - for each later letter: if it has a code different from prev, add it
+    #  - vowels reset prev to "" (so a repeat after a vowel counts); h and w leave prev unchanged
+    # return first letter in capitals + digits, padded with 0s / cut to 3 digits
+    pass
+
+for n in ["Robert", "Rupert", "Smith", "Smyth", "Ashcraft", "Tymczak", "Pfister", "Lee"]:
+    print(n, soundex(n))
+riders = ["Steven", "Stephen", "Stefan", "Sian", "Simon"]
+print("sounds like Steven:", [r for r in riders if soundex(r) == soundex("Steven")])
+`,
+task:R`Print [[Robert R163]], [[Rupert R163]], [[Smith S530]], [[Smyth S530]], [[Ashcraft A261]], [[Tymczak T522]], [[Pfister P236]], [[Lee L000]], and [[sounds like Steven: ['Steven', 'Stephen', 'Stefan']]].`,
+hint:R`[[for ch in name[1:]: code = CODES.get(ch, ""); if code and code != prev: digits += code]]; then [[if ch in "aeiouy": prev = "" elif ch not in "hw": prev = code]].`,
+sol:R`CODES = {**dict.fromkeys("bfpv", "1"), **dict.fromkeys("cgjkqsxz", "2"),
+         **dict.fromkeys("dt", "3"), "l": "4", **dict.fromkeys("mn", "5"), "r": "6"}
+
+def soundex(name):
+    name = name.lower()
+    first = name[0]
+    prev = CODES.get(first, "")
+    digits = ""
+    for ch in name[1:]:
+        code = CODES.get(ch, "")
+        if code and code != prev:
+            digits += code
+        if ch in "aeiouy":
+            prev = ""
+        elif ch not in "hw":
+            prev = code
+    return (first.upper() + digits + "000")[:4]
+
+for n in ["Robert", "Rupert", "Smith", "Smyth", "Ashcraft", "Tymczak", "Pfister", "Lee"]:
+    print(n, soundex(n))
+riders = ["Steven", "Stephen", "Stefan", "Sian", "Simon"]
+print("sounds like Steven:", [r for r in riders if soundex(r) == soundex("Steven")])`,
+ok:(c,o)=>/Robert R163/.test(o)&&/Rupert R163/.test(o)&&/Smith S530/.test(o)&&/Smyth S530/.test(o)&&/Ashcraft A261/.test(o)&&/Tymczak T522/.test(o)&&/Pfister P236/.test(o)&&/Lee L000/.test(o)&&/sounds like Steven: \['Steven', 'Stephen', 'Stefan'\]/.test(o) },
+
+{ t:'fnd', title:'Run-length encoding', lang:'py',
+body:R`**Compression** makes data smaller. **Lossless** compression gets every bit back exactly (essential for text and programs); **lossy** compression throws away detail people won't notice (photos, music, video).
+
+**Run-length encoding** (RLE) is the simplest lossless method: replace a run of repeats with a count and the value.
+~~~
+WWWWWWBBBWWWW  →  6W3B4W
+~~~
+It's brilliant on data with long runs: simple icons, fax pages, the blank parts of a scanned document. On data without runs it makes things *bigger* ([[ABC]] becomes [[1A1B1C]]), so real formats only use it where it helps. It's still inside formats you use: BMP and TIFF images, and as a step inside JPEG.`,
+code:R`def rle_encode(s):
+    # "WWWWWWBBBWWWW" -> "6W3B4W"
+    pass
+
+def rle_decode(s):
+    # "6W3B4W" -> "WWWWWWBBBWWWW"  (counts may have more than one digit, e.g. "12W")
+    pass
+
+icon = "............########......##....##......########............"
+packed = rle_encode(icon)
+print(packed)
+print("round trip:", rle_decode(packed) == icon)
+print(f"{len(icon)} -> {len(packed)} chars")
+print(rle_encode("ABC"), "(bigger!)")
+`,
+task:R`Print [[12.8#6.2#4.2#6.8#12.]], [[round trip: True]], [[60 -> 20 chars]] and [[1A1B1C (bigger!)]].`,
+hint:R`[[itertools.groupby(s)]] gives each run: [["".join(f"{len(list(g))}{ch}" for ch, g in groupby(s))]]. Decode with a regex: [[re.findall(r"(\d+)(\D)", s)]].`,
+sol:R`from itertools import groupby
+import re
+
+def rle_encode(s):
+    return "".join(f"{len(list(g))}{ch}" for ch, g in groupby(s))
+
+def rle_decode(s):
+    return "".join(ch * int(n) for n, ch in re.findall(r"(\d+)(\D)", s))
+
+icon = "............########......##....##......########............"
+packed = rle_encode(icon)
+print(packed)
+print("round trip:", rle_decode(packed) == icon)
+print(f"{len(icon)} -> {len(packed)} chars")
+print(rle_encode("ABC"), "(bigger!)")`,
+ok:(c,o)=>/round trip: True/.test(o)&&/-> \d+ chars/.test(o)&&/1A1B1C \(bigger!\)/.test(o)&&/^\d+\.\d+#/m.test(o) },
+
+{ t:'fnd', title:'The Burrows-Wheeler transform', lang:'py',
+body:R`The **Burrows-Wheeler transform** (BWT, 1994) doesn't compress anything by itself. It **rearranges** text so that identical letters bunch together, which makes RLE and similar methods far more effective. It's the heart of the [[bzip2]] compressor and of tools that align DNA.
+
+To transform:
+1. Add an end marker ([[~d~]]) to the text
+2. List every **rotation** of the text
+3. **Sort** the rotations
+4. Take the **last column**
+
+~~~
+banana~d~ → rotations sorted → last column: annb~d~aa
+~~~
+The magic: it's reversible. From the last column alone you can rebuild the original by repeatedly prepending the column and sorting.`,
+code:R`def bwt(s):
+    s = s + "~d~"
+    # all rotations, sorted; join the last character of each
+    pass
+
+def inverse_bwt(last):
+    # start with a table of empty strings; repeat len(last) times:
+    #   prepend last[i] to each row, then sort the rows
+    # the original is the row ending with "~d~" (strip the marker)
+    pass
+
+for word in ["banana", "mississippi", "abracadabra"]:
+    t = bwt(word)
+    print(word, "->", t, "->", inverse_bwt(t))
+
+from itertools import groupby
+runs = lambda s: sum(1 for _ in groupby(s))
+text = "she sells sea shells by the sea shore"
+print("runs before:", runs(text), "after:", runs(bwt(text)))
+`,
+task:R`Print [[banana -> annb~d~aa -> banana]], [[mississippi -> ipssm~d~pissii -> mississippi]], [[abracadabra -> ard~d~rcaaaabb -> abracadabra]] and fewer runs after than before.`,
+hint:R`[[rot = sorted(s[i:] + s[:i] for i in range(len(s)))]]; inverse: [[table = sorted(last[i] + table[i] for i in range(n))]].`,
+sol:R`def bwt(s):
+    s = s + "~d~"
+    rot = sorted(s[i:] + s[:i] for i in range(len(s)))
+    return "".join(r[-1] for r in rot)
+
+def inverse_bwt(last):
+    n = len(last)
+    table = [""] * n
+    for _ in range(n):
+        table = sorted(last[i] + table[i] for i in range(n))
+    row = next(r for r in table if r.endswith("~d~"))
+    return row[:-1]
+
+for word in ["banana", "mississippi", "abracadabra"]:
+    t = bwt(word)
+    print(word, "->", t, "->", inverse_bwt(t))
+
+from itertools import groupby
+runs = lambda s: sum(1 for _ in groupby(s))
+text = "she sells sea shells by the sea shore"
+print("runs before:", runs(text), "after:", runs(bwt(text)))`,
+ok:(c,o)=>{const m=o.match(/runs before: (\d+) after: (\d+)/);return /banana -> annb\$aa -> banana/.test(o)&&/mississippi -> ipssm\$pissii -> mississippi/.test(o)&&/abracadabra -> ard\$rcaaaabb -> abracadabra/.test(o)&&!!m&&+m[2]<+m[1];} },
+
+{ t:'fnd', title:'Dictionary compression with LZW', lang:'py',
+body:R`**Dictionary encoding** replaces repeated chunks of data with short codes pointing into a dictionary. **LZW** (Lempel-Ziv-Welch, 1984) is the famous version, used in GIF images and the Unix [[compress]] tool. Its cleverness: the dictionary is **built on the fly**, so it never needs to be stored in the file.
+
+Encoding:
+1. Start with a dictionary of every single character (codes 0-255)
+2. Read the longest string [[w]] already in the dictionary
+3. Output its code; add [[w + next character]] as a new entry
+4. Carry on from the next character
+
+The decoder rebuilds exactly the same dictionary as it goes. The more repetitive the data, the longer the dictionary entries and the better the compression. Its cousins (LZ77, used in ZIP and PNG) power most of the compression on your phone.`,
+code:R`def lzw_encode(text):
+    table = {chr(i): i for i in range(256)}
+    w, out = "", []
+    for ch in text:
+        # if w + ch is in the table, extend w; otherwise output table[w], add w + ch with the next code, and set w = ch
+        pass
+    if w:
+        out.append(table[w])
+    return out
+
+def lzw_decode(codes):
+    table = {i: chr(i) for i in range(256)}
+    w = table[codes[0]]
+    out = [w]
+    for code in codes[1:]:
+        # entry = table[code] if known, else (the tricky case) w + w[0]
+        # output entry; add w + entry[0] to the table; w = entry
+        pass
+    return "".join(out)
+
+msg = "TOBEORNOTTOBEORTOBEORNOT"
+codes = lzw_encode(msg)
+print(codes)
+print("round trip:", lzw_decode(codes) == msg)
+print(f"{len(msg)} chars -> {len(codes)} codes")
+`,
+task:R`Print [[[84, 79, 66, 69, 79, 82, 78, 79, 84, 256, 258, 260, 265, 259, 261, 263]]], [[round trip: True]] and [[24 chars -> 16 codes]].`,
+hint:R`Encode: [[if w + ch in table: w += ch else: out.append(table[w]); table[w + ch] = len(table); w = ch]].`,
+sol:R`def lzw_encode(text):
+    table = {chr(i): i for i in range(256)}
+    w, out = "", []
+    for ch in text:
+        if w + ch in table:
+            w += ch
+        else:
+            out.append(table[w])
+            table[w + ch] = len(table)
+            w = ch
+    if w:
+        out.append(table[w])
+    return out
+
+def lzw_decode(codes):
+    table = {i: chr(i) for i in range(256)}
+    w = table[codes[0]]
+    out = [w]
+    for code in codes[1:]:
+        entry = table[code] if code in table else w + w[0]
+        out.append(entry)
+        table[len(table)] = w + entry[0]
+        w = entry
+    return "".join(out)
+
+msg = "TOBEORNOTTOBEORTOBEORNOT"
+codes = lzw_encode(msg)
+print(codes)
+print("round trip:", lzw_decode(codes) == msg)
+print(f"{len(msg)} chars -> {len(codes)} codes")`,
+ok:(c,o)=>/\[84, 79, 66, 69, 79, 82, 78, 79, 84, 256, 258, 260, 265, 259, 261, 263\]/.test(o)&&/round trip: True/.test(o)&&/24 chars -> 16 codes/.test(o) },
+
+{ t:'fnd', title:'Lossy compression and quantisation', lang:'py',
+body:R`**Lossy** compression shrinks data by throwing away detail people won't miss. Most of the photos, music and video you see are lossy.
+
+The core trick is **quantisation**: storing values with fewer possible levels. A sound sample measured from -1 to 1 might be stored with 65,536 levels (16 bits); keep only 16 levels (4 bits) and the file is a quarter of the size, at the cost of a little hiss.
+
+Clever formats decide *where* to lose detail:
+- **JPEG** keeps brightness sharp but blurs colour (our eyes notice colour detail less), and drops fine high-frequency patterns
+- **MP3/AAC** drop sounds that are masked by louder ones nearby
+- **Video** stores only what changes between frames
+
+Measure the damage with an error figure such as the **root-mean-square error** (RMSE), and compare it with the space saved.`,
+code:R`import math
+
+samples = [round(math.sin(i / 5) * 0.9, 4) for i in range(40)]
+
+def quantise(xs, bits):
+    levels = 2 ** bits
+    # map each value from [-1, 1] to the nearest of the evenly spaced levels and back again
+    # step = 2 / (levels - 1); q = round((x + 1) / step) * step - 1
+    pass
+
+def rmse(a, b):
+    return math.sqrt(sum((x - y) ** 2 for x, y in zip(a, b)) / len(a))
+
+# for bits in (8, 4, 2): print bits, the size compared with 16-bit storage, and the error to 4 dp
+# e.g. "8 bits: 50% size, error 0.0021"
+`,
+task:R`Print one line for each of 8, 4 and 2 bits showing [[50%]], [[25%]] and [[12%]] size (rounded down), with the error growing as bits drop.`,
+hint:R`Size: [[bits * 100 // 16]]. Compare errors in a list and check they increase.`,
+sol:R`import math
+
+samples = [round(math.sin(i / 5) * 0.9, 4) for i in range(40)]
+
+def quantise(xs, bits):
+    levels = 2 ** bits
+    step = 2 / (levels - 1)
+    return [round((x + 1) / step) * step - 1 for x in xs]
+
+def rmse(a, b):
+    return math.sqrt(sum((x - y) ** 2 for x, y in zip(a, b)) / len(a))
+
+errs = []
+for bits in (8, 4, 2):
+    e = rmse(samples, quantise(samples, bits))
+    errs.append(e)
+    print(f"{bits} bits: {bits * 100 // 16}% size, error {e:.4f}")
+print("error grows:", errs[0] < errs[1] < errs[2])`,
+ok:(c,o)=>/8 bits: 50% size, error 0\.\d+/.test(o)&&/4 bits: 25% size/.test(o)&&/2 bits: 12% size/.test(o)&&(()=>{const e=[...o.matchAll(/error (\d\.\d+)/g)].map(m=>+m[1]);return e.length===3&&e[0]<e[1]&&e[1]<e[2];})() },
+
+{ t:'fnd', title:'Encryption basics: substitution and XOR stream ciphers', lang:'py',
+body:R`**Encryption** scrambles a message (the **plaintext**) into **ciphertext** that's useless without the **key**.
+
+The oldest kind is a **substitution cipher**: swap each letter for another. Julius Caesar shifted every letter 3 places. With only 25 possible shifts, it's broken in seconds, and any substitution cipher falls to **frequency analysis** (E is the commonest letter in English, so the commonest ciphertext letter is probably E).
+
+Modern **stream ciphers** combine the plaintext with a stream of key bytes using **XOR**. XOR has a magic property: doing it twice with the same key gets you back where you started.
+~~~
+cipher = plain ^ key
+plain  = cipher ^ key
+~~~
+If the key stream is truly random, as long as the message, and never reused, it's a **one-time pad**: mathematically unbreakable. Reuse a key and it collapses: XOR two ciphertexts together and the key cancels out.`,
+code:R`def caesar(text, shift):
+    # shift letters A-Z / a-z by shift places, wrapping round; leave other characters alone
+    pass
+
+def xor_bytes(data, key):
+    # XOR each byte with the key, repeating the key as needed; return bytes
+    pass
+
+secret = caesar("Meet at the Llandudno pier", 3)
+print(secret)
+print(caesar(secret, -3))
+
+# brute force: try every shift and print the one that contains the word "pier"
+cracked = [s for s in range(26) if "pier" in caesar(secret, -s)]
+print("shift found:", cracked)
+
+c = xor_bytes(b"ATTACK AT DAWN", b"k3y")
+print(c.hex())
+print(xor_bytes(c, b"k3y").decode())
+`,
+task:R`Print [[Phhw dw wkh Oodqgxgqr slhu]], [[Meet at the Llandudno pier]], [[shift found: [3]]], a hex string, and [[ATTACK AT DAWN]].`,
+hint:R`[[base = ord("A") if ch.isupper() else ord("a")]]; [[chr((ord(ch) - base + shift) % 26 + base)]]. XOR: [[bytes(b ^ key[i % len(key)] for i, b in enumerate(data))]].`,
+sol:R`def caesar(text, shift):
+    out = []
+    for ch in text:
+        if ch.isalpha() and ch.isascii():
+            base = ord("A") if ch.isupper() else ord("a")
+            out.append(chr((ord(ch) - base + shift) % 26 + base))
+        else:
+            out.append(ch)
+    return "".join(out)
+
+def xor_bytes(data, key):
+    return bytes(b ^ key[i % len(key)] for i, b in enumerate(data))
+
+secret = caesar("Meet at the Llandudno pier", 3)
+print(secret)
+print(caesar(secret, -3))
+cracked = [s for s in range(26) if "pier" in caesar(secret, -s)]
+print("shift found:", cracked)
+
+c = xor_bytes(b"ATTACK AT DAWN", b"k3y")
+print(c.hex())
+print(xor_bytes(c, b"k3y").decode())`,
+ok:(c,o)=>/Phhw dw wkh Oodqgxgqr slhu/.test(o)&&/^Meet at the Llandudno pier$/m.test(o)&&/shift found: \[3\]/.test(o)&&/^[0-9a-f]{28}$/m.test(o)&&/ATTACK AT DAWN/.test(o) },
+
+{ t:'fnd', title:'Block ciphers: a toy Feistel network', lang:'py',
+body:R`A **block cipher** encrypts fixed-size **blocks** (AES uses 128 bits) through several **rounds** of mixing. Many famous ciphers, including DES, are built as a **Feistel network**, a beautifully simple design:
+1. Split the block into a **left** and **right** half
+2. Each round: new left = old right; new right = old left XOR **F**(old right, round key)
+3. Repeat for several rounds
+
+The round function **F** can be anything scrambly. It never needs to be reversible, because decryption is simply **the same steps with the round keys in reverse order**.
+
+Real ciphers use carefully designed F functions and 16+ rounds. Never invent your own cipher for real data; use a vetted library. This toy is just to see how the machinery works.
+
+**Symmetric** ciphers like this use the same key to lock and unlock. The next lesson covers **asymmetric** (public-key) encryption.`,
+code:R`def F(half, key):
+    # any scrambling function on 16-bit numbers works for Feistel
+    return ((half * 31 + key) ^ (half >> 3)) & 0xFFFF
+
+def encrypt_block(block, keys):
+    L, R = block >> 16, block & 0xFFFF
+    for k in keys:
+        L, R = R, L ^ F(R, k)
+    return (R << 16) | L        # final swap
+
+def decrypt_block(block, keys):
+    # hint: it's the same as encrypt_block with the keys reversed
+    pass
+
+keys = [0x1A2B, 0x3C4D, 0x5E6F, 0x7081]
+msg = b"BIKE"
+block = int.from_bytes(msg, "big")
+c = encrypt_block(block, keys)
+print(hex(block), "->", hex(c))
+p = decrypt_block(c, keys)
+print(p.to_bytes(4, "big").decode())
+# avalanche: change one bit of the plaintext and count how many ciphertext bits change
+c2 = encrypt_block(block ^ 1, keys)
+print("bits changed:", bin(c ^ c2).count("1"))
+`,
+task:R`Decrypt back to [[BIKE]], and show that flipping one input bit changes several output bits.`,
+hint:R`[[return encrypt_block(block, list(reversed(keys)))]]`,
+sol:R`def F(half, key):
+    return ((half * 31 + key) ^ (half >> 3)) & 0xFFFF
+
+def encrypt_block(block, keys):
+    L, R = block >> 16, block & 0xFFFF
+    for k in keys:
+        L, R = R, L ^ F(R, k)
+    return (R << 16) | L
+
+def decrypt_block(block, keys):
+    return encrypt_block(block, list(reversed(keys)))
+
+keys = [0x1A2B, 0x3C4D, 0x5E6F, 0x7081]
+msg = b"BIKE"
+block = int.from_bytes(msg, "big")
+c = encrypt_block(block, keys)
+print(hex(block), "->", hex(c))
+p = decrypt_block(c, keys)
+print(p.to_bytes(4, "big").decode())
+c2 = encrypt_block(block ^ 1, keys)
+print("bits changed:", bin(c ^ c2).count("1"))`,
+ok:(c,o)=>{const m=o.match(/bits changed: (\d+)/);return /^BIKE$/m.test(o)&&!!m&&+m[1]>=3;} },
+
+{ t:'fnd', title:'Public-key encryption with toy RSA', lang:'py',
+body:R`With symmetric encryption, both people need the same secret key, so how do you share it safely with a website you've never visited? **Asymmetric** (public-key) encryption solves this with **two** keys:
+- A **public key** anyone can use to lock a message
+- A **private key** only you have, to unlock it
+
+**RSA** (1977) builds them from two large primes p and q:
+1. n = p × q, and φ = (p − 1)(q − 1)
+2. Choose e (often 65537) sharing no factors with φ
+3. d = the number where (d × e) mod φ = 1
+4. Public key (e, n); private key (d, n)
+5. Encrypt: c = m^e mod n. Decrypt: m = c^d mod n
+
+Its security rests on how hard it is to **factor** n back into p and q. Real keys are 2048+ bits; ours are tiny, so you'll crack it yourself at the end. In practice, RSA is used to swap a symmetric key, and the fast symmetric cipher does the rest (that's what HTTPS does).`,
+code:R`p, q = 61, 53
+n = p * q
+phi = (p - 1) * (q - 1)
+e = 17
+# 1. d is the modular inverse of e mod phi: Python's pow(e, -1, phi)
+# 2. print the public key (e, n) and private key (d, n)
+# 3. encrypt each character code of "HI" with pow(m, e, n), print the ciphertext list, then decrypt and print
+# 4. crack it: find p by trial division of n, rebuild d, and print "cracked d: True"
+`,
+task:R`Print [[public: (17, 3233) private: (2753, 3233)]], the ciphertext list, [[HI]] and [[cracked d: True]].`,
+hint:R`[[cipher = [pow(ord(ch), e, n) for ch in "HI"]]]; decrypt with [[pow(c, d, n)]]. Cracking: [[next(k for k in range(2, n) if n % k == 0)]].`,
+sol:R`p, q = 61, 53
+n = p * q
+phi = (p - 1) * (q - 1)
+e = 17
+d = pow(e, -1, phi)
+print("public:", (e, n), "private:", (d, n))
+cipher = [pow(ord(ch), e, n) for ch in "HI"]
+print(cipher)
+print("".join(chr(pow(c, d, n)) for c in cipher))
+
+f = next(k for k in range(2, n) if n % k == 0)
+d2 = pow(e, -1, (f - 1) * (n // f - 1))
+print("cracked d:", d2 == d)`,
+ok:(c,o)=>/public: \(17, 3233\) private: \(2753, 3233\)/.test(o)&&/^HI$/m.test(o)&&/cracked d: True/.test(o) },
+
+{ t:'fnd', title:'Cracking passwords: brute force and dictionary attacks', lang:'py',
+body:R`Well-built systems never store your password. They store a **hash**: a one-way fingerprint. At login, they hash what you type and compare fingerprints.
+
+Attackers who steal the hashes can still guess:
+- **Brute force**: try every combination. Each extra character multiplies the work (26 letters → 26 times more per character)
+- **Dictionary attack**: try common passwords and words first. Hugely effective, because people pick "password1"
+- **Precomputed tables**: hash a giant word list once, then look up every stolen hash instantly
+
+Defences:
+- **Salt**: add a random value to each password before hashing, so precomputed tables are useless and identical passwords get different hashes
+- **Slow hashes** (bcrypt, scrypt, PBKDF2) make every guess expensive
+- **Long passphrases** beat clever short passwords
+
+Cracking ciphers works similarly: **brute force** the key, or use **known plaintext** (an attacker who knows part of a message can work backwards to the key, as you saw with XOR).`,
+code:R`import hashlib, itertools, string, os
+
+def h(pw, salt=b""):
+    return hashlib.sha256(salt + pw.encode()).hexdigest()
+
+stolen = h("zoo")                      # an unsalted hash leaked from a website
+common = ["123456", "password", "qwerty", "letmein", "dragon", "cycling1"]
+stolen2 = h("cycling1")
+
+# 1. brute force: try every lowercase word of length 1 to 3; print "brute: zoo after N guesses"
+# 2. dictionary attack on stolen2: print "dictionary: cycling1 after N guesses"
+# 3. salting: hash "cycling1" with two different random 16-byte salts (os.urandom) and print whether the hashes differ
+# 4. print how many guesses a 3-letter vs an 8-letter lowercase password needs at most
+`,
+task:R`Print [[brute: zoo after N guesses]], [[dictionary: cycling1 after 6 guesses]], [[salted hashes differ: True]] and [[3 letters: 18278, 8 letters: 217180147158]] (every length up to that).`,
+hint:R`[[for length in range(1, 4): for combo in itertools.product(string.ascii_lowercase, repeat=length):]]. Max guesses: [[sum(26 ** k for k in range(1, n + 1))]].`,
+sol:R`import hashlib, itertools, string, os
+
+def h(pw, salt=b""):
+    return hashlib.sha256(salt + pw.encode()).hexdigest()
+
+stolen = h("zoo")
+common = ["123456", "password", "qwerty", "letmein", "dragon", "cycling1"]
+stolen2 = h("cycling1")
+
+guesses = 0
+found = None
+for length in range(1, 4):
+    for combo in itertools.product(string.ascii_lowercase, repeat=length):
+        guesses += 1
+        if h("".join(combo)) == stolen:
+            found = "".join(combo); break
+    if found: break
+print(f"brute: {found} after {guesses} guesses")
+
+for i, word in enumerate(common, 1):
+    if h(word) == stolen2:
+        print(f"dictionary: {word} after {i} guesses"); break
+
+print("salted hashes differ:", h("cycling1", os.urandom(16)) != h("cycling1", os.urandom(16)))
+mx = lambda n: sum(26 ** k for k in range(1, n + 1))
+print(f"3 letters: {mx(3)}, 8 letters: {mx(8)}")`,
+ok:(c,o)=>/brute: zoo after \d+ guesses/.test(o)&&/dictionary: cycling1 after 6 guesses/.test(o)&&/salted hashes differ: True/.test(o)&&/3 letters: 18278, 8 letters: 217180147158/.test(o) },
+
+{ t:'fnd', title:'Reading C and C++', lang:'py',
+body:R`**C** (1972) is the ancestor of the curly-bracket family and still runs the world's operating systems, embedded devices and game engines. **C++** adds objects and much more. Once you can read them, Java, C#, JavaScript and Swift look familiar.
+~~~
+#include <stdio.h>
+
+int sumTo(int n) {               // return type, then name and typed parameters
+    int total = 0;                // variables are declared with a type
+    for (int i = 1; i <= n; i++) {    // start; keep-going test; step
+        if (i % 3 == 0) continue;
+        total += i;
+    }
+    return total;
+}
+
+int main(void) {
+    printf("%d\n", sumTo(10));    // %d is a placeholder for an int
+    return 0;
+}
+~~~
+Spot the differences from Python:
+- Statements end with [[;]] and blocks sit inside [[{ }]] (indentation is only for humans)
+- Every variable has a fixed **type**: [[int]], [[float]], [[double]], [[char]], [[bool]]
+- [[i++]] adds 1; [[&&]] [[||]] [[!]] mean and, or, not
+- C manages memory by hand with **pointers**, powerful and dangerous
+- C++ adds [[class]], [[std::vector]] (a resizable array) and [[std::string]]`,
+code:R`# Translate this C++ into Python, then run it:
+#
+#   #include <iostream>
+#   #include <vector>
+#   struct Part { std::string name; double price; int qty; };
+#
+#   int main() {
+#       std::vector<Part> parts = {{"chain", 18.5, 2}, {"tube", 6.0, 5}, {"brake pads", 12.25, 4}};
+#       double total = 0;
+#       for (const Part& p : parts) {
+#           if (p.qty >= 4) {
+#               total += p.price * p.qty * 0.9;   // bulk discount
+#           } else {
+#               total += p.price * p.qty;
+#           }
+#       }
+#       std::cout << "Total: " << total << std::endl;
+#       int i = 10;
+#       while (i > 0) { i -= 3; }
+#       std::cout << "i ends at " << i << std::endl;
+#       return 0;
+#   }
+`,
+task:R`Print [[Total: 108.1]] and [[i ends at -2]].`,
+hint:R`A [[@dataclass]] (or a tuple) replaces the [[struct]]; [[for p in parts:]] replaces the range-based for loop.`,
+sol:R`from dataclasses import dataclass
+
+@dataclass
+class Part:
+    name: str
+    price: float
+    qty: int
+
+parts = [Part("chain", 18.5, 2), Part("tube", 6.0, 5), Part("brake pads", 12.25, 4)]
+total = 0
+for p in parts:
+    if p.qty >= 4:
+        total += p.price * p.qty * 0.9
+    else:
+        total += p.price * p.qty
+print("Total:", round(total, 2))
+i = 10
+while i > 0:
+    i -= 3
+print("i ends at", i)`,
+ok:(c,o)=>/Total: 108\.1\b/.test(o)&&/i ends at -2/.test(o) },
+
+{ t:'fnd', title:'Reading Java, C# and Kotlin', lang:'py',
+body:R`**Java** (1995) runs on a virtual machine, so one compiled program runs on any computer; it powers Android apps and huge business systems. **C#** (2000) is Microsoft's close cousin, used for Windows software and Unity games. **Kotlin** is the modern, shorter language Google recommends for Android, and runs on the Java VM.
+
+The same class in all three:
+~~~
+// Java
+public class Rider {
+    private String name; private int km;
+    public Rider(String name, int km) { this.name = name; this.km = km; }
+    public boolean isRegular() { return km >= 100; }
+}
+
+// C#
+public class Rider {
+    public string Name { get; }  public int Km { get; }
+    public Rider(string name, int km) { Name = name; Km = km; }
+    public bool IsRegular => Km >= 100;
+}
+
+// Kotlin
+class Rider(val name: String, val km: Int) {
+    fun isRegular() = km >= 100
+}
+~~~
+Notice how much boilerplate Kotlin (and C#'s **properties**) remove. All three are strongly typed: [[String]], [[int]]/[[Int]], [[boolean]]/[[bool]]/[[Boolean]], [[List<Rider>]]. Kotlin also has **null safety**: a [[String?]] may be null and the compiler makes you check.`,
+code:R`# Translate this Kotlin into Python:
+#
+#   data class Rider(val name: String, val km: Int, val club: String?)
+#
+#   fun main() {
+#       val riders = listOf(
+#           Rider("Ann", 140, "Spokes"), Rider("Bob", 60, null),
+#           Rider("Cat", 210, "Spokes"), Rider("Dai", 95, "Velo")
+#       )
+#       val regulars = riders.filter { it.km >= 100 }.map { it.name }
+#       println("Regulars: ~d~regulars")
+#       val clubs = riders.mapNotNull { it.club }.distinct().sorted()
+#       println("Clubs: ~d~clubs")
+#       val longest = riders.maxByOrNull { it.km }?.name ?: "nobody"
+#       println("Longest: ~d~longest")
+#       for (r in riders) {
+#           val label = when {
+#               r.km >= 200 -> "gold"
+#               r.km >= 100 -> "silver"
+#               else -> "bronze"
+#           }
+#           println("~d~{r.name}: ~d~label (~d~{r.club ?: "no club"})")
+#       }
+#   }
+`,
+task:R`Print [[Regulars: ['Ann', 'Cat']]], [[Clubs: ['Spokes', 'Velo']]], [[Longest: Cat]], and lines such as [[Bob: bronze (no club)]] and [[Cat: gold (Spokes)]].`,
+hint:R`[[mapNotNull]] becomes a comprehension with [[if r.club is not None]]; [[?:]] (the Elvis operator) becomes [[or]].`,
+sol:R`from dataclasses import dataclass
+from typing import Optional
+
+@dataclass
+class Rider:
+    name: str
+    km: int
+    club: Optional[str]
+
+riders = [Rider("Ann", 140, "Spokes"), Rider("Bob", 60, None),
+          Rider("Cat", 210, "Spokes"), Rider("Dai", 95, "Velo")]
+print("Regulars:", [r.name for r in riders if r.km >= 100])
+print("Clubs:", sorted({r.club for r in riders if r.club is not None}))
+longest = max(riders, key=lambda r: r.km, default=None)
+print("Longest:", longest.name if longest else "nobody")
+for r in riders:
+    label = "gold" if r.km >= 200 else "silver" if r.km >= 100 else "bronze"
+    print(f"{r.name}: {label} ({r.club or 'no club'})")`,
+ok:(c,o)=>/Regulars: \['Ann', 'Cat'\]/.test(o)&&/Clubs: \['Spokes', 'Velo'\]/.test(o)&&/Longest: Cat/.test(o)&&/Bob: bronze \(no club\)/.test(o)&&/Cat: gold \(Spokes\)/.test(o)&&/Ann: silver \(Spokes\)/.test(o) },
+
+{ t:'fnd', title:'Reading Swift, Dart, PHP, Ruby and Perl', lang:'py',
+body:R`A quick tour of five more languages you'll meet:
+
+**Swift** (Apple apps, with SwiftUI for screens):
+~~~
+let prices = [12.5, 18.0, 9.99]
+let total = prices.reduce(0, +)
+if total > 30 { print("Total: \(total)") }
+~~~
+**Dart** (Flutter, which builds iPhone and Android apps from one code base):
+~~~
+final names = ['Ann', 'Bob'];
+for (final n in names) { print('Hello ~d~n'); }
+~~~
+**PHP** (runs on web servers; about three quarters of websites, including WordPress):
+~~~
+<?php ~d~stock = ["tube" => 5, "chain" => 2];
+foreach (~d~stock as ~d~item => ~d~qty) { echo "~d~item: ~d~qty\n"; } ?>
+~~~
+**Ruby** (Ruby on Rails web apps; reads almost like English):
+~~~
+[3, 8, 11].select { |n| n.odd? }.each { |n| puts n * 2 }
+~~~
+**Perl** (the classic text-processing and system-admin tool):
+~~~
+my @words = split /\s+/, ~d~line;
+print scalar(@words), "\n";
+~~~
+Common threads: [[~d~]] marks variables in PHP and Perl; Swift, Dart and Ruby put values inside strings with [[\( )]], [[~d~name]] and [[#{ }]].`,
+code:R`# Each snippet below is in a different language. Write the Python equivalent of each and run it.
+#
+# Swift:   let laps = [62.1, 59.8, 61.4]; print("Best: \(laps.min()!)")
+# Dart:    var total = 0; for (var i = 1; i <= 5; i++) { total += i * i; } print('Sum: ~d~total');
+# PHP:     ~d~stock = ["tube" => 5, "chain" => 2]; foreach (~d~stock as ~d~item => ~d~qty) { if (~d~qty < 3) echo "Reorder ~d~item\n"; }
+# Ruby:    puts (1..10).select { |n| n.even? }.map { |n| n * 3 }.inspect
+# Perl:    my @w = split /\s+/, "the quick brown fox"; print scalar(@w), " words\n";
+`,
+task:R`Print [[Best: 59.8]], [[Sum: 55]], [[Reorder chain]], [[[6, 12, 18, 24, 30]]] and [[4 words]].`,
+hint:R`Ruby's [[(1..10)]] includes 10: [[range(1, 11)]]. Perl's [[split /\s+/]] is Python's [[.split()]].`,
+sol:R`laps = [62.1, 59.8, 61.4]
+print(f"Best: {min(laps)}")
+
+total = 0
+for i in range(1, 6):
+    total += i * i
+print(f"Sum: {total}")
+
+stock = {"tube": 5, "chain": 2}
+for item, qty in stock.items():
+    if qty < 3:
+        print(f"Reorder {item}")
+
+print([n * 3 for n in range(1, 11) if n % 2 == 0])
+
+w = "the quick brown fox".split()
+print(len(w), "words")`,
+ok:(c,o)=>/Best: 59\.8/.test(o)&&/Sum: 55/.test(o)&&/Reorder chain/.test(o)&&!/Reorder tube/.test(o)&&/\[6, 12, 18, 24, 30\]/.test(o)&&/4 words/.test(o) },
+
+{ t:'fnd', title:'Bioinformatics: working with DNA', lang:'py',
+body:R`**Bioinformatics** uses programming to understand biology. DNA is a very long string written in four letters: **A**, **C**, **G** and **T**. That makes it perfect for the string skills you already have.
+
+Key facts:
+- The two strands of DNA pair up: **A with T**, **C with G**. The partner strand is read backwards, so it's the **reverse complement**
+- **GC content** (the share of G and C) varies between species and affects how stable DNA is
+- To make proteins, DNA is **transcribed** to RNA (T becomes U), then read three letters at a time. Each three-letter **codon** stands for one amino acid, and **stop codons** end the protein
+
+Real projects search genomes billions of letters long for patterns (using algorithms like the BWT you met earlier), compare species, and track how viruses change.`,
+code:R`CODONS = {"AUG": "M", "UUU": "F", "UUC": "F", "GGC": "G", "GCU": "A", "UGG": "W",
+          "CAU": "H", "AAA": "K", "GAA": "E", "UAA": "*", "UAG": "*", "UGA": "*"}
+
+dna = "ATGTTTGGCGCTTGGCATAAAGAATAAGGC"
+
+# 1. print the GC content as a percentage to 1 dp: "GC: 43.3%"
+# 2. print the reverse complement
+# 3. transcribe to RNA (T -> U) and translate codon by codon from the start until a stop codon ("*")
+#    print the protein letters: "protein: MFGAWHKE"
+# 4. count each base and print them in ACGT order: "A 9 C 4 G 9 T 8"
+`,
+task:R`Print [[GC: 43.3%]], [[GCCTTATTCTTTATGCCAAGCGCCAAACAT]], [[protein: MFGAWHKE]] and [[A 9 C 4 G 9 T 8]].`,
+hint:R`Reverse complement: [[dna[::-1].translate(str.maketrans("ACGT", "TGCA"))]]. Codons: [[rna[i:i+3] for i in range(0, len(rna) - 2, 3)]].`,
+sol:R`CODONS = {"AUG": "M", "UUU": "F", "UUC": "F", "GGC": "G", "GCU": "A", "UGG": "W",
+          "CAU": "H", "AAA": "K", "GAA": "E", "UAA": "*", "UAG": "*", "UGA": "*"}
+
+dna = "ATGTTTGGCGCTTGGCATAAAGAATAAGGC"
+gc = (dna.count("G") + dna.count("C")) / len(dna) * 100
+print(f"GC: {gc:.1f}%")
+print(dna[::-1].translate(str.maketrans("ACGT", "TGCA")))
+
+rna = dna.replace("T", "U")
+protein = ""
+for i in range(0, len(rna) - 2, 3):
+    aa = CODONS.get(rna[i:i + 3], "?")
+    if aa == "*":
+        break
+    protein += aa
+print("protein:", protein)
+print(" ".join(f"{b} {dna.count(b)}" for b in "ACGT"))`,
+ok:(c,o)=>/GC: 43\.3%/.test(o)&&/GCCTTATTCTTTATGCCAAGCGCCAAACAT/.test(o)&&/protein: MFGAWHKE/.test(o)&&/A 9 C 4 G 9 T 8/.test(o) },
+
+{ t:'fnd', title:'Game engines: the game loop and collisions', lang:'py',
+body:R`A **game engine** (Unity, Unreal, Godot) handles the hard, repetitive parts of making games: drawing, physics, sound and input. At its heart is the **game loop**, running perhaps 60 times a second:
+1. **Read input** (keys, touches, controllers)
+2. **Update** the world: move things by **velocity × time step**, apply gravity, check collisions
+3. **Draw** the new frame
+
+Two ideas you'll meet in every engine:
+- **Fixed time step**: update physics in equal slices (like 1/60 s) so the game behaves the same on fast and slow devices
+- **Collision detection**: the simplest test is between **axis-aligned bounding boxes** (AABB): two rectangles overlap if they overlap on both the x and the y axis
+
+~~~
+def overlap(a, b):
+    return a.x < b.x + b.w and b.x < a.x + a.w and a.y < b.y + b.h and b.y < a.y + a.h
+~~~`,
+code:R`from dataclasses import dataclass
+
+@dataclass
+class Box:
+    x: float; y: float; w: float; h: float
+    vx: float = 0; vy: float = 0
+
+def overlap(a, b):
+    # axis-aligned bounding box test
+    pass
+
+GRAVITY, DT, FLOOR = 9.8, 1 / 60, 0.0
+ball = Box(0, 10, 1, 1, vx=3)
+crate = Box(4, 0, 2, 2)
+
+# Run the game loop for up to 5 seconds (300 frames). Each frame:
+#  - apply gravity to ball.vy (vy -= GRAVITY * DT), then move by velocity * DT
+#  - if the ball goes below the floor, put it on the floor and bounce: vy = -vy * 0.6
+#  - if the ball overlaps the crate, print "hit the crate at frame N" and stop the loop
+# If it never hits, print "missed"
+`,
+task:R`Print [[hit the crate at frame N]] (with the frame number) using a working AABB test.`,
+hint:R`Each frame: [[ball.vy -= GRAVITY * DT; ball.x += ball.vx * DT; ball.y += ball.vy * DT]]; [[if ball.y < FLOOR: ball.y = FLOOR; ball.vy = -ball.vy * 0.6]].`,
+sol:R`from dataclasses import dataclass
+
+@dataclass
+class Box:
+    x: float; y: float; w: float; h: float
+    vx: float = 0; vy: float = 0
+
+def overlap(a, b):
+    return a.x < b.x + b.w and b.x < a.x + a.w and a.y < b.y + b.h and b.y < a.y + a.h
+
+GRAVITY, DT, FLOOR = 9.8, 1 / 60, 0.0
+ball = Box(0, 10, 1, 1, vx=3)
+crate = Box(4, 0, 2, 2)
+
+for frame in range(1, 301):
+    ball.vy -= GRAVITY * DT
+    ball.x += ball.vx * DT
+    ball.y += ball.vy * DT
+    if ball.y < FLOOR:
+        ball.y = FLOOR
+        ball.vy = -ball.vy * 0.6
+    if overlap(ball, crate):
+        print(f"hit the crate at frame {frame}")
+        break
+else:
+    print("missed")
+print(overlap(Box(0, 0, 1, 1), Box(2, 2, 1, 1)), overlap(Box(0, 0, 2, 2), Box(1, 1, 2, 2)))`,
+ok:(c,o)=>/hit the crate at frame \d+/.test(o) },
+
+{ t:'fnd', title:'Wearables: counting steps from sensor data', lang:'py',
+body:R`Phones and watches are packed with **sensors**: accelerometer (movement), gyroscope (rotation), GPS, heart rate. Programming them means turning noisy streams of numbers into something meaningful, often on a tiny battery, so the code must be efficient.
+
+A **step counter** reads the accelerometer many times a second. Walking makes the total acceleration rise and fall in a rhythm. The basic algorithm:
+1. Combine the three axes into one **magnitude**: [[sqrt(x² + y² + z²)]]
+2. **Smooth** it (a moving average) to remove jitter
+3. Count **peaks** above a threshold, ignoring peaks that come too soon after the last one (nobody takes 10 steps a second)
+
+Mobile programming has its own concerns: small screens, touch input, battery life, patchy connections, and privacy (sensor and location data are personal, so apps must ask permission).`,
+code:R`import math, random
+
+random.seed(7)
+# simulated accelerometer: 10 seconds at 20 readings per second, walking at 2 steps per second, plus noise
+readings = []
+for i in range(200):
+    t = i / 20
+    walk = 1.2 * max(0, math.sin(2 * math.pi * 2 * t))
+    readings.append((random.gauss(0, 0.15), random.gauss(0, 0.15), 9.8 + walk + random.gauss(0, 0.15)))
+
+# 1. compute the magnitude of each reading
+# 2. smooth with a moving average over 3 readings
+# 3. count peaks: a value bigger than both neighbours AND above 10.3, at least 6 readings after the previous peak
+# 4. print "steps: N" and "cadence: N per minute"
+`,
+task:R`Print [[steps: 20]] (give or take 1) and the cadence (about 120 per minute).`,
+hint:R`[[smooth = [sum(mag[i-1:i+2]) / 3 for i in range(1, len(mag) - 1)]]]; cadence = [[steps * 60 / 10]].`,
+sol:R`import math, random
+
+random.seed(7)
+readings = []
+for i in range(200):
+    t = i / 20
+    walk = 1.2 * max(0, math.sin(2 * math.pi * 2 * t))
+    readings.append((random.gauss(0, 0.15), random.gauss(0, 0.15), 9.8 + walk + random.gauss(0, 0.15)))
+
+mag = [math.sqrt(x * x + y * y + z * z) for x, y, z in readings]
+smooth = [sum(mag[i - 1:i + 2]) / 3 for i in range(1, len(mag) - 1)]
+steps, last = 0, -99
+for i in range(1, len(smooth) - 1):
+    if smooth[i] > smooth[i - 1] and smooth[i] > smooth[i + 1] and smooth[i] > 10.3 and i - last >= 6:
+        steps += 1
+        last = i
+print("steps:", steps)
+print("cadence:", round(steps * 60 / 10), "per minute")`,
+ok:(c,o)=>{const m=o.match(/steps: (\d+)/);return !!m&&Math.abs(+m[1]-20)<=1&&/cadence: \d+ per minute/.test(o);} },
+
+{ t:'fnd', title:'Project: compress, encrypt and verify', lang:'py',
+body:R`Time to combine the whole line. Real systems chain these steps every day: a backup tool **compresses** files, **encrypts** them, and stores a **checksum** to prove nothing was damaged. Order matters: compress **first**, because good encryption makes data look random, and random data can't be compressed.
+
+Your pipeline:
+1. **Compress** the text with your own LZW, packing codes into bytes
+2. **Encrypt** the bytes with an XOR stream generated from a password (a seeded random generator stands in for a real key-derivation function; never do this for real secrets)
+3. **Checksum** the result with SHA-256
+4. Reverse it all and check you get exactly the original back
+5. Show that a wrong password, or one flipped bit, is detected
+
+This is the same pattern as a real-world secure archive, just with toy parts swapped for professional ones.`,
+code:R`import hashlib, random
+
+def lzw_encode(text):
+    table = {chr(i): i for i in range(256)}
+    w, out = "", []
+    for ch in text:
+        if w + ch in table: w += ch
+        else:
+            out.append(table[w]); table[w + ch] = len(table); w = ch
+    if w: out.append(table[w])
+    return out
+
+def lzw_decode(codes):
+    table = {i: chr(i) for i in range(256)}
+    w = table[codes[0]]; out = [w]
+    for code in codes[1:]:
+        entry = table[code] if code in table else w + w[0]
+        out.append(entry); table[len(table)] = w + entry[0]; w = entry
+    return "".join(out)
+
+def keystream(password, n):
+    rng = random.Random(hashlib.sha256(password.encode()).digest())
+    return bytes(rng.randrange(256) for _ in range(n))
+
+def pack(codes):    # 2 bytes per code
+    return b"".join(c.to_bytes(2, "big") for c in codes)
+
+def unpack(data):
+    return [int.from_bytes(data[i:i + 2], "big") for i in range(0, len(data), 2)]
+
+def seal(text, password):
+    # compress -> pack -> XOR with keystream; return (ciphertext, sha256 hex of ciphertext)
+    pass
+
+def open_box(cipher, digest, password):
+    # check the digest first (raise ValueError("damaged") if wrong)
+    # XOR -> unpack -> decompress; a wrong password usually gives garbage, so catch errors and raise ValueError("wrong password")
+    pass
+
+text = "ride ride ride your bike, ride ride ride your bike " * 4
+cipher, digest = seal(text, "spokes")
+print(f"original {len(text.encode())} bytes -> sealed {len(cipher)} bytes")
+print("round trip:", open_box(cipher, digest, "spokes") == text)
+for label, c, pw in (("wrong password", cipher, "velo"), ("flipped bit", bytes([cipher[0] ^ 1]) + cipher[1:], "spokes")):
+    try:
+        result = open_box(c, digest, pw)
+        print(label, "->", "detected" if result != text else "NOT detected")
+    except ValueError as e:
+        print(label, "->", "detected:", e)
+`,
+task:R`Print a smaller sealed size than the original, [[round trip: True]], [[wrong password -> detected]] and [[flipped bit -> detected: damaged]].`,
+hint:R`[[data = pack(lzw_encode(text)); ks = keystream(password, len(data)); cipher = bytes(a ^ b for a, b in zip(data, ks))]].`,
+sol:R`import hashlib, random
+
+def lzw_encode(text):
+    table = {chr(i): i for i in range(256)}
+    w, out = "", []
+    for ch in text:
+        if w + ch in table: w += ch
+        else:
+            out.append(table[w]); table[w + ch] = len(table); w = ch
+    if w: out.append(table[w])
+    return out
+
+def lzw_decode(codes):
+    table = {i: chr(i) for i in range(256)}
+    w = table[codes[0]]; out = [w]
+    for code in codes[1:]:
+        entry = table[code] if code in table else w + w[0]
+        out.append(entry); table[len(table)] = w + entry[0]; w = entry
+    return "".join(out)
+
+def keystream(password, n):
+    rng = random.Random(hashlib.sha256(password.encode()).digest())
+    return bytes(rng.randrange(256) for _ in range(n))
+
+def pack(codes):
+    return b"".join(c.to_bytes(2, "big") for c in codes)
+
+def unpack(data):
+    return [int.from_bytes(data[i:i + 2], "big") for i in range(0, len(data), 2)]
+
+def seal(text, password):
+    data = pack(lzw_encode(text))
+    ks = keystream(password, len(data))
+    cipher = bytes(a ^ b for a, b in zip(data, ks))
+    return cipher, hashlib.sha256(cipher).hexdigest()
+
+def open_box(cipher, digest, password):
+    if hashlib.sha256(cipher).hexdigest() != digest:
+        raise ValueError("damaged")
+    ks = keystream(password, len(cipher))
+    try:
+        return lzw_decode(unpack(bytes(a ^ b for a, b in zip(cipher, ks))))
+    except Exception:
+        raise ValueError("wrong password")
+
+text = "ride ride ride your bike, ride ride ride your bike " * 4
+cipher, digest = seal(text, "spokes")
+print(f"original {len(text.encode())} bytes -> sealed {len(cipher)} bytes")
+print("round trip:", open_box(cipher, digest, "spokes") == text)
+for label, c, pw in (("wrong password", cipher, "velo"), ("flipped bit", bytes([cipher[0] ^ 1]) + cipher[1:], "spokes")):
+    try:
+        result = open_box(c, digest, pw)
+        print(label, "->", "detected" if result != text else "NOT detected")
+    except ValueError as e:
+        print(label, "->", "detected:", e)`,
+ok:(c,o)=>{const m=o.match(/original (\d+) bytes -> sealed (\d+) bytes/);return !!m&&+m[2]<+m[1]&&/round trip: True/.test(o)&&/wrong password -> detected/.test(o)&&/flipped bit -> detected: damaged/.test(o);} },
+
+);
 // [track, level, question, options, correctIndex, explanation]
 const QUIZ_RAW = [
 // ---------- HTML ----------
@@ -16277,6 +19603,29 @@ const QUIZ_RAW = [
 ['ai',4,'A lower temperature when sampling makes output…',['More random','More predictable','Longer','Shorter'],1,'It sharpens the distribution.'],
 ['ai',4,'Perplexity measures…',['Model size','How surprised a model is by real text (lower is better)','Training speed','Token count'],1,'exp of cross-entropy.'],
 ['ai',4,'RAG reduces hallucination by…',['Training longer','Retrieving relevant documents into the prompt','Using bigger fonts','Lowering the learning rate'],1,'The model answers from supplied context.'],
+// ---------- Foundations ----------
+['fnd',1,'What does a compiler do?',['Runs code one line at a time','Translates the whole program into machine code before it runs','Finds bugs automatically','Stores files'],1,'An interpreter runs as it goes; a compiler translates everything first.'],
+['fnd',1,'Python and Java first compile your code to…',['Machine code','Bytecode for a virtual machine','HTML','Assembly by hand'],1,'A virtual machine then runs the bytecode on any computer.'],
+['fnd',1,'What is 17 % 5?',['3','2','3.4','12'],1,'% gives the remainder: 17 = 3 × 5 + 2.'],
+['fnd',1,'XOR (exclusive or) is true when…',['Both sides are true','Exactly one side is true','Neither side is true','Always'],1,'True xor True is False.'],
+['fnd',1,'Which loop always runs at least once?',['A for loop','A while loop','A do (do-while) loop','A nested loop'],2,'It checks its condition at the end.'],
+['fnd',1,'int("3.5") in Python…',['Gives 3','Gives 4','Raises a ValueError','Gives 3.5'],2,'Convert to float first: int(float("3.5")).'],
+['fnd',2,'A logic error is…',['Code that will not run','A crash while running','A program that runs but gives the wrong answer','A missing file'],2,'Nothing complains, which makes them the hardest to find.'],
+['fnd',2,'Encapsulation means…',['Copying code between classes','An object guards its own data behind methods','Using many files','Running code in parallel'],1,'Outside code asks the object rather than poking at its insides.'],
+['fnd',2,'Polymorphism lets you…',['Call the same method name on different classes and get each one\'s behaviour','Use many languages','Hide variables','Speed up loops'],0,'shape.area() works for circles and squares alike.'],
+['fnd',2,'The big advantage of fixed-size records in a file is…',['They use less space','You can jump straight to any record','They are human readable','They never need closing'],1,'Record n starts at byte n × size.'],
+['fnd',2,'A doctest is…',['A medical app','An example in a docstring that Python can run to check it','A type of comment that is ignored','A debugger'],1,'Documentation that tests itself.'],
+['fnd',3,'Two keys landing in the same hash table bucket is called…',['A collision','An overflow','A rotation','A cache miss'],0,'Chaining or probing handles it.'],
+['fnd',3,'An in-order traversal of a binary search tree gives…',['Random order','The values in sorted order','Level by level','Only the leaves'],1,'Left, node, right.'],
+['fnd',3,'Alpha-beta pruning…',['Changes the best move','Gives the same answer as minimax while examining fewer positions','Only works on chess','Sorts the moves'],1,'It skips branches that cannot affect the decision.'],
+['fnd',3,'Boyer-Moore search compares the pattern…',['From its first letter','From its last letter backwards, then skips ahead','Using hashes only','Letter by letter from every position'],1,'Mismatches allow big jumps.'],
+['fnd',3,'Insertion sort is especially fast on…',['Reversed data','Nearly sorted data','Random data','Huge data'],1,'Each item only moves a short way.'],
+['fnd',4,'Run-length encoding works best on…',['Random data','Data with long runs of repeated values','Encrypted data','Short words'],1,'"AAAAAA" becomes "6A".'],
+['fnd',4,'The Burrows-Wheeler transform…',['Compresses data by itself','Rearranges text so similar letters bunch together, and is reversible','Encrypts data','Is lossy'],1,'It makes later compression steps work better.'],
+['fnd',4,'Why compress before encrypting?',['It is faster to type','Encrypted data looks random, and random data cannot be compressed','Encryption needs short input','It does not matter'],1,'Order matters.'],
+['fnd',4,'RSA\'s security relies on how hard it is to…',['Sort big lists','Factor a huge number into its two primes','Reverse a string','Guess a salt'],1,'Small keys can be factored instantly.'],
+['fnd',4,'Salting password hashes defeats…',['Typing mistakes','Precomputed tables, and makes identical passwords hash differently','Long passwords','Brute force entirely'],1,'Slow hashes help against brute force.'],
+['fnd',4,'In a Feistel cipher, decryption is…',['Impossible without the round function\'s inverse','The same steps with the round keys reversed','A different algorithm','Done with the public key'],1,'That is the elegance of the design.'],
 ];
 const QUIZ = QUIZ_RAW.map(([t, lv, q, opts, a, why]) => {
   let h = 0; for (const ch of q) h = (h * 31 + ch.charCodeAt(0)) | 0;
@@ -16290,6 +19639,7 @@ const TRACKS = [
   { id:'sql',  name:'SQL', blurb:'Data and databases', color:'#e0399e' },
   { id:'dsa',  name:'Algorithms', blurb:'Problem solving', color:'#00a3b4' },
   { id:'ai',   name:'AI from scratch', blurb:'Neurons to Transformers', color:'#7b2fd0' },
+  { id:'fnd',  name:'Foundations', blurb:'How programming works', color:'#f26b1d' },
 ];
 const LEVELS = ['', 'Beginner', 'Intermediate', 'Advanced', 'Expert'];
 const ORDER = {
@@ -16334,6 +19684,12 @@ const ORDER = {
     ['Loss: measuring mistakes','Derivatives and gradient checking','Gradient descent','Mini-batch gradient descent','Linear regression with many features','Logistic regression','The perceptron learns','k-nearest neighbours','Naive Bayes spam filter','Cross-validation'],
     ['Decision trees','Random forests','Gradient boosting','k-means clustering','Principal component analysis','Evaluating models','Overfitting and regularisation','Backpropagation: a real neural net','Multi-class classification with softmax','Watch a model learn','Convolutions and image filters','Build an autograd engine','A neural network library','Optimisers: momentum and Adam','Weight initialisation and dropout'],
     ['Recurrent neural networks','Tokenisation','Byte-pair encoding','A bigram language model','Embeddings and similarity','Learning word meaning from context','Softmax and self-attention','Positional encoding and multi-head attention','A Transformer block','Train a neural language model','Measuring language models: perplexity','Sampling: temperature and top-k','Retrieval-augmented generation','AI agents and tool use','Reinforcement learning: Q-learning','Fairness and responsible AI','Capstone: a retrieval chatbot','NumPy arrays and vectorisation','Broadcasting and axes','Linear algebra with NumPy','Vectorised logistic regression','A neural network in NumPy','Mini-batch softmax training in NumPy','Attention in NumPy','From NumPy to PyTorch','Calling AI models through an API'],
+  ],
+  fnd: [
+    ['What a program really is','Compilers, interpreters and virtual machines','Families of programming languages','Keywords and the shape of a program','Variables, data types and constants','Scope: global, local and nonlocal','Operators and precedence','Boolean logic: and, or, not, xor','Converting between data types','Branching: if-then, else and select case','Counting loops: up, down and in steps','While loops, do-loops and exiting early','Profiling: finding the slow part'],
+    ['Passing by value and by reference','Recursion: tracing the call stack','Encapsulation: hiding data inside objects','Polymorphism: one name, many shapes','Design patterns: factory, strategy and singleton','Reading and writing text files','Random-access files with fixed-size records','Documenting code: comments, docstrings and doctests','User interface design principles','Syntax, runtime and logic errors','Unit and integration testing','Structures and arrays of records','Multidimensional arrays and grids'],
+    ['Set algebra: union, intersection and difference','Doubly linked lists','Hash tables: buckets, collisions and resizing','Circular buffers and deques','Graph representations: matrix and list','Tree traversals: pre, in, post and level order','Selection sort and Shell sort','Heap sort','Comparing sorting algorithms','Interpolation and jump search','Database indexes','Game trees: minimax and alpha-beta pruning','String search: Boyer-Moore-Horspool','Rabin-Karp rolling hash search'],
+    ['Finite automaton and Shift-Or search','Searching by sound with Soundex','Run-length encoding','The Burrows-Wheeler transform','Dictionary compression with LZW','Lossy compression and quantisation','Encryption basics: substitution and XOR stream ciphers','Block ciphers: a toy Feistel network','Public-key encryption with toy RSA','Cracking passwords: brute force and dictionary attacks','Reading C and C++','Reading Java, C# and Kotlin','Reading Swift, Dart, PHP, Ruby and Perl','Bioinformatics: working with DNA','Game engines: the game loop and collisions','Wearables: counting steps from sensor data','Project: compress, encrypt and verify'],
   ],
 };
 const OLDIDS = {};
